@@ -1,9 +1,13 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router-dom";
 import { api } from "../api";
 import ProfilePage from "./ProfilePage";
 
-vi.mock("../api", () => ({ api: vi.fn() }));
+vi.mock("../api", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../api")>()),
+  api: vi.fn(),
+}));
 const mockedApi = vi.mocked(api);
 afterEach(cleanup);
 
@@ -23,7 +27,7 @@ describe("ProfilePage research consent", () => {
   });
 
   it("defaults research consent to unchecked and keeps it optional", async () => {
-    render(<ProfilePage />);
+    render(<MemoryRouter><ProfilePage /></MemoryRouter>);
     const consent = await screen.findByRole("checkbox", {
       name: /Allow use of de-identified information for research/,
     });
@@ -32,7 +36,7 @@ describe("ProfilePage research consent", () => {
   });
 
   it("reflects opt-in and its recorded timestamp after saving", async () => {
-    render(<ProfilePage />);
+    render(<MemoryRouter><ProfilePage /></MemoryRouter>);
     const consent = await screen.findByRole("checkbox", {
       name: /Allow use of de-identified information for research/,
     });
