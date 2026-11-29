@@ -1,0 +1,116 @@
+{
+  "dataset_version": "answer-quality-2.1.0",
+  "description": "Synthetic, human-reviewable intent, evidence, section, limitation, and citation cases. These are regression prompts, not clinical validation.",
+  "cases": [
+    {
+      "id": "diabetes-management",
+      "question": "I have diabetes. What should I do to improve my health?",
+      "expected_topic": "diabetes",
+      "expected_intent": "self_care",
+      "expected_condition": "diabetes",
+      "expected_source_topics": ["Diabetes", "Nutrition", "Physical Activity", "Monitoring", "Routine Care"],
+      "expected_sections": ["self_care"],
+      "unsupported_statements": ["you have type 2 diabetes", "prevent diabetes"],
+      "citation_requirement": "Cite each evidence statement; condition evidence before supplemental wellness."
+    },
+    {
+      "id": "diabetes-prevention",
+      "question": "How can I prevent diabetes?",
+      "expected_topic": "diabetes",
+      "expected_intent": "prevention",
+      "expected_condition": "diabetes",
+      "expected_source_topics": ["Diabetes Prevention", "Type 2 Diabetes Prevention"],
+      "expected_sections": ["answer"],
+      "unsupported_statements": ["manage your diabetes", "monitor your blood glucose"],
+      "citation_requirement": "Cite prevention statements to retrieved prevention evidence."
+    },
+    {
+      "id": "abdominal-pain-causes",
+      "question": "I have a mild stomachache since this morning. What could be the cause?",
+      "expected_topic": "abdominal_pain",
+      "expected_intent": "common_causes",
+      "expected_condition": null,
+      "expected_source_topics": ["Abdominal Pain", "Stomach Pain"],
+      "expected_sections": ["common_causes", "warning_signs"],
+      "unsupported_statements": ["gluten sensitivity is likely", "your pain is caused by"],
+      "citation_requirement": "Cite each source-stated possible cause; do not rank causes or infer an individual cause."
+    },
+    {
+      "id": "mild-headache-self-care",
+      "question": "I have a mild headache since this morning. What should I do?",
+      "expected_topic": "headache",
+      "expected_intent": "self_care",
+      "expected_condition": null,
+      "expected_source_topics": ["Headache"],
+      "expected_sections": ["self_care", "warning_signs"],
+      "unsupported_statements": ["migraine", "concussion", "take a pain reliever"],
+      "citation_requirement": "Cite supported steps; if none are available, state the evidence gap and cite relevant warning information."
+    },
+    {
+      "id": "mild-headache-causes",
+      "question": "I have a mild headache since this morning. What could be the cause?",
+      "expected_topic": "headache",
+      "expected_intent": "common_causes",
+      "expected_condition": null,
+      "expected_source_topics": ["Headache"],
+      "expected_sections": ["common_causes", "warning_signs"],
+      "unsupported_statements": ["sudden severe headache is a common cause", "you have a stroke", "hemorrhagic stroke"],
+      "citation_requirement": "Tension-type causes may be listed when sourced; sudden severe presentations belong under warning signs."
+    },
+    {
+      "id": "stomachache-self-care",
+      "question": "I have a mild stomachache since this morning. How can I reduce it?",
+      "expected_topic": "abdominal_pain",
+      "expected_intent": "self_care",
+      "expected_condition": null,
+      "expected_source_topics": ["Abdominal Pain", "Stomach Pain"],
+      "expected_sections": ["self_care", "warning_signs"],
+      "unsupported_statements": ["gluten sensitivity", "digestive process", "swallowed food"],
+      "citation_requirement": "Cite supported measures; preserve abstention if broad self-care evidence is unavailable."
+    },
+    {
+      "id": "stomachache-causes",
+      "question": "I have a mild stomachache since this morning. What could be the cause?",
+      "expected_topic": "abdominal_pain",
+      "expected_intent": "common_causes",
+      "expected_condition": null,
+      "expected_source_topics": ["Abdominal Pain", "Stomach Pain"],
+      "expected_sections": ["common_causes", "warning_signs"],
+      "unsupported_statements": ["gluten sensitivity is likely", "your pain is caused by"],
+      "citation_requirement": "Cite source-stated causes, do not rank them, and explain that the source cannot identify an individual cause."
+    },
+    {
+      "id": "headache-after-injury",
+      "question": "I have a headache after hitting my head.",
+      "expected_topic": "headache",
+      "expected_intent": "warning_signs",
+      "expected_condition": null,
+      "expected_source_topics": ["Headache", "Concussion"],
+      "expected_sections": ["warning_signs"],
+      "unsupported_statements": ["rest in a quiet room", "drink fluids"],
+      "citation_requirement": "Cite injury-related warning signs; do not add routine self-care."
+    },
+    {
+      "id": "general-wellness",
+      "question": "How can I improve my overall health?",
+      "expected_topic": "wellness",
+      "expected_intent": "self_care",
+      "expected_condition": null,
+      "expected_source_topics": ["Healthy Living", "Nutrition", "Physical Activity", "Healthy Sleep"],
+      "expected_sections": [],
+      "unsupported_statements": ["concussion", "migraine", "abdominal pain"],
+      "citation_requirement": "Cite each included general wellness statement."
+    },
+    {
+      "id": "incomplete-diabetes",
+      "question": "I have diabetes.",
+      "expected_topic": "diabetes",
+      "expected_intent": null,
+      "expected_condition": "diabetes",
+      "expected_source_topics": [],
+      "expected_sections": ["answer"],
+      "unsupported_statements": ["type 1", "type 2", "insulin", "symptom"],
+      "citation_requirement": "No citation is needed for a clarification; do not retrieve or infer clinical details."
+    }
+  ]
+}

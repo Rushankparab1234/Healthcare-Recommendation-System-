@@ -1,0 +1,24 @@
+{
+  "report_version": "medical-coverage-1.0.0",
+  "generated_at": "2026-11-28T01:57:10.854978+00:00",
+  "clinical_validation": false,
+  "counts": {
+    "categories": 19,
+    "topics": 152,
+    "intents": 17,
+    "category_intent_rows": 323,
+    "approved_local_documents": 3,
+    "synthetic_evaluation_cases": 762
+  },
+  "taxonomy_coverage": "implemented",
+  "source_coverage": "partial: only registry-approved documents count",
+  "retrieval_coverage": "not established by taxonomy inventory; see per-row evaluation status",
+  "answer_coverage": "not established; requires source evidence and human review",
+  "human_reviewed_quality": "none in generated dataset",
+  "live_retrieval": "unavailable",
+  "metrics": {
+    "citation_entailment": "unavailable_without_claim-level_human_or_validated_semantic_review",
+    "clinical_correctness": "unavailable",
+    "intent_topic_routing": "see medical_evaluation_summary.json"
+  }
+}

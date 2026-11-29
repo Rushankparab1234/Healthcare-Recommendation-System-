@@ -1,0 +1,4 @@
+# Optional RAG backends. The core app remains runnable with lexical retrieval.
+chromadb>=0.5,<2.0
+sentence-transformers>=3.0,<6.0
+pypdf>=5.0,<7.0

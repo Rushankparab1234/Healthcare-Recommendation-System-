@@ -1,0 +1,20 @@
+{
+  "dataset_version": "1.0.0",
+  "created_at": "2026-11-29",
+  "judgment_status": "engineering_expected_evidence; pending independent human review",
+  "clinical_validation": false,
+  "cases": [
+    {"id":"headache_causes","query":"What are common causes of a headache?","topic":"Headache","intent":"common_causes","relevant_passage_ids":["medlineplus:273:passage:c57bfcbe51eac343"],"abstain":false},
+    {"id":"headache_self_care","query":"How should I deal with a headache?","topic":"Headache","intent":"self_care","relevant_passage_ids":["medlineplus:273:passage:224da90307233ed1"],"abstain":false},
+    {"id":"headache_warning","query":"What headache warning signs need urgent care?","topic":"Headache","intent":"warning_signs","relevant_passage_ids":["medlineplus:273:passage:001f0df31526a0d6","icmr-headache-warning-signs:1:0"],"abstain":false},
+    {"id":"abdominal_causes_gap","query":"What could cause abdominal pain?","topic":"Abdominal Pain","intent":"common_causes","relevant_passage_ids":[],"abstain":true},
+    {"id":"abdominal_self_care_gap","query":"What can I do at home for abdominal pain?","topic":"Abdominal Pain","intent":"self_care","relevant_passage_ids":[],"abstain":true},
+    {"id":"fever_causes","query":"What can cause a fever?","topic":"Fever","intent":"common_causes","relevant_passage_ids":["medlineplus:511:passage:1d5f43b356a58bbe","medlineplus:511:passage:5a1aa3803e4918b4"],"abstain":false},
+    {"id":"fever_treatment_self_care","query":"What general treatment and self-care information is available for fever?","topic":"Fever","intent":"treatment_education","relevant_passage_ids":["medlineplus:511:passage:b30e9b2a16e03623"],"abstain":false},
+    {"id":"cough_self_care","query":"What can help with a cough?","topic":"Cough","intent":"self_care","relevant_passage_ids":["medlineplus:1543:passage:7240a05e24abb431"],"abstain":false},
+    {"id":"cough_causes","query":"What causes a cough?","topic":"Cough","intent":"common_causes","relevant_passage_ids":["medlineplus:1543:passage:800f3116dcd49c37"],"abstain":false},
+    {"id":"cold_prevention","query":"Can the common cold be prevented?","topic":"Common Cold","intent":"prevention","relevant_passage_ids":["medlineplus:196:passage:4643124dc29244db"],"abstain":false},
+    {"id":"migraine_treatment","query":"What treatments are described for migraine?","topic":"Migraine","intent":"treatment_education","relevant_passage_ids":["medlineplus:3157:passage:8f44ef5f82400593"],"abstain":false},
+    {"id":"dehydration_child_symptoms","query":"What are symptoms of dehydration in an infant?","topic":"Dehydration","intent":"symptoms","population":"infants","relevant_passage_ids":["medlineplus:6051:passage:c756b3a9dfd06dd5"],"abstain":false}
+  ]
+}

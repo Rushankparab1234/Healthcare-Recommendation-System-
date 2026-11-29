@@ -39,7 +39,14 @@ export default function KnowledgeCenter() {
     }
   }
 
-  useEffect(() => { void loadArticles(); }, []);
+  useEffect(() => {
+    let active = true;
+    api<KnowledgeArticle[]>("/api/v1/knowledge")
+      .then((response) => { if (active) setArticles(response); })
+      .catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : "Could not load health information."); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     api<string[]>("/api/v1/knowledge/categories")
       .then(setCategories)
@@ -48,7 +55,7 @@ export default function KnowledgeCenter() {
 
   return <div className="page">
     <div className="page-heading"><div><div className="eyebrow">Knowledge center</div><h1>Health information from trusted sources</h1></div></div>
-    <p className="page-intro">Browse general educational material from MedlinePlus, U.S. National Library of Medicine. Content is not personal medical advice.</p>
+    <p className="page-intro">Browse approved general educational material. Each article identifies its source and attribution. Content is not personal medical advice.</p>
     <form className="filter-bar knowledge-filters" onSubmit={loadArticles}>
       <label>Search articles<input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Try cough, headache, or chest pain" /></label>
       <label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="">All categories</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>

@@ -3,7 +3,7 @@ from sqlalchemy import Column, DateTime, ForeignKey, String, inspect
 from sqlalchemy.sql import func
 
 revision = "0001_saved_providers"
-down_revision = None
+down_revision = "0000_baseline_tables"
 branch_labels = None
 depends_on = None
 

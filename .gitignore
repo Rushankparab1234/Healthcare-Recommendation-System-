@@ -60,3 +60,15 @@ Thumbs.db
 
 # TypeScript build cache
 *.tsbuildinfo
+
+# Local knowledge-base backups
+data/knowledge_base/backups/
+
+# Local knowledge-base backups
+data/knowledge_base/backups/
+
+# Large generated experiment outputs
+outputs/**/*.csv
+
+# Generated experiment outputs
+outputs/

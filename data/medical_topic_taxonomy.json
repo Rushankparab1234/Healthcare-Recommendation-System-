@@ -1,0 +1,1363 @@
+{
+  "version": "1.0.0",
+  "description": "Extensible topic inventory for language routing; taxonomy presence is not evidence coverage.",
+  "categories": [
+    {
+      "id": "cardiovascular",
+      "topics": [
+        {
+          "id": "hypertension",
+          "aliases": [
+            "hypertension",
+            "high blood pressure",
+            "htn"
+          ]
+        },
+        {
+          "id": "coronary artery disease",
+          "aliases": [
+            "coronary artery disease",
+            "coronary heart disease",
+            "cad"
+          ]
+        },
+        {
+          "id": "heart attack",
+          "aliases": [
+            "heart attack",
+            "myocardial infarction",
+            "mi"
+          ]
+        },
+        {
+          "id": "heart failure",
+          "aliases": [
+            "heart failure",
+            "congestive heart failure",
+            "chf"
+          ]
+        },
+        {
+          "id": "heart disease",
+          "aliases": [
+            "heart disease",
+            "cardiovascular disease",
+            "cvd"
+          ]
+        },
+        {
+          "id": "arrhythmia",
+          "aliases": [
+            "arrhythmia",
+            "irregular heartbeat",
+            "atrial fibrillation",
+            "afib"
+          ]
+        },
+        {
+          "id": "stroke",
+          "aliases": [
+            "stroke",
+            "cerebrovascular accident",
+            "cva"
+          ]
+        },
+        {
+          "id": "high cholesterol",
+          "aliases": [
+            "high cholesterol",
+            "hypercholesterolemia",
+            "dyslipidemia"
+          ]
+        },
+        {
+          "id": "peripheral artery disease",
+          "aliases": [
+            "peripheral artery disease",
+            "pad"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "respiratory",
+      "topics": [
+        {
+          "id": "asthma",
+          "aliases": [
+            "asthma"
+          ]
+        },
+        {
+          "id": "copd",
+          "aliases": [
+            "copd",
+            "chronic obstructive pulmonary disease"
+          ]
+        },
+        {
+          "id": "pneumonia",
+          "aliases": [
+            "pneumonia"
+          ]
+        },
+        {
+          "id": "tuberculosis",
+          "aliases": [
+            "tuberculosis",
+            "tb"
+          ]
+        },
+        {
+          "id": "bronchitis",
+          "aliases": [
+            "bronchitis"
+          ]
+        },
+        {
+          "id": "influenza",
+          "aliases": [
+            "influenza",
+            "flu"
+          ]
+        },
+        {
+          "id": "sleep apnea",
+          "aliases": [
+            "sleep apnea",
+            "obstructive sleep apnoea"
+          ]
+        },
+        {
+          "id": "respiratory infection",
+          "aliases": [
+            "respiratory infection",
+            "respiratory infections"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digestive",
+      "topics": [
+        {
+          "id": "gerd",
+          "aliases": [
+            "gerd",
+            "gastroesophageal reflux disease",
+            "acid reflux"
+          ]
+        },
+        {
+          "id": "gastritis",
+          "aliases": [
+            "gastritis"
+          ]
+        },
+        {
+          "id": "peptic ulcer",
+          "aliases": [
+            "peptic ulcer",
+            "stomach ulcer"
+          ]
+        },
+        {
+          "id": "ibs",
+          "aliases": [
+            "ibs",
+            "irritable bowel syndrome"
+          ]
+        },
+        {
+          "id": "ibd",
+          "aliases": [
+            "ibd",
+            "inflammatory bowel disease"
+          ]
+        },
+        {
+          "id": "crohn disease",
+          "aliases": [
+            "crohn disease",
+            "crohn's disease",
+            "crohns disease"
+          ]
+        },
+        {
+          "id": "ulcerative colitis",
+          "aliases": [
+            "ulcerative colitis"
+          ]
+        },
+        {
+          "id": "hepatitis",
+          "aliases": [
+            "hepatitis"
+          ]
+        },
+        {
+          "id": "gallstones",
+          "aliases": [
+            "gallstones",
+            "gallstones"
+          ]
+        },
+        {
+          "id": "pancreatitis",
+          "aliases": [
+            "pancreatitis"
+          ]
+        },
+        {
+          "id": "constipation",
+          "aliases": [
+            "constipation"
+          ]
+        },
+        {
+          "id": "diarrhea",
+          "aliases": [
+            "diarrhea",
+            "diarrhoea"
+          ]
+        },
+        {
+          "id": "abdominal pain",
+          "aliases": [
+            "abdominal pain",
+            "stomachache",
+            "stomach ache",
+            "stomach pain",
+            "belly pain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neurological",
+      "topics": [
+        {
+          "id": "migraine",
+          "aliases": [
+            "migraine"
+          ]
+        },
+        {
+          "id": "epilepsy",
+          "aliases": [
+            "epilepsy",
+            "seizure disorder"
+          ]
+        },
+        {
+          "id": "alzheimer disease",
+          "aliases": [
+            "alzheimer disease",
+            "alzheimer's disease",
+            "alzheimers"
+          ]
+        },
+        {
+          "id": "parkinson disease",
+          "aliases": [
+            "parkinson disease",
+            "parkinson's disease",
+            "parkinsons"
+          ]
+        },
+        {
+          "id": "multiple sclerosis",
+          "aliases": [
+            "multiple sclerosis",
+            "ms"
+          ]
+        },
+        {
+          "id": "meningitis",
+          "aliases": [
+            "meningitis"
+          ]
+        },
+        {
+          "id": "neuropathy",
+          "aliases": [
+            "neuropathy",
+            "peripheral neuropathy"
+          ]
+        },
+        {
+          "id": "tension headache",
+          "aliases": [
+            "tension headache",
+            "tension headaches"
+          ]
+        },
+        {
+          "id": "headache",
+          "aliases": [
+            "headache",
+            "head pain",
+            "cephalalgia"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endocrine_metabolic",
+      "topics": [
+        {
+          "id": "type 1 diabetes",
+          "aliases": [
+            "type 1 diabetes",
+            "type one diabetes",
+            "t1d"
+          ]
+        },
+        {
+          "id": "type 2 diabetes",
+          "aliases": [
+            "type 2 diabetes",
+            "type two diabetes",
+            "t2d"
+          ]
+        },
+        {
+          "id": "gestational diabetes",
+          "aliases": [
+            "gestational diabetes"
+          ]
+        },
+        {
+          "id": "diabetes",
+          "aliases": [
+            "diabetes",
+            "diabetes mellitus"
+          ]
+        },
+        {
+          "id": "hypothyroidism",
+          "aliases": [
+            "hypothyroidism",
+            "underactive thyroid"
+          ]
+        },
+        {
+          "id": "hyperthyroidism",
+          "aliases": [
+            "hyperthyroidism",
+            "overactive thyroid"
+          ]
+        },
+        {
+          "id": "pcos",
+          "aliases": [
+            "pcos",
+            "polycystic ovary syndrome"
+          ]
+        },
+        {
+          "id": "obesity",
+          "aliases": [
+            "obesity"
+          ]
+        },
+        {
+          "id": "metabolic syndrome",
+          "aliases": [
+            "metabolic syndrome"
+          ]
+        },
+        {
+          "id": "osteoporosis",
+          "aliases": [
+            "osteoporosis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kidney_urinary",
+      "topics": [
+        {
+          "id": "chronic kidney disease",
+          "aliases": [
+            "chronic kidney disease",
+            "ckd"
+          ]
+        },
+        {
+          "id": "kidney stones",
+          "aliases": [
+            "kidney stones",
+            "renal calculi"
+          ]
+        },
+        {
+          "id": "urinary tract infection",
+          "aliases": [
+            "urinary tract infection",
+            "urinary infection",
+            "uti"
+          ]
+        },
+        {
+          "id": "kidney infection",
+          "aliases": [
+            "kidney infection",
+            "pyelonephritis"
+          ]
+        },
+        {
+          "id": "urinary incontinence",
+          "aliases": [
+            "urinary incontinence",
+            "incontinence"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "musculoskeletal",
+      "topics": [
+        {
+          "id": "arthritis",
+          "aliases": [
+            "arthritis"
+          ]
+        },
+        {
+          "id": "osteoarthritis",
+          "aliases": [
+            "osteoarthritis",
+            "degenerative joint disease"
+          ]
+        },
+        {
+          "id": "rheumatoid arthritis",
+          "aliases": [
+            "rheumatoid arthritis",
+            "ra"
+          ]
+        },
+        {
+          "id": "back pain",
+          "aliases": [
+            "back pain",
+            "backache"
+          ]
+        },
+        {
+          "id": "neck pain",
+          "aliases": [
+            "neck pain"
+          ]
+        },
+        {
+          "id": "joint pain",
+          "aliases": [
+            "joint pain",
+            "joint disorder"
+          ]
+        },
+        {
+          "id": "fracture",
+          "aliases": [
+            "fracture",
+            "broken bone"
+          ]
+        },
+        {
+          "id": "sports injury",
+          "aliases": [
+            "sports injury",
+            "sports injuries"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skin",
+      "topics": [
+        {
+          "id": "acne",
+          "aliases": [
+            "acne"
+          ]
+        },
+        {
+          "id": "eczema",
+          "aliases": [
+            "eczema",
+            "atopic dermatitis"
+          ]
+        },
+        {
+          "id": "psoriasis",
+          "aliases": [
+            "psoriasis"
+          ]
+        },
+        {
+          "id": "dermatitis",
+          "aliases": [
+            "dermatitis"
+          ]
+        },
+        {
+          "id": "fungal infection",
+          "aliases": [
+            "fungal infection",
+            "ringworm",
+            "athlete's foot"
+          ]
+        },
+        {
+          "id": "skin infection",
+          "aliases": [
+            "skin infection"
+          ]
+        },
+        {
+          "id": "skin cancer",
+          "aliases": [
+            "skin cancer",
+            "melanoma"
+          ]
+        },
+        {
+          "id": "rash",
+          "aliases": [
+            "rash",
+            "skin rash"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infectious",
+      "topics": [
+        {
+          "id": "hiv aids",
+          "aliases": [
+            "hiv",
+            "hiv/aids",
+            "aids"
+          ]
+        },
+        {
+          "id": "dengue",
+          "aliases": [
+            "dengue"
+          ]
+        },
+        {
+          "id": "malaria",
+          "aliases": [
+            "malaria"
+          ]
+        },
+        {
+          "id": "covid 19",
+          "aliases": [
+            "covid-19",
+            "covid 19",
+            "coronavirus disease"
+          ]
+        },
+        {
+          "id": "typhoid",
+          "aliases": [
+            "typhoid"
+          ]
+        },
+        {
+          "id": "infection",
+          "aliases": [
+            "infection",
+            "bacterial infection",
+            "viral infection"
+          ]
+        },
+        {
+          "id": "fever",
+          "aliases": [
+            "fever",
+            "high temperature"
+          ]
+        },
+        {
+          "id": "cough",
+          "aliases": [
+            "cough",
+            "coughing"
+          ]
+        },
+        {
+          "id": "sore throat",
+          "aliases": [
+            "sore throat",
+            "throat pain"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "immune_allergic",
+      "topics": [
+        {
+          "id": "allergic rhinitis",
+          "aliases": [
+            "allergic rhinitis",
+            "hay fever"
+          ]
+        },
+        {
+          "id": "food allergy",
+          "aliases": [
+            "food allergy",
+            "food allergies"
+          ]
+        },
+        {
+          "id": "anaphylaxis",
+          "aliases": [
+            "anaphylaxis",
+            "anaphylactic reaction"
+          ]
+        },
+        {
+          "id": "autoimmune disease",
+          "aliases": [
+            "autoimmune disease",
+            "autoimmune disorder"
+          ]
+        },
+        {
+          "id": "lupus",
+          "aliases": [
+            "lupus",
+            "systemic lupus erythematosus",
+            "sle"
+          ]
+        },
+        {
+          "id": "immune deficiency",
+          "aliases": [
+            "immune deficiency",
+            "immunodeficiency"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oncology",
+      "topics": [
+        {
+          "id": "breast cancer",
+          "aliases": [
+            "breast cancer"
+          ]
+        },
+        {
+          "id": "lung cancer",
+          "aliases": [
+            "lung cancer"
+          ]
+        },
+        {
+          "id": "colorectal cancer",
+          "aliases": [
+            "colorectal cancer",
+            "colon cancer",
+            "bowel cancer"
+          ]
+        },
+        {
+          "id": "prostate cancer",
+          "aliases": [
+            "prostate cancer"
+          ]
+        },
+        {
+          "id": "cervical cancer",
+          "aliases": [
+            "cervical cancer"
+          ]
+        },
+        {
+          "id": "blood cancer",
+          "aliases": [
+            "blood cancer",
+            "leukemia",
+            "lymphoma"
+          ]
+        },
+        {
+          "id": "cancer",
+          "aliases": [
+            "cancer",
+            "oncology"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "womens_health",
+      "topics": [
+        {
+          "id": "endometriosis",
+          "aliases": [
+            "endometriosis"
+          ]
+        },
+        {
+          "id": "menstrual disorder",
+          "aliases": [
+            "menstrual disorder",
+            "period problems",
+            "dysmenorrhea"
+          ]
+        },
+        {
+          "id": "menopause",
+          "aliases": [
+            "menopause"
+          ]
+        },
+        {
+          "id": "pregnancy health",
+          "aliases": [
+            "pregnancy",
+            "pregnant",
+            "prenatal"
+          ]
+        },
+        {
+          "id": "reproductive health",
+          "aliases": [
+            "reproductive health"
+          ]
+        },
+        {
+          "id": "breast health",
+          "aliases": [
+            "breast health"
+          ]
+        },
+        {
+          "id": "gynecological condition",
+          "aliases": [
+            "gynecological",
+            "gynaecological"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mens_health",
+      "topics": [
+        {
+          "id": "prostate health",
+          "aliases": [
+            "prostate health",
+            "prostate condition",
+            "prostate"
+          ]
+        },
+        {
+          "id": "erectile dysfunction",
+          "aliases": [
+            "erectile dysfunction",
+            "ed"
+          ]
+        },
+        {
+          "id": "male reproductive health",
+          "aliases": [
+            "male reproductive health"
+          ]
+        },
+        {
+          "id": "testicular condition",
+          "aliases": [
+            "testicular",
+            "testicle pain"
+          ]
+        },
+        {
+          "id": "male hormonal health",
+          "aliases": [
+            "testosterone",
+            "male hormone"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eye_ent",
+      "topics": [
+        {
+          "id": "cataracts",
+          "aliases": [
+            "cataract",
+            "cataracts"
+          ]
+        },
+        {
+          "id": "glaucoma",
+          "aliases": [
+            "glaucoma"
+          ]
+        },
+        {
+          "id": "conjunctivitis",
+          "aliases": [
+            "conjunctivitis",
+            "pink eye"
+          ]
+        },
+        {
+          "id": "sinusitis",
+          "aliases": [
+            "sinusitis",
+            "sinus infection"
+          ]
+        },
+        {
+          "id": "ear infection",
+          "aliases": [
+            "ear infection"
+          ]
+        },
+        {
+          "id": "hearing loss",
+          "aliases": [
+            "hearing loss"
+          ]
+        },
+        {
+          "id": "eye infection",
+          "aliases": [
+            "eye infection"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mental_behavioral",
+      "topics": [
+        {
+          "id": "depression",
+          "aliases": [
+            "depression"
+          ]
+        },
+        {
+          "id": "anxiety",
+          "aliases": [
+            "anxiety disorder",
+            "anxiety disorders",
+            "anxiety"
+          ]
+        },
+        {
+          "id": "bipolar disorder",
+          "aliases": [
+            "bipolar disorder",
+            "bipolar"
+          ]
+        },
+        {
+          "id": "ptsd",
+          "aliases": [
+            "ptsd",
+            "post-traumatic stress disorder"
+          ]
+        },
+        {
+          "id": "ocd",
+          "aliases": [
+            "ocd",
+            "obsessive compulsive disorder"
+          ]
+        },
+        {
+          "id": "sleep disorder",
+          "aliases": [
+            "sleep disorder",
+            "insomnia"
+          ]
+        },
+        {
+          "id": "stress",
+          "aliases": [
+            "stress"
+          ]
+        },
+        {
+          "id": "substance use",
+          "aliases": [
+            "substance use",
+            "alcohol use disorder",
+            "addiction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pediatric",
+      "topics": [
+        {
+          "id": "childhood infection",
+          "aliases": [
+            "childhood infection",
+            "childhood infections",
+            "child has a fever",
+            "childhood illness"
+          ]
+        },
+        {
+          "id": "childhood asthma",
+          "aliases": [
+            "childhood asthma",
+            "asthma in children"
+          ]
+        },
+        {
+          "id": "vaccination",
+          "aliases": [
+            "vaccination",
+            "vaccine",
+            "immunization"
+          ]
+        },
+        {
+          "id": "growth development",
+          "aliases": [
+            "growth and development",
+            "child development"
+          ]
+        },
+        {
+          "id": "pediatric nutrition",
+          "aliases": [
+            "pediatric nutrition",
+            "child nutrition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geriatric",
+      "topics": [
+        {
+          "id": "falls prevention",
+          "aliases": [
+            "fall prevention",
+            "falls and injury prevention",
+            "prevent falls",
+            "preventing falls"
+          ]
+        },
+        {
+          "id": "cognitive decline",
+          "aliases": [
+            "cognitive decline",
+            "memory decline"
+          ]
+        },
+        {
+          "id": "older adult health",
+          "aliases": [
+            "older adult",
+            "older adults",
+            "geriatric health"
+          ]
+        },
+        {
+          "id": "medication safety",
+          "aliases": [
+            "medication safety",
+            "medicine safety"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general_preventive",
+      "topics": [
+        {
+          "id": "nutrition",
+          "aliases": [
+            "nutrition",
+            "healthy eating",
+            "diet"
+          ]
+        },
+        {
+          "id": "physical activity",
+          "aliases": [
+            "physical activity",
+            "exercise",
+            "fitness"
+          ]
+        },
+        {
+          "id": "sleep",
+          "aliases": [
+            "sleep",
+            "healthy sleep",
+            "insomnia"
+          ]
+        },
+        {
+          "id": "hydration",
+          "aliases": [
+            "hydration",
+            "drink fluids"
+          ]
+        },
+        {
+          "id": "weight management",
+          "aliases": [
+            "weight management",
+            "healthy weight"
+          ]
+        },
+        {
+          "id": "vaccination",
+          "aliases": [
+            "vaccination",
+            "vaccine",
+            "immunization"
+          ]
+        },
+        {
+          "id": "screening",
+          "aliases": [
+            "screening",
+            "preventive screening"
+          ]
+        },
+        {
+          "id": "smoking cessation",
+          "aliases": [
+            "smoking cessation",
+            "quit smoking",
+            "stop smoking"
+          ]
+        },
+        {
+          "id": "alcohol education",
+          "aliases": [
+            "alcohol",
+            "drinking"
+          ]
+        },
+        {
+          "id": "wellness",
+          "aliases": [
+            "wellness",
+            "wellbeing",
+            "well-being",
+            "healthy living",
+            "general health"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "symptoms",
+      "topics": [
+        {
+          "id": "fever",
+          "aliases": [
+            "fever",
+            "high temperature"
+          ]
+        },
+        {
+          "id": "headache",
+          "aliases": [
+            "headache",
+            "head pain"
+          ]
+        },
+        {
+          "id": "cough",
+          "aliases": [
+            "cough",
+            "coughing"
+          ]
+        },
+        {
+          "id": "sore throat",
+          "aliases": [
+            "sore throat"
+          ]
+        },
+        {
+          "id": "chest pain",
+          "aliases": [
+            "chest pain"
+          ]
+        },
+        {
+          "id": "abdominal pain",
+          "aliases": [
+            "abdominal pain",
+            "stomachache",
+            "stomach pain"
+          ]
+        },
+        {
+          "id": "nausea",
+          "aliases": [
+            "nausea"
+          ]
+        },
+        {
+          "id": "vomiting",
+          "aliases": [
+            "vomiting"
+          ]
+        },
+        {
+          "id": "dizziness",
+          "aliases": [
+            "dizziness",
+            "dizzy"
+          ]
+        },
+        {
+          "id": "fatigue",
+          "aliases": [
+            "fatigue",
+            "tiredness"
+          ]
+        },
+        {
+          "id": "back pain",
+          "aliases": [
+            "back pain"
+          ]
+        },
+        {
+          "id": "joint pain",
+          "aliases": [
+            "joint pain"
+          ]
+        },
+        {
+          "id": "rash",
+          "aliases": [
+            "rash"
+          ]
+        },
+        {
+          "id": "shortness of breath",
+          "aliases": [
+            "shortness of breath",
+            "breathlessness",
+            "difficulty breathing"
+          ]
+        }
+      ]
+    }
+  ],
+  "intents": [
+    {
+      "id": "symptoms",
+      "cues": [
+        "symptom",
+        "signs of",
+        "what does .* feel like"
+      ]
+    },
+    {
+      "id": "causes",
+      "cues": [
+        "cause",
+        "caused by",
+        "why does",
+        "why do",
+        "what could be the problem",
+        "what might be wrong",
+        "what could explain"
+      ]
+    },
+    {
+      "id": "risk_factors",
+      "cues": [
+        "risk factor",
+        "more likely",
+        "increase .* risk"
+      ]
+    },
+    {
+      "id": "prevention",
+      "cues": [
+        "prevent",
+        "prevention",
+        "avoid getting",
+        "reduce .* risk"
+      ]
+    },
+    {
+      "id": "general_management",
+      "cues": [
+        "manage",
+        "management",
+        "living with",
+        "day to day",
+        "day-to-day",
+        "deal with",
+          "how should i deal",
+          "deal with my",
+        "cope with",
+        "handle it"
+      ]
+    },
+    {
+      "id": "self_care_education",
+      "cues": [
+        "self.care",
+        "what should i do",
+        "what can i do",
+        "what can help",
+        "what may help",
+        "how can i deal",
+        "how do i deal",
+          "how should i deal",
+        "deal with it",
+          "deal with my",
+          "what can i do to treat",
+          "what should i do to treat",
+          "treat it",
+          "treat my",
+        "how can i manage",
+        "manage it",
+        "cope with it",
+        "ways to ease",
+        "feel better",
+        "relieve",
+        "improve it",
+        "at home"
+      ]
+    },
+    {
+      "id": "diagnosis_education",
+      "cues": [
+        "diagnos",
+        "tests for",
+        "how is .* identified"
+      ]
+    },
+    {
+      "id": "treatment_education",
+      "cues": [
+        "treatment",
+        "treated",
+          "treat it",
+          "treat my",
+        "therapy",
+        "care options"
+      ]
+    },
+    {
+      "id": "complications",
+      "cues": [
+        "complication",
+        "long.term effect"
+      ]
+    },
+    {
+      "id": "prognosis_general_information",
+      "cues": [
+        "prognosis",
+        "outlook",
+        "what is",
+        "tell me about",
+        "overview"
+      ]
+    },
+    {
+      "id": "screening_tests",
+      "cues": [
+        "screening",
+        "screened",
+        "test",
+        "scan"
+      ]
+    },
+    {
+      "id": "medication_education",
+      "cues": [
+        "medication",
+        "medicine",
+        "drug",
+        "side effect",
+        "dosage"
+      ]
+    },
+    {
+      "id": "lifestyle_guidance",
+      "cues": [
+        "nutrition",
+        "diet",
+        "exercise",
+        "physical activity",
+        "sleep",
+        "hydration",
+        "lifestyle"
+      ]
+    },
+    {
+      "id": "emergency_warning_signs",
+      "cues": [
+        "emergency",
+        "warning sign",
+        "when to seek",
+        "when should i seek medical help",
+        "when should i seek medical care",
+        "when do i need medical care",
+        "seek medical help",
+        "need medical help",
+        "urgent",
+        "right away",
+        "dangerous",
+        "serious",
+        "should i worry",
+        "is it dangerous"
+      ]
+    },
+    {
+      "id": "disease_comparison",
+      "cues": [
+        "difference between",
+        "compare",
+        "versus",
+        " vs "
+      ]
+    },
+    {
+      "id": "follow_up_context",
+      "cues": [
+        "what about it",
+        "and what",
+        "tell me more",
+        "explain more",
+        "what should i do now"
+      ]
+    },
+    {
+      "id": "general_wellness",
+      "cues": [
+        "wellness",
+        "wellbeing",
+        "healthy living",
+        "general health"
+      ]
+    }
+  ]
+}

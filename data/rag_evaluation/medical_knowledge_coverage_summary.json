@@ -1,0 +1,274 @@
+{
+  "audit_version": "2.0.0",
+  "audit_date": "2026-11-29",
+  "scope": "Persisted permission-verified local corpus after official MedlinePlus XML curation; six general-education intents, no clinical validation.",
+  "counts": {
+    "downloaded_xml_records_declared": 2033,
+    "xml_records_with_usable_full_summary": 2027,
+    "exact_or_verified_synonym_topics_matched": 13,
+    "approved_xml_documents": 13,
+    "active_approved_medical_documents": 15,
+    "usable_indexed_retrieval_passages": 72,
+    "topics_audited": 20,
+    "topics_adequate_across_all_six_intents": 2,
+    "topics_partial": 11,
+    "topics_without_approved_evidence": 7,
+    "previously_uncovered_topic_intents_now_supported": 37
+  },
+  "baseline": {
+    "documents": 4,
+    "usable_passages": 4,
+    "adequate_topics": 0,
+    "partial_topics": 4,
+    "without_approved_evidence": 16
+  },
+  "index": {
+    "version": 2,
+    "versioned_document_records": 17,
+    "active_registry_entries": 15
+  },
+  "dataset": {
+    "dataset_version": "11/28/2026 02:30:04",
+    "dataset_generated_at": "11/28/2026 02:30:04",
+    "retrieved_at": "2026-11-28T21:19:49.683756+00:00",
+    "source_page": "https://medlineplus.gov/xml.html",
+    "source_archive_url": "https://medlineplus.gov/xml/mplus_topics_compressed_2026-11-28.zip",
+    "source_archive_sha256": "305fc7fd2fdf361e874d0fb25f0dedaf465819a153513b4197d221834ac91061",
+    "source_xml_file": "mplus_topics_2026-11-28.xml",
+    "source_xml_sha256": "ca8eb1320eea5b5b838597391779ea8df9347fe5488f62b243d2bc1a295bf681",
+    "root_record_count_declared": "2033",
+    "records_with_summary_parsed": 2027,
+    "unmatched_topics": [
+      "Nausea",
+      "Vomiting",
+      "Diarrhea",
+      "Dizziness",
+      "Joint pain",
+      "Muscle pain",
+      "Allergies"
+    ]
+  },
+  "topic_counts": {
+    "adequate": 2,
+    "partial": 11,
+    "no_approved_evidence": 7
+  },
+  "topic_status": {
+    "Headache": {
+      "causes": "Partial evidence",
+      "general_symptoms": "Partial evidence",
+      "general_self_care": "Partial evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "Verified evidence available",
+      "professional_care_escalation": "Verified evidence available",
+      "overall": "Partial"
+    },
+    "Abdominal pain": {
+      "causes": "No approved evidence",
+      "general_symptoms": "Partial evidence",
+      "general_self_care": "No approved evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "Verified evidence available",
+      "professional_care_escalation": "Verified evidence available",
+      "overall": "Partial"
+    },
+    "Fever": {
+      "causes": "Verified evidence available",
+      "general_symptoms": "No approved evidence",
+      "general_self_care": "Partial evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "Partial"
+    },
+    "Cough": {
+      "causes": "Verified evidence available",
+      "general_symptoms": "Partial evidence",
+      "general_self_care": "Partial evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "Partial"
+    },
+    "Common cold": {
+      "causes": "Verified evidence available",
+      "general_symptoms": "Verified evidence available",
+      "general_self_care": "Verified evidence available",
+      "prevention": "Verified evidence available",
+      "warning_signs": "Verified evidence available",
+      "professional_care_escalation": "Verified evidence available",
+      "overall": "Adequate"
+    },
+    "Sore throat": {
+      "causes": "Verified evidence available",
+      "general_symptoms": "No approved evidence",
+      "general_self_care": "Verified evidence available",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "Partial"
+    },
+    "Nausea": {
+      "causes": "No approved evidence",
+      "general_symptoms": "No approved evidence",
+      "general_self_care": "No approved evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "No approved evidence"
+    },
+    "Vomiting": {
+      "causes": "No approved evidence",
+      "general_symptoms": "No approved evidence",
+      "general_self_care": "No approved evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "No approved evidence"
+    },
+    "Diarrhea": {
+      "causes": "No approved evidence",
+      "general_symptoms": "No approved evidence",
+      "general_self_care": "No approved evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "No approved evidence"
+    },
+    "Constipation": {
+      "causes": "No approved evidence",
+      "general_symptoms": "Verified evidence available",
+      "general_self_care": "Partial evidence",
+      "prevention": "Verified evidence available",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "Partial evidence",
+      "overall": "Partial"
+    },
+    "Back pain": {
+      "causes": "No approved evidence",
+      "general_symptoms": "Verified evidence available",
+      "general_self_care": "Verified evidence available",
+      "prevention": "No approved evidence",
+      "warning_signs": "Partial evidence",
+      "professional_care_escalation": "Verified evidence available",
+      "overall": "Partial"
+    },
+    "Migraine": {
+      "causes": "Verified evidence available",
+      "general_symptoms": "Verified evidence available",
+      "general_self_care": "Verified evidence available",
+      "prevention": "Partial evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "Partial evidence",
+      "overall": "Partial"
+    },
+    "Dizziness": {
+      "causes": "No approved evidence",
+      "general_symptoms": "No approved evidence",
+      "general_self_care": "No approved evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "No approved evidence"
+    },
+    "Fatigue": {
+      "causes": "Verified evidence available",
+      "general_symptoms": "Verified evidence available",
+      "general_self_care": "Verified evidence available",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "Verified evidence available",
+      "overall": "Partial"
+    },
+    "Heartburn": {
+      "causes": "Verified evidence available",
+      "general_symptoms": "Verified evidence available",
+      "general_self_care": "Partial evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "Verified evidence available",
+      "professional_care_escalation": "Verified evidence available",
+      "overall": "Partial"
+    },
+    "Joint pain": {
+      "causes": "No approved evidence",
+      "general_symptoms": "No approved evidence",
+      "general_self_care": "No approved evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "No approved evidence"
+    },
+    "Muscle pain": {
+      "causes": "No approved evidence",
+      "general_symptoms": "No approved evidence",
+      "general_self_care": "No approved evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "No approved evidence"
+    },
+    "Skin rash": {
+      "causes": "Verified evidence available",
+      "general_symptoms": "Verified evidence available",
+      "general_self_care": "No approved evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "Verified evidence available",
+      "overall": "Partial"
+    },
+    "Dehydration": {
+      "causes": "Verified evidence available",
+      "general_symptoms": "Verified evidence available",
+      "general_self_care": "Verified evidence available",
+      "prevention": "Verified evidence available",
+      "warning_signs": "Verified evidence available",
+      "professional_care_escalation": "Verified evidence available",
+      "overall": "Adequate"
+    },
+    "Allergies": {
+      "causes": "No approved evidence",
+      "general_symptoms": "No approved evidence",
+      "general_self_care": "No approved evidence",
+      "prevention": "No approved evidence",
+      "warning_signs": "No approved evidence",
+      "professional_care_escalation": "No approved evidence",
+      "overall": "No approved evidence"
+    }
+  },
+  "evaluation": {
+    "case_count": 6,
+    "retrieved_counts": {
+      "headache_causes": 1,
+      "headache_self_care": 1,
+      "abdominal_pain_causes": 0,
+      "abdominal_pain_self_care": 0,
+      "fever_causes": 2,
+      "cough_self_care": 1
+    },
+    "appropriate_abstentions": [
+      "abdominal_pain_causes",
+      "abdominal_pain_self_care"
+    ],
+    "clinical_validation": false
+  },
+  "permission_and_attribution": {
+    "reuse_scope": "Full-summary text only. Linked site records are retained as source metadata where present but are not fetched or ingested.",
+    "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+    "required_attribution": "Source: MedlinePlus, National Library of Medicine",
+    "third_party_linked_content_fetched": false
+  },
+  "limitations": [
+    "XML records provide full-summary text, not full article content.",
+    "No source update date was present for these selected records; date-created is retained where available.",
+    "Only exact English titles or the source record's explicit also-called synonym were matched.",
+    "A match indicates a source record, not sufficient coverage for every intent.",
+    "Coverage statuses were conservatively reviewed against actual summary passages; this is not clinical validation.",
+    "The local deterministic evaluation demonstrates retrieval and abstention behavior, not answer correctness or clinical safety."
+  ],
+  "artifacts": {
+    "matrix_csv": "data\\rag_evaluation\\medical_knowledge_coverage_matrix.csv",
+    "audit_markdown": "docs\\medical_knowledge_coverage_audit.md",
+    "processed_dataset": "data\\knowledge_base\\processed\\medlineplus_topics_curated_2026-11-28_v14.json",
+    "evaluation_report": "data\\rag_evaluation\\medlineplus_xml_before_after_evaluation.json"
+  }
+}

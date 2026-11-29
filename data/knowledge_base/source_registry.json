@@ -1,0 +1,565 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "medlineplus-cough",
+      "title": "Cough",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/cough.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Lungs and Breathing",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/cough.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "self_care_education"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "1543",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Lungs and Breathing",
+          "id": "15",
+          "url": "https://medlineplus.gov/lungsandbreathing.html"
+        },
+        {
+          "title": "Ear, Nose and Throat",
+          "id": "16",
+          "url": "https://medlineplus.gov/earnoseandthroat.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-headache",
+      "title": "Headache",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/headache.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Brain and Nerves",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/headache.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "medication_education",
+        "professional_care",
+        "self_care_education",
+        "warning_signs"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "273",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Brain and Nerves",
+          "id": "14",
+          "url": "https://medlineplus.gov/brainandnerves.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-chest-pain",
+      "title": "Chest Pain",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/chestpain.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Heart and urgent care",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies health topic summaries as public domain. This exact allowlisted URL is a health topic summary, not a licensed medical encyclopedia article. See https://medlineplus.gov/about/using/usingcontent/.",
+      "supported_intents": [
+        "causes",
+        "emergency_warning_signs"
+      ],
+      "population_applicability": "general; not age-specific",
+      "extraction_method": "official_api_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/chestpain.html"
+      ],
+      "active": true
+    },
+    {
+      "id": "icmr-headache-warning-signs",
+      "title": "Headache red flag signs and referral",
+      "source_name": "ICMR / Department of Health Research, Ministry of Health and Family Welfare, Government of India",
+      "source_url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952344_neurology_headache.pdf",
+      "publisher": "Indian Council of Medical Research",
+      "category": "Neurological health",
+      "publication_date": "2019-10",
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "ICMR website copyright policy permits free, accurate reproduction with prominent source acknowledgment and excludes third-party material. Only the clearly labeled red-flag/referral section was manually reviewed and transcribed; medication and treatment tables are excluded. See https://www.icmr.gov.in/copyright-policy.",
+      "supported_intents": [
+        "emergency_warning_signs"
+      ],
+      "population_applicability": "general headache warning signs; workflow originally prepared for health workers",
+      "extraction_method": "manually reviewed red-flag/referral section of official PDF",
+      "attribution": "Source: ICMR and Department of Health Research, Ministry of Health and Family Welfare, Government of India (2019)",
+      "allowed_url_prefixes": [
+        "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952344_neurology_headache.pdf"
+      ],
+      "active": true
+    },
+    {
+      "id": "medlineplus-topic-3061",
+      "title": "Abdominal Pain",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/abdominalpain.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Digestive System",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/abdominalpain.html"
+      ],
+      "supported_intents": [
+        "professional_care",
+        "warning_signs"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "3061",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Digestive System",
+          "id": "2",
+          "url": "https://medlineplus.gov/digestivesystem.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-511",
+      "title": "Fever",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/fever.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Infections",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/fever.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "medication_education",
+        "self_care_education",
+        "treatment_education"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "511",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Infections",
+          "id": "12",
+          "url": "https://medlineplus.gov/infections.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-196",
+      "title": "Common Cold",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/commoncold.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Infections",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/commoncold.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "medication_education",
+        "prevention",
+        "professional_care",
+        "self_care_education",
+        "symptoms",
+        "treatment_education"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "196",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Infections",
+          "id": "12",
+          "url": "https://medlineplus.gov/infections.html"
+        },
+        {
+          "title": "Ear, Nose and Throat",
+          "id": "16",
+          "url": "https://medlineplus.gov/earnoseandthroat.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-4748",
+      "title": "Sore Throat",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/sorethroat.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Ear, Nose and Throat",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/sorethroat.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "medication_education",
+        "self_care_education",
+        "treatment_education"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "4748",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Ear, Nose and Throat",
+          "id": "16",
+          "url": "https://medlineplus.gov/earnoseandthroat.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-200",
+      "title": "Constipation",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/constipation.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Digestive System",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/constipation.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "prevention",
+        "self_care_education",
+        "symptoms"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "200",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Digestive System",
+          "id": "2",
+          "url": "https://medlineplus.gov/digestivesystem.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-157",
+      "title": "Back Pain",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/backpain.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Bones, Joints and Muscles",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/backpain.html"
+      ],
+      "supported_intents": [
+        "medication_education",
+        "professional_care",
+        "self_care_education",
+        "symptoms",
+        "treatment_education"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "157",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Bones, Joints and Muscles",
+          "id": "10",
+          "url": "https://medlineplus.gov/bonesjointsandmuscles.html"
+        },
+        {
+          "title": "Brain and Nerves",
+          "id": "14",
+          "url": "https://medlineplus.gov/brainandnerves.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-3157",
+      "title": "Migraine",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/migraine.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Brain and Nerves",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/migraine.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "medication_education",
+        "prevention",
+        "risk_factors",
+        "self_care_education",
+        "symptoms",
+        "treatment_education"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "3157",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Brain and Nerves",
+          "id": "14",
+          "url": "https://medlineplus.gov/brainandnerves.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-5324",
+      "title": "Fatigue",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/fatigue.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Symptoms",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/fatigue.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "diagnosis_education",
+        "professional_care",
+        "self_care_education",
+        "symptoms"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "5324",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-1653",
+      "title": "Heartburn",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/heartburn.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Digestive System",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/heartburn.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "medication_education",
+        "symptoms",
+        "warning_signs"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "1653",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Digestive System",
+          "id": "2",
+          "url": "https://medlineplus.gov/digestivesystem.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-208",
+      "title": "Rashes",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/rashes.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Skin, Hair and Nails",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/rashes.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "professional_care",
+        "symptoms",
+        "treatment_education"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "208",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Skin, Hair and Nails",
+          "id": "18",
+          "url": "https://medlineplus.gov/skinhairandnails.html"
+        }
+      ]
+    },
+    {
+      "id": "medlineplus-topic-6051",
+      "title": "Dehydration",
+      "source_name": "MedlinePlus, U.S. National Library of Medicine",
+      "source_url": "https://medlineplus.gov/dehydration.html",
+      "publisher": "U.S. National Library of Medicine",
+      "category": "Symptoms",
+      "publication_date": null,
+      "updated_date": null,
+      "permissions_verified": true,
+      "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+      "allowed_url_prefixes": [
+        "https://medlineplus.gov/dehydration.html"
+      ],
+      "supported_intents": [
+        "causes",
+        "diagnosis_education",
+        "prevention",
+        "professional_care",
+        "risk_factors",
+        "self_care_education",
+        "symptoms",
+        "treatment_education",
+        "warning_signs"
+      ],
+      "population_applicability": "Passage-level structured metadata is authoritative.",
+      "population_metadata_schema": "passage_population_v1",
+      "extraction_method": "official_medlineplus_xml_full_summary",
+      "attribution": "Source: MedlinePlus, National Library of Medicine",
+      "active": true,
+      "medlineplus_topic_id": "6051",
+      "language": "English",
+      "topic_groups": [
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        },
+        {
+          "title": "Metabolic Problems",
+          "id": "40",
+          "url": "https://medlineplus.gov/metabolicproblems.html"
+        }
+      ]
+    }
+  ]
+}

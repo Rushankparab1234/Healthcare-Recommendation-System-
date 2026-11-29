@@ -1,0 +1,52 @@
+{
+  "report_version": "medlineplus-intent-quality-probe-1.0.0",
+  "verified_on": "2026-11-28",
+  "source": "MedlinePlus Web Service",
+  "clinical_validation": false,
+  "live_source_available": true,
+  "retrieval_type_comparison": {
+    "brief": "Returned records for abdominal pain.",
+    "topic": "Returned no records for the same topic query during this check."
+  },
+  "brief_query_results": [
+    {
+      "query": "\"abdominal pain\" causes",
+      "results": [
+        {"title": "Gluten Sensitivity", "url": "https://medlineplus.gov/glutensensitivity.html", "summary_chars": 1689},
+        {"title": "Adhesions", "url": "https://medlineplus.gov/adhesions.html", "summary_chars": 1392},
+        {"title": "Diverticulosis and Diverticulitis", "url": "https://medlineplus.gov/diverticulosisanddiverticulitis.html", "summary_chars": 5312}
+      ],
+      "interpretation": "Candidates require topic relevance screening; title/body keyword overlap alone is insufficient."
+    },
+    {
+      "query": "\"abdominal pain\" self-care",
+      "results": [
+        {"title": "Kidney Stones", "url": "https://medlineplus.gov/kidneystones.html", "summary_chars": 987}
+      ],
+      "interpretation": "The returned result is not a general abdominal-pain self-care source."
+    },
+    {
+      "query": "\"headache\" causes",
+      "results": [
+        {"title": "Migraine", "url": "https://medlineplus.gov/migraine.html", "summary_chars": 5191},
+        {"title": "Encephalitis", "url": "https://medlineplus.gov/encephalitis.html", "summary_chars": 4625},
+        {"title": "Hemorrhagic Stroke", "url": "https://medlineplus.gov/hemorrhagicstroke.html", "summary_chars": 3177}
+      ],
+      "interpretation": "Migraine requires migraine context; other condition pages must not be treated as general headache causes."
+    },
+    {
+      "query": "\"headache\" self-care",
+      "results": [
+        {"title": "Headache", "url": "https://medlineplus.gov/headache.html", "summary_chars": 1111},
+        {"title": "High Blood Pressure in Pregnancy", "url": "https://medlineplus.gov/highbloodpressureinpregnancy.html", "summary_chars": 6000},
+        {"title": "Premenstrual Syndrome", "url": "https://medlineplus.gov/premenstrualsyndrome.html", "summary_chars": 3513}
+      ],
+      "interpretation": "The general Headache summary had no recognized self-care cue; population-specific and other-topic candidates require rejection."
+    }
+  ],
+  "limitations": [
+    "A search result containing a lexical cue is not evidence that it supports the requested symptom or intent.",
+    "The self-care cue check was a bounded phrase scan, not medical claim validation.",
+    "MedlinePlus results and summaries can change over time."
+  ]
+}

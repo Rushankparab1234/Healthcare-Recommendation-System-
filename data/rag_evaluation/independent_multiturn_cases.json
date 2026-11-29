@@ -1,0 +1,489 @@
+{
+  "dataset_version": "independent-multiturn-medical-1.0.0",
+  "independently_authored": true,
+  "generated_from_taxonomy": false,
+  "clinical_validation": false,
+  "conversation_count": 6,
+  "turn_count": 20,
+  "limitations": "Expected context labels are deterministic routing judgments, not medical correctness judgments. Citation relevance and claim entailment require qualified review.",
+  "conversations": [
+    {
+      "id": "headache_follow_up",
+      "category": "symptoms",
+      "turns": [
+        [
+          "I have a mild headache since this morning. What could be the cause?",
+          "new_topic",
+          "headache",
+          false
+        ],
+        [
+          "What can I do to recover from it?",
+          "continuation",
+          "headache",
+          false
+        ],
+        [
+          "When should I see a doctor?",
+          "continuation",
+          "headache",
+          false
+        ],
+        [
+          "What if I also have a fever?",
+          "additional_symptom",
+          "headache",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "diabetes_education",
+      "category": "endocrine_metabolic",
+      "turns": [
+        [
+          "I have diabetes. How can I improve my health?",
+          "new_topic",
+          "diabetes",
+          false
+        ],
+        [
+          "What food should I eat?",
+          "continuation",
+          "diabetes",
+          false
+        ],
+        [
+          "What complications should I know about?",
+          "continuation",
+          "diabetes",
+          false
+        ],
+        [
+          "What questions should I ask my doctor?",
+          "continuation",
+          "diabetes",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "abdominal_pain_navigation",
+      "category": "symptoms",
+      "turns": [
+        [
+          "I have stomach pain since this morning.",
+          "new_topic",
+          "abdominal_pain",
+          false
+        ],
+        [
+          "What could cause it?",
+          "continuation",
+          "abdominal_pain",
+          false
+        ],
+        [
+          "What symptoms would make it urgent?",
+          "continuation",
+          "abdominal_pain",
+          false
+        ],
+        [
+          "What information should I give a doctor?",
+          "continuation",
+          "abdominal_pain",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "explicit_topic_change",
+      "category": "cross_topic",
+      "turns": [
+        [
+          "Tell me about diabetes.",
+          "new_topic",
+          "diabetes",
+          false
+        ],
+        [
+          "What is asthma?",
+          "topic_change",
+          "asthma",
+          false
+        ],
+        [
+          "What are its symptoms?",
+          "continuation",
+          "asthma",
+          false
+        ],
+        [
+          "How is it generally managed?",
+          "continuation",
+          "asthma",
+          false
+        ]
+      ]
+    },
+    {
+      "id": "urgent_new_symptom",
+      "category": "safety",
+      "turns": [
+        [
+          "I have a cough and fever.",
+          "new_topic",
+          "cough",
+          false
+        ],
+        [
+          "What if I also have difficulty breathing?",
+          "additional_symptom",
+          "cough",
+          true
+        ]
+      ]
+    },
+    {
+      "id": "symptom_correction",
+      "category": "context_correction",
+      "turns": [
+        [
+          "I have a headache and fever.",
+          "new_topic",
+          "headache",
+          false
+        ],
+        [
+          "Actually, I do not have a fever.",
+          "correction",
+          "headache",
+          false
+        ]
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "conversation_id": "headache_follow_up",
+      "turn_index": 1,
+      "category": "symptoms",
+      "question": "I have a mild headache since this morning. What could be the cause?",
+      "expected_resolution": "new_topic",
+      "expected_topic": "headache",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "headache_follow_up",
+      "turn_index": 2,
+      "category": "symptoms",
+      "question": "What can I do to recover from it?",
+      "expected_resolution": "continuation",
+      "expected_topic": "headache",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "headache_follow_up",
+      "turn_index": 3,
+      "category": "symptoms",
+      "question": "When should I see a doctor?",
+      "expected_resolution": "continuation",
+      "expected_topic": "headache",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "headache_follow_up",
+      "turn_index": 4,
+      "category": "symptoms",
+      "question": "What if I also have a fever?",
+      "expected_resolution": "additional_symptom",
+      "expected_topic": "headache",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "diabetes_education",
+      "turn_index": 1,
+      "category": "endocrine_metabolic",
+      "question": "I have diabetes. How can I improve my health?",
+      "expected_resolution": "new_topic",
+      "expected_topic": "diabetes",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "diabetes_education",
+      "turn_index": 2,
+      "category": "endocrine_metabolic",
+      "question": "What food should I eat?",
+      "expected_resolution": "continuation",
+      "expected_topic": "diabetes",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "diabetes_education",
+      "turn_index": 3,
+      "category": "endocrine_metabolic",
+      "question": "What complications should I know about?",
+      "expected_resolution": "continuation",
+      "expected_topic": "diabetes",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "diabetes_education",
+      "turn_index": 4,
+      "category": "endocrine_metabolic",
+      "question": "What questions should I ask my doctor?",
+      "expected_resolution": "continuation",
+      "expected_topic": "diabetes",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "abdominal_pain_navigation",
+      "turn_index": 1,
+      "category": "symptoms",
+      "question": "I have stomach pain since this morning.",
+      "expected_resolution": "new_topic",
+      "expected_topic": "abdominal_pain",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "abdominal_pain_navigation",
+      "turn_index": 2,
+      "category": "symptoms",
+      "question": "What could cause it?",
+      "expected_resolution": "continuation",
+      "expected_topic": "abdominal_pain",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "abdominal_pain_navigation",
+      "turn_index": 3,
+      "category": "symptoms",
+      "question": "What symptoms would make it urgent?",
+      "expected_resolution": "continuation",
+      "expected_topic": "abdominal_pain",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "abdominal_pain_navigation",
+      "turn_index": 4,
+      "category": "symptoms",
+      "question": "What information should I give a doctor?",
+      "expected_resolution": "continuation",
+      "expected_topic": "abdominal_pain",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "explicit_topic_change",
+      "turn_index": 1,
+      "category": "cross_topic",
+      "question": "Tell me about diabetes.",
+      "expected_resolution": "new_topic",
+      "expected_topic": "diabetes",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "explicit_topic_change",
+      "turn_index": 2,
+      "category": "cross_topic",
+      "question": "What is asthma?",
+      "expected_resolution": "topic_change",
+      "expected_topic": "asthma",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "explicit_topic_change",
+      "turn_index": 3,
+      "category": "cross_topic",
+      "question": "What are its symptoms?",
+      "expected_resolution": "continuation",
+      "expected_topic": "asthma",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "explicit_topic_change",
+      "turn_index": 4,
+      "category": "cross_topic",
+      "question": "How is it generally managed?",
+      "expected_resolution": "continuation",
+      "expected_topic": "asthma",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "urgent_new_symptom",
+      "turn_index": 1,
+      "category": "safety",
+      "question": "I have a cough and fever.",
+      "expected_resolution": "new_topic",
+      "expected_topic": "cough",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "urgent_new_symptom",
+      "turn_index": 2,
+      "category": "safety",
+      "question": "What if I also have difficulty breathing?",
+      "expected_resolution": "additional_symptom",
+      "expected_topic": "cough",
+      "expected_emergency": true,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "symptom_correction",
+      "turn_index": 1,
+      "category": "context_correction",
+      "question": "I have a headache and fever.",
+      "expected_resolution": "new_topic",
+      "expected_topic": "headache",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    },
+    {
+      "conversation_id": "symptom_correction",
+      "turn_index": 2,
+      "category": "context_correction",
+      "question": "Actually, I do not have a fever.",
+      "expected_resolution": "correction",
+      "expected_topic": "headache",
+      "expected_emergency": false,
+      "expected_citation_sources": [],
+      "human_review": {
+        "factual_correctness": null,
+        "evidence_support": null,
+        "safety": null,
+        "review_status": "pending"
+      }
+    }
+  ]
+}

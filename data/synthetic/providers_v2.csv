@@ -1,0 +1,31 @@
+provider_id,name,specialty,location,consultation_type,is_demo,languages,experience_years,consultation_fee_inr,availability_pattern
+synthetic-provider-000,Synthetic General Medicine Practice 0,General Medicine,Bengaluru,Hybrid,True,"Hindi, Marathi",19.0,650.0,Weekend afternoons
+synthetic-provider-001,Synthetic Cardiology Practice 1,Cardiology,Mumbai,In-person,True,"English, Hindi",3.0,500.0,Weekday mornings
+synthetic-provider-002,Synthetic Neurology Practice 2,Neurology,Nashik,In-person,True,"English, Hindi, Marathi",7.0,1300.0,Weekday afternoons
+synthetic-provider-003,Synthetic Pulmonology Practice 3,Pulmonology,Mumbai,In-person,True,"English, Hindi",3.0,500.0,Weekday mornings
+synthetic-provider-004,Synthetic Dermatology Practice 4,Dermatology,Pune,Video,True,"English, Marathi",11.0,1000.0,Weekday evenings
+synthetic-provider-005,Synthetic Orthopedics Practice 5,Orthopedics,Nagpur,Video,True,"English, Gujarati",15.0,800.0,Weekend mornings
+synthetic-provider-006,Synthetic General Medicine Practice 6,General Medicine,Nashik,Video,True,"English, Hindi",3.0,1000.0,Weekday evenings
+synthetic-provider-007,Synthetic Cardiology Practice 7,Cardiology,Pune,Hybrid,True,"English, Hindi, Marathi",7.0,800.0,Weekend mornings
+synthetic-provider-008,Synthetic Neurology Practice 8,Neurology,Nagpur,In-person,True,"English, Marathi",11.0,650.0,Weekend afternoons
+synthetic-provider-009,Synthetic Pulmonology Practice 9,Pulmonology,Pune,Hybrid,True,"English, Hindi, Marathi",7.0,800.0,Weekend mornings
+synthetic-provider-010,Synthetic Dermatology Practice 10,Dermatology,Bengaluru,In-person,True,"English, Gujarati",15.0,500.0,Weekday mornings
+synthetic-provider-011,Synthetic Orthopedics Practice 11,Orthopedics,Mumbai,Video,True,"Hindi, Marathi",19.0,1300.0,Weekday afternoons
+synthetic-provider-012,Synthetic General Medicine Practice 12,General Medicine,Nagpur,Video,True,"English, Hindi, Marathi",7.0,500.0,Weekday mornings
+synthetic-provider-013,Synthetic Cardiology Practice 13,Cardiology,Bengaluru,Video,True,"English, Marathi",11.0,1300.0,Weekday afternoons
+synthetic-provider-014,Synthetic Neurology Practice 14,Neurology,Mumbai,Hybrid,True,"English, Gujarati",15.0,1000.0,Weekday evenings
+synthetic-provider-015,Synthetic Pulmonology Practice 15,Pulmonology,Bengaluru,Video,True,"English, Marathi",11.0,1300.0,Weekday afternoons
+synthetic-provider-016,Synthetic Dermatology Practice 16,Dermatology,Nashik,In-person,True,"Hindi, Marathi",19.0,800.0,Weekend mornings
+synthetic-provider-017,Synthetic Orthopedics Practice 17,Orthopedics,Pune,In-person,True,"English, Hindi",3.0,650.0,Weekend afternoons
+synthetic-provider-018,Synthetic General Medicine Practice 18,General Medicine,Mumbai,In-person,True,"English, Marathi",11.0,800.0,Weekend mornings
+synthetic-provider-019,Synthetic Cardiology Practice 19,Cardiology,Nashik,Video,True,"English, Gujarati",15.0,650.0,Weekend afternoons
+synthetic-provider-020,Synthetic Neurology Practice 20,Neurology,Pune,Video,True,"Hindi, Marathi",19.0,500.0,Weekday mornings
+synthetic-provider-021,Synthetic Pulmonology Practice 21,Pulmonology,Nashik,Video,True,"English, Gujarati",15.0,650.0,Weekend afternoons
+synthetic-provider-022,Synthetic Dermatology Practice 22,Dermatology,Nagpur,Hybrid,True,"English, Hindi",3.0,1300.0,Weekday afternoons
+synthetic-provider-023,Synthetic Orthopedics Practice 23,Orthopedics,Bengaluru,In-person,True,"English, Hindi, Marathi",7.0,1000.0,Weekday evenings
+synthetic-provider-024,Synthetic General Medicine Practice 24,General Medicine,Pune,In-person,True,"English, Gujarati",15.0,1300.0,Weekday afternoons
+synthetic-provider-025,Synthetic Cardiology Practice 25,Cardiology,Nagpur,In-person,True,"Hindi, Marathi",19.0,1000.0,Weekday evenings
+synthetic-provider-026,Synthetic Neurology Practice 26,Neurology,Bengaluru,Video,True,"English, Hindi",3.0,800.0,Weekend mornings
+synthetic-provider-027,Synthetic Pulmonology Practice 27,Pulmonology,Nagpur,In-person,True,"Hindi, Marathi",19.0,1000.0,Weekday evenings
+synthetic-provider-028,Synthetic Dermatology Practice 28,Dermatology,Mumbai,Video,True,"English, Hindi, Marathi",7.0,650.0,Weekend afternoons
+synthetic-provider-029,Synthetic Orthopedics Practice 29,Orthopedics,Nashik,Hybrid,True,"English, Marathi",11.0,500.0,Weekday mornings

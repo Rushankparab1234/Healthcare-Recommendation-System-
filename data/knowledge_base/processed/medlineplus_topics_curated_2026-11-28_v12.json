@@ -1,0 +1,2865 @@
+{
+  "processed_format_version": 12,
+  "dataset_version": "11/28/2026 02:30:04",
+  "dataset_generated_at": "11/28/2026 02:30:04",
+  "retrieved_at": "2026-11-28T21:19:49.683756+00:00",
+  "source_page": "https://medlineplus.gov/xml.html",
+  "source_archive_url": "https://medlineplus.gov/xml/mplus_topics_compressed_2026-11-28.zip",
+  "source_archive_file": "mplus_topics_compressed_2026-11-28.zip",
+  "source_archive_sha256": "305fc7fd2fdf361e874d0fb25f0dedaf465819a153513b4197d221834ac91061",
+  "source_xml_file": "mplus_topics_2026-11-28.xml",
+  "source_xml_sha256": "ca8eb1320eea5b5b838597391779ea8df9347fe5488f62b243d2bc1a295bf681",
+  "root_record_count_declared": "2033",
+  "records_with_summary_parsed": 2027,
+  "initial_scope_topics": [
+    "Headache",
+    "Abdominal pain",
+    "Fever",
+    "Cough",
+    "Common cold",
+    "Sore throat",
+    "Nausea",
+    "Vomiting",
+    "Diarrhea",
+    "Constipation",
+    "Back pain",
+    "Migraine",
+    "Dizziness",
+    "Fatigue",
+    "Heartburn",
+    "Joint pain",
+    "Muscle pain",
+    "Skin rash",
+    "Dehydration",
+    "Allergies"
+  ],
+  "matched_topic_count": 13,
+  "unmatched_topics": [
+    "Nausea",
+    "Vomiting",
+    "Diarrhea",
+    "Dizziness",
+    "Joint pain",
+    "Muscle pain",
+    "Allergies"
+  ],
+  "population_overrides": {
+    "manifest": "data\\knowledge_base\\metadata_overrides.json",
+    "approved_override_ids_applied": [],
+    "approved_override_ids_unmatched": [],
+    "automatic_review_queue_ids": [
+      "medlineplus:1653:passage:a13e5c0ae0e60944",
+      "medlineplus:511:passage:5a1aa3803e4918b4",
+      "medlineplus:6051:passage:b9529af99e359bdd"
+    ]
+  },
+  "publisher": "U.S. National Library of Medicine",
+  "source_name": "MedlinePlus, U.S. National Library of Medicine",
+  "attribution": "Source: MedlinePlus, National Library of Medicine",
+  "permission_basis": "MedlinePlus identifies summaries on health-topic pages as public domain and permits use of its XML data with MedlinePlus attribution. Only full-summary text is ingested. Linked site records and their contents are not fetched or copied. See https://medlineplus.gov/about/using/usingcontent/ and https://medlineplus.gov/xml.html.",
+  "reuse_scope": "Full-summary text only. Linked site records are retained as source metadata where present but are not fetched or ingested.",
+  "records": [
+    {
+      "topic_id": "273",
+      "title": "Headache",
+      "url": "https://medlineplus.gov/headache.html",
+      "language": "English",
+      "date_created": "01/27/1999",
+      "updated_date": null,
+      "meta_description": "Nearly everyone has had a headache, the most common form of pain. Learn the different types, the different symptoms of, and when to see a doctor.",
+      "also_called": [],
+      "see_references": [
+        "Cluster Headache",
+        "Tension Headache",
+        "Vascular Headache"
+      ],
+      "groups": [
+        {
+          "title": "Brain and Nerves",
+          "id": "14",
+          "url": "https://medlineplus.gov/brainandnerves.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Migraine",
+          "id": "3157",
+          "url": "https://medlineplus.gov/migraine.html"
+        }
+      ],
+      "primary_institutes": [
+        {
+          "name": "National Institute of Neurological Disorders and Stroke",
+          "url": "http://www.ninds.nih.gov/"
+        }
+      ],
+      "summary_text": "Almost everyone has had a headache. Headache is the most common form of pain. It's a major reason people miss days at work or school or visit the doctor.\n\nThe most common type of headache is a tension headache. Tension headaches are due to tight muscles in your shoulders, neck, scalp and jaw. They are often related to stress, depression or anxiety. You are more likely to get tension headaches if you work too much, don't get enough sleep, miss meals, or use alcohol.\n\nOther common types of headaches include migraines , cluster headaches, and sinus headaches. Most people can feel much better by making lifestyle changes, learning ways to relax and taking pain relievers .\n\nNot all headaches require a doctor's attention. But sometimes headaches warn of a more serious disorder. Let your health care provider know if you have sudden, severe headaches. Get medical help right away if you have a headache after a blow to your head, or if you have a headache along with a stiff neck, fever, confusion, loss of consciousness, or pain in the eye or ear.\n\nNIH: National Institute of Neurological Disorders and Stroke",
+      "passages": [
+        {
+          "id": "medlineplus:273:passage:63391ff2b62ef202",
+          "text": "Almost everyone has had a headache. Headache is the most common form of pain. It's a major reason people miss days at work or school or visit the doctor.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:273:passage:c57bfcbe51eac343",
+          "text": "The most common type of headache is a tension headache. Tension headaches are due to tight muscles in your shoulders, neck, scalp and jaw. They are often related to stress, depression or anxiety. You are more likely to get tension headaches if you work too much, don't get enough sleep, miss meals, or use alcohol.",
+          "supported_intents": [
+            "causes"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "causal_relation",
+                "text": "Tension headaches are due to tight muscles in your shoulders, neck, scalp and jaw."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:273:passage:224da90307233ed1",
+          "text": "Other common types of headaches include migraines , cluster headaches, and sinus headaches. Most people can feel much better by making lifestyle changes, learning ways to relax and taking pain relievers .",
+          "supported_intents": [
+            "medication_education",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "self_care_education": [
+              {
+                "rule_id": "explicit_self_care",
+                "text": "Most people can feel much better by making lifestyle changes, learning ways to relax and taking pain relievers ."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Most people can feel much better by making lifestyle changes, learning ways to relax and taking pain relievers ."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:273:passage:001f0df31526a0d6",
+          "text": "Not all headaches require a doctor's attention. But sometimes headaches warn of a more serious disorder. Let your health care provider know if you have sudden, severe headaches. Get medical help right away if you have a headache after a blow to your head, or if you have a headache along with a stiff neck, fever, confusion, loss of consciousness, or pain in the eye or ear.",
+          "supported_intents": [
+            "professional_care",
+            "warning_signs"
+          ],
+          "intent_evidence": {
+            "warning_signs": [
+              {
+                "rule_id": "conditional_urgent_sign",
+                "text": "Let your health care provider know if you have sudden, severe headaches."
+              },
+              {
+                "rule_id": "urgent_signal",
+                "text": "Get medical help right away if you have a headache after a blow to your head, or if you have a headache along with a stiff neck, fever, confusion, loss of consciousness, or pain in the eye or ear."
+              }
+            ],
+            "professional_care": [
+              {
+                "rule_id": "provider_escalation",
+                "text": "Get medical help right away if you have a headache after a blow to your head, or if you have a headache along with a stiff neck, fever, confusion, loss of consciousness, or pain in the eye or ear."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Headache"
+      ],
+      "topic_match_methods": {
+        "Headache": "exact_title"
+      }
+    },
+    {
+      "topic_id": "3061",
+      "title": "Abdominal Pain",
+      "url": "https://medlineplus.gov/abdominalpain.html",
+      "language": "English",
+      "date_created": "01/07/2003",
+      "updated_date": null,
+      "meta_description": "Stomach aches can be painful. Find out what might be the cause of your abdominal pain. ",
+      "also_called": [
+        "Bellyache"
+      ],
+      "see_references": [
+        "Bellyache",
+        "Pain, Abdominal",
+        "Stomach Ache"
+      ],
+      "groups": [
+        {
+          "title": "Digestive System",
+          "id": "2",
+          "url": "https://medlineplus.gov/digestivesystem.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Indigestion",
+          "id": "4293",
+          "url": "https://medlineplus.gov/indigestion.html"
+        },
+        {
+          "title": "Pain",
+          "id": "351",
+          "url": "https://medlineplus.gov/pain.html"
+        },
+        {
+          "title": "Pelvic Pain",
+          "id": "4486",
+          "url": "https://medlineplus.gov/pelvicpain.html"
+        }
+      ],
+      "primary_institutes": [],
+      "summary_text": "Your abdomen extends from below your chest to your groin. Some people call it the stomach, but your abdomen contains many other important organs. Pain in the abdomen can come from any one of them. The pain may start somewhere else, such as your chest. Severe pain doesn't always mean a serious problem. Nor does mild pain mean a problem is not serious.\n\nCall your health care provider if mild pain lasts a week or more or if you have pain with other symptoms. Get medical help immediately if:\n\n• You have abdominal pain that is sudden and sharp\n\n• You also have pain in your chest, neck or shoulder\n\n• You're vomiting blood or have blood in your stool\n\n• Your abdomen is stiff, hard and tender to touch\n\n• You can't move your bowels, especially if you're also vomiting",
+      "passages": [
+        {
+          "id": "medlineplus:3061:passage:91d1301206d2d9dc",
+          "text": "Your abdomen extends from below your chest to your groin. Some people call it the stomach, but your abdomen contains many other important organs. Pain in the abdomen can come from any one of them. The pain may start somewhere else, such as your chest. Severe pain doesn't always mean a serious problem. Nor does mild pain mean a problem is not serious.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3061:passage:11a4ec91b421f161",
+          "text": "Call your health care provider if mild pain lasts a week or more or if you have pain with other symptoms. Get medical help immediately if: • You have abdominal pain that is sudden and sharp • You also have pain in your chest, neck or shoulder • You're vomiting blood or have blood in your stool • Your abdomen is stiff, hard and tender to touch • You can't move your bowels, especially if you're also vomiting",
+          "supported_intents": [
+            "professional_care",
+            "warning_signs"
+          ],
+          "intent_evidence": {
+            "professional_care": [
+              {
+                "rule_id": "provider_escalation",
+                "text": "Call your health care provider if mild pain lasts a week or more or if you have pain with other symptoms."
+              },
+              {
+                "rule_id": "provider_escalation",
+                "text": "Get medical help immediately if"
+              }
+            ],
+            "warning_signs": [
+              {
+                "rule_id": "urgent_signal",
+                "text": "Get medical help immediately if"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Abdominal pain"
+      ],
+      "topic_match_methods": {
+        "Abdominal pain": "exact_title"
+      }
+    },
+    {
+      "topic_id": "511",
+      "title": "Fever",
+      "url": "https://medlineplus.gov/fever.html",
+      "language": "English",
+      "date_created": "01/05/2000",
+      "updated_date": null,
+      "meta_description": "Are you running a temperature? Learn what can cause a fever and how to know when a fever can be dangerous. ",
+      "also_called": [
+        "Pyrexia"
+      ],
+      "see_references": [
+        "Hot (Temperature)",
+        "Pyrexia"
+      ],
+      "groups": [
+        {
+          "title": "Infections",
+          "id": "12",
+          "url": "https://medlineplus.gov/infections.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ],
+      "related_topics": [],
+      "primary_institutes": [
+        {
+          "name": "National Institute of Allergy and Infectious Diseases",
+          "url": "http://www.niaid.nih.gov/"
+        }
+      ],
+      "summary_text": "A fever is a body temperature that is higher than normal. A normal temperature can vary from person to person, but it is usually around 98.6 °F (37 °C). A fever is not a disease. It is usually a sign that your body is trying to fight an illness or infection.\n\nInfections cause most fevers. You get a fever because your body is trying to kill the virus or bacteria that caused the infection. Most of those bacteria and viruses do well when your body is at your normal temperature. But if you have a fever, it is harder for them to survive. Fever also activates your body's immune system.\n\nOther causes of fevers include:\n\n• Medicines, including some antibiotics , blood pressure medicines , and anti-seizure medicines\n\n• Heat illness\n\n• Cancers\n\n• Autoimmune diseases\n\n• Some childhood vaccines\n\nTreatment depends on the cause of your fever. If the fever is very high, your health care provider may recommend taking an over-the-counter medicine such as acetaminophen or ibuprofen. Adults can also take aspirin, but children with fevers should not take aspirin. It is also important to drink enough liquids, to prevent dehydration .",
+      "passages": [
+        {
+          "id": "medlineplus:511:passage:cac4ce5955fb7899",
+          "text": "A fever is a body temperature that is higher than normal. A normal temperature can vary from person to person, but it is usually around 98.6 °F (37 °C). A fever is not a disease. It is usually a sign that your body is trying to fight an illness or infection.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:511:passage:1d5f43b356a58bbe",
+          "text": "Infections cause most fevers. You get a fever because your body is trying to kill the virus or bacteria that caused the infection. Most of those bacteria and viruses do well when your body is at your normal temperature. But if you have a fever, it is harder for them to survive. Fever also activates your body's immune system.",
+          "supported_intents": [
+            "causes"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "causal_assertion",
+                "text": "Infections cause most fevers."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:511:passage:5a1aa3803e4918b4",
+          "text": "Other causes of fevers include: • Medicines, including some antibiotics , blood pressure medicines , and anti-seizure medicines • Heat illness • Cancers • Autoimmune diseases • Some childhood vaccines",
+          "supported_intents": [
+            "causes",
+            "medication_education"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "cause_list",
+                "text": "Other causes of fevers include"
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Medicines, including some antibiotics , blood pressure medicines , and anti-seizure medicines"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "unknown"
+          ],
+          "population_mentions": [
+            "children_adolescents"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "low",
+          "population_review_status": "needs_human_review",
+          "population_classification_reason": "Population wording exists but its applicability cannot be established from this passage alone."
+        },
+        {
+          "id": "medlineplus:511:passage:b30e9b2a16e03623",
+          "text": "Treatment depends on the cause of your fever. If the fever is very high, your health care provider may recommend taking an over-the-counter medicine such as acetaminophen or ibuprofen. Adults can also take aspirin, but children with fevers should not take aspirin. It is also important to drink enough liquids, to prevent dehydration .",
+          "supported_intents": [
+            "medication_education",
+            "self_care_education",
+            "treatment_education"
+          ],
+          "intent_evidence": {
+            "treatment_education": [
+              {
+                "rule_id": "treatment_description",
+                "text": "Treatment depends on the cause of your fever."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "If the fever is very high, your health care provider may recommend taking an over-the-counter medicine such as acetaminophen or ibuprofen."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "Adults can also take aspirin, but children with fevers should not take aspirin."
+              }
+            ],
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "It is also important to drink enough liquids, to prevent dehydration ."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "adults",
+            "children_adolescents"
+          ],
+          "caveats_for": [
+            "children_adolescents"
+          ],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Fever"
+      ],
+      "topic_match_methods": {
+        "Fever": "exact_title"
+      }
+    },
+    {
+      "topic_id": "1543",
+      "title": "Cough",
+      "url": "https://medlineplus.gov/cough.html",
+      "language": "English",
+      "date_created": "10/03/2001",
+      "updated_date": null,
+      "meta_description": "Coughing helps your body heal or protect itself. There are two types of coughs: acute and chronic. Learn the causes of chronic cough.",
+      "also_called": [],
+      "see_references": [],
+      "groups": [
+        {
+          "title": "Lungs and Breathing",
+          "id": "15",
+          "url": "https://medlineplus.gov/lungsandbreathing.html"
+        },
+        {
+          "title": "Ear, Nose and Throat",
+          "id": "16",
+          "url": "https://medlineplus.gov/earnoseandthroat.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Acute Bronchitis",
+          "id": "5755",
+          "url": "https://medlineplus.gov/acutebronchitis.html"
+        },
+        {
+          "title": "Breathing Problems",
+          "id": "3077",
+          "url": "https://medlineplus.gov/breathingproblems.html"
+        },
+        {
+          "title": "Chronic Bronchitis",
+          "id": "1608",
+          "url": "https://medlineplus.gov/chronicbronchitis.html"
+        },
+        {
+          "title": "Cold and Cough Medicines",
+          "id": "4961",
+          "url": "https://medlineplus.gov/coldandcoughmedicines.html"
+        },
+        {
+          "title": "Croup",
+          "id": "6292",
+          "url": "https://medlineplus.gov/croup.html"
+        },
+        {
+          "title": "Lung Diseases",
+          "id": "484",
+          "url": "https://medlineplus.gov/lungdiseases.html"
+        },
+        {
+          "title": "Whooping Cough",
+          "id": "461",
+          "url": "https://medlineplus.gov/whoopingcough.html"
+        }
+      ],
+      "primary_institutes": [],
+      "summary_text": "Coughing is a reflex that keeps your throat and airways clear. Although it can be annoying, coughing helps your body heal or protect itself. Coughs can be either acute or chronic. Acute coughs begin suddenly and usually last no more than 2 to 3 weeks. Acute coughs are the kind you most often get with a cold , flu , or acute bronchitis . Chronic coughs last longer than 2 to 3 weeks. Causes of chronic cough include:\n\n• Chronic bronchitis\n\n• Asthma\n\n• Allergies\n\n• COPD (chronic obstructive pulmonary disease)\n\n• GERD (gastroesophageal reflux disease)\n\n• Smoking\n\n• Throat disorders , such as croup in young children\n\n• Some medicines\n\nWater can help ease your cough - whether you drink it or add it to the air with a steamy shower or vaporizer. If you have a cold or the flu, antihistamines may work better than non-prescription cough medicines . Children under four should not have cough medicine. For children over four, use caution and read labels carefully.",
+      "passages": [
+        {
+          "id": "medlineplus:1543:passage:800f3116dcd49c37",
+          "text": "Coughing is a reflex that keeps your throat and airways clear. Although it can be annoying, coughing helps your body heal or protect itself. Coughs can be either acute or chronic. Acute coughs begin suddenly and usually last no more than 2 to 3 weeks. Acute coughs are the kind you most often get with a cold , flu , or acute bronchitis . Chronic coughs last longer than 2 to 3 weeks. Causes of chronic cough include: • Chronic bronchitis • Asthma • Allergies • COPD (chronic obstructive pulmonary disease) • GERD (gastroesophageal reflux disease) • Smoking • Throat disorders , such as croup in young children • Some medicines",
+          "supported_intents": [
+            "causes",
+            "medication_education"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "cause_list",
+                "text": "Causes of chronic cough include"
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Some medicines"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "children_adolescents",
+            "young_children"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "Population mention is not treated as an applicability restriction; pregnancy is never inferred from sex-specific wording."
+        },
+        {
+          "id": "medlineplus:1543:passage:7240a05e24abb431",
+          "text": "Water can help ease your cough - whether you drink it or add it to the air with a steamy shower or vaporizer. If you have a cold or the flu, antihistamines may work better than non-prescription cough medicines . Children under four should not have cough medicine. For children over four, use caution and read labels carefully.",
+          "supported_intents": [
+            "medication_education",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "self_care_education": [
+              {
+                "rule_id": "non_drug_relief",
+                "text": "Water can help ease your cough - whether you drink it or add it to the air with a steamy shower or vaporizer."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "If you have a cold or the flu, antihistamines may work better than non-prescription cough medicines ."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "Children under four should not have cough medicine."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "children_adolescents",
+            "young_children"
+          ],
+          "caveats_for": [
+            "children_adolescents",
+            "young_children"
+          ],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Cough"
+      ],
+      "topic_match_methods": {
+        "Cough": "exact_title"
+      }
+    },
+    {
+      "topic_id": "196",
+      "title": "Common Cold",
+      "url": "https://medlineplus.gov/commoncold.html",
+      "language": "English",
+      "date_created": "10/01/1999",
+      "updated_date": null,
+      "meta_description": "Common cold symptoms usually begin 2 or 3 days after infection and last 2 to 14 days. There is no cure for the common cold. Learn tips for relief. ",
+      "also_called": [],
+      "see_references": [
+        "Cold, Common"
+      ],
+      "groups": [
+        {
+          "title": "Infections",
+          "id": "12",
+          "url": "https://medlineplus.gov/infections.html"
+        },
+        {
+          "title": "Ear, Nose and Throat",
+          "id": "16",
+          "url": "https://medlineplus.gov/earnoseandthroat.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Cold and Cough Medicines",
+          "id": "4961",
+          "url": "https://medlineplus.gov/coldandcoughmedicines.html"
+        },
+        {
+          "title": "Flu",
+          "id": "299",
+          "url": "https://medlineplus.gov/flu.html"
+        },
+        {
+          "title": "Sinusitis",
+          "id": "404",
+          "url": "https://medlineplus.gov/sinusitis.html"
+        },
+        {
+          "title": "Viral Infections",
+          "id": "454",
+          "url": "https://medlineplus.gov/viralinfections.html"
+        }
+      ],
+      "primary_institutes": [
+        {
+          "name": "National Institute of Allergy and Infectious Diseases",
+          "url": "http://www.niaid.nih.gov/"
+        }
+      ],
+      "summary_text": "What is the common cold?\n\nThe common cold is a mild infection of your upper respiratory tract (which includes your nose and throat). Colds are probably the most common illness. Adults have an average of 2-3 colds per year, and children have even more. Colds are more common in the winter and spring, but you can get them at any time.\n\nWhat causes the common cold?\n\nMore than 200 different viruses can cause a cold, but rhinoviruses are the most common type. The viruses that cause colds are very contagious. They can spread from person to person through the air and close personal contact. You can also get infected when you touch something that has the virus on it and then touch your eyes, mouth, or nose. For example, you could get a cold after you shake hands with someone who has a cold or touch a doorknob that has the germs on it, and then touch your face.\n\nWhat are the symptoms of the common cold?\n\nThe symptoms of a common cold usually include:\n\n• Sneezing\n\n• Stuffy nose (congestion)\n\n• Runny nose\n\n• Sore throat\n\n• Coughing\n\n• Headache\n\nThe symptoms usually start a few days after you become infected with the virus. Some symptoms can last for 10-14 days.\n\nWhat are the treatments for the common cold?\n\nThere is no cure for the common cold. But there are treatments that can make you feel better while you wait for the cold to go away on its own:\n\n• Getting lots of rest.\n\n• Drinking plenty of fluids.\n\n• Using a clean humidifier or cool mist vaporizer.\n\n• Gargling with warm salt water.\n\n• Using saline nose drops or sprays.\n\n• Taking over-the-counter pain or cold and cough medicines . But you need to be careful with certain medicines:\n\n• Children and teens should not take aspirin.\n\n• Some cold and cough medicines contain ingredients that are not recommended for children. Talk with your child's health care provider before giving your child any cold and cough medicines.\n\n• Some cold and cough medicines contain pain relievers. If you also take a separate pain reliever with these medicines, you could be getting a dangerous amount of the pain reliever. Read the labels on the medicines and follow the instructions carefully. If you have questions, ask your provider or a pharmacist.\n\nAntibiotics will not help with a cold. Antibiotics help with bacterial infections, not with viral infections such as colds.\n\nMost people who have a cold will feel better after a week or two. However, some people who get a cold may develop other illnesses, such as bronchitis or pneumonia . This is more common in people with weakened immune systems, asthma , or other respiratory conditions. Contact your provider if you or your child have symptoms that concern you, such as:\n\n• Trouble breathing or fast breathing\n\n• Dehydration\n\n• Fever that lasts longer than 4 days\n\n• Symptoms that last more than 10 days without improvement\n\n• Symptoms, such as fever or cough, that improve but then return or worsen\n\n• Worsening of chronic medical conditions\n\nCan the common cold be prevented?\n\nThere is no vaccine to protect against the common cold. But you may be able to reduce your risk of getting or spreading a cold by:\n\n• Washing your hands often with soap and water for at least 20 seconds.\n\n• Avoiding touching your face, nose, or mouth with unwashed hands.\n\n• Avoiding close contact, such as kissing, shaking hands, and sharing cups and eating utensils, with others if you are sick or they are sick.\n\n• Cleaning and disinfecting surfaces that you frequently touch.\n\n• Covering coughs and sneezes with a tissue. Then throw away the tissue and wash your hands.\n\n• Staying home when sick.\n\nCenters for Disease Control and Prevention",
+      "passages": [
+        {
+          "id": "medlineplus:196:passage:72dbb56f0c619d15",
+          "text": "What is the common cold? The common cold is a mild infection of your upper respiratory tract (which includes your nose and throat). Colds are probably the most common illness. Adults have an average of 2-3 colds per year, and children have even more. Colds are more common in the winter and spring, but you can get them at any time.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "adults",
+            "children_adolescents"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "Population mention is not treated as an applicability restriction; pregnancy is never inferred from sex-specific wording."
+        },
+        {
+          "id": "medlineplus:196:passage:0500c5d5798d21ce",
+          "text": "What causes the common cold? More than 200 different viruses can cause a cold, but rhinoviruses are the most common type. The viruses that cause colds are very contagious. They can spread from person to person through the air and close personal contact. You can also get infected when you touch something that has the virus on it and then touch your eyes, mouth, or nose. For example, you could get a cold after you shake hands with someone who has a cold or touch a doorknob that has the germs on it, and then touch your face.",
+          "supported_intents": [
+            "causes"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "causal_assertion",
+                "text": "More than 200 different viruses can cause a cold, but rhinoviruses are the most common type."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:196:passage:db33baa0358d3648",
+          "text": "What are the symptoms of the common cold? The symptoms of a common cold usually include: • Sneezing • Stuffy nose (congestion) • Runny nose • Sore throat • Coughing • Headache",
+          "supported_intents": [
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "symptom_experience",
+                "text": "The symptoms of a common cold usually include"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:196:passage:cf1ed152ae22d199",
+          "text": "The symptoms usually start a few days after you become infected with the virus. Some symptoms can last for 10-14 days.",
+          "supported_intents": [
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "symptom_list",
+                "text": "The symptoms usually start a few days after you become infected with the virus."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:196:passage:7a291123a4fea037",
+          "text": "What are the treatments for the common cold? There is no cure for the common cold. But there are treatments that can make you feel better while you wait for the cold to go away on its own: • Getting lots of rest. • Drinking plenty of fluids. • Using a clean humidifier or cool mist vaporizer. • Gargling with warm salt water. • Using saline nose drops or sprays. • Taking over-the-counter pain or cold and cough medicines . But you need to be careful with certain medicines: • Children and teens should not take aspirin. • Some cold and cough medicines contain ingredients that are not recommended for children. Talk with your child's health care provider before giving your child any cold and cough medicines. • Some cold and cough medicines contain pain relievers. If you also take a separate pain reliever with these medicines, you could be getting a dangerous amount of the pain reliever. Read the labels on the medicines and follow the instructions carefully. If you have questions, ask your provider or a pharmacist.",
+          "supported_intents": [
+            "medication_education",
+            "self_care_education",
+            "treatment_education"
+          ],
+          "intent_evidence": {
+            "treatment_education": [
+              {
+                "rule_id": "treatment_description",
+                "text": "There is no cure for the common cold."
+              },
+              {
+                "rule_id": "treatment_description",
+                "text": "But there are treatments that can make you feel better while you wait for the cold to go away on its own"
+              }
+            ],
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "Getting lots of rest."
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Drinking plenty of fluids."
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Gargling with warm salt water."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Taking over-the-counter pain or cold and cough medicines ."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "But you need to be careful with certain medicines"
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "Children and teens should not take aspirin."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "Some cold and cough medicines contain ingredients that are not recommended for children."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "Talk with your child's health care provider before giving your child any cold and cough medicines."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "Some cold and cough medicines contain pain relievers."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "If you also take a separate pain reliever with these medicines, you could be getting a dangerous amount of the pain reliever."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "Read the labels on the medicines and follow the instructions carefully."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "children_adolescents"
+          ],
+          "caveats_for": [
+            "children_adolescents"
+          ],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:196:passage:e092d2f44a05bfdd",
+          "text": "Antibiotics will not help with a cold. Antibiotics help with bacterial infections, not with viral infections such as colds.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:196:passage:dde7cd486d2c99e8",
+          "text": "Most people who have a cold will feel better after a week or two. However, some people who get a cold may develop other illnesses, such as bronchitis or pneumonia . This is more common in people with weakened immune systems, asthma , or other respiratory conditions. Contact your provider if you or your child have symptoms that concern you, such as: • Trouble breathing or fast breathing • Dehydration • Fever that lasts longer than 4 days • Symptoms that last more than 10 days without improvement • Symptoms, such as fever or cough, that improve but then return or worsen • Worsening of chronic medical conditions",
+          "supported_intents": [
+            "professional_care"
+          ],
+          "intent_evidence": {
+            "professional_care": [
+              {
+                "rule_id": "provider_escalation",
+                "text": "Contact your provider if you or your child have symptoms that concern you, such as"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "children_adolescents"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "Population mention is not treated as an applicability restriction; pregnancy is never inferred from sex-specific wording."
+        },
+        {
+          "id": "medlineplus:196:passage:4643124dc29244db",
+          "text": "Can the common cold be prevented? There is no vaccine to protect against the common cold. But you may be able to reduce your risk of getting or spreading a cold by: • Washing your hands often with soap and water for at least 20 seconds. • Avoiding touching your face, nose, or mouth with unwashed hands. • Avoiding close contact, such as kissing, shaking hands, and sharing cups and eating utensils, with others if you are sick or they are sick. • Cleaning and disinfecting surfaces that you frequently touch. • Covering coughs and sneezes with a tissue. Then throw away the tissue and wash your hands. • Staying home when sick.",
+          "supported_intents": [
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "Covering coughs and sneezes with a tissue."
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Then throw away the tissue and wash your hands."
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Staying home when sick."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Common cold"
+      ],
+      "topic_match_methods": {
+        "Common cold": "exact_title"
+      }
+    },
+    {
+      "topic_id": "4748",
+      "title": "Sore Throat",
+      "url": "https://medlineplus.gov/sorethroat.html",
+      "language": "English",
+      "date_created": "07/23/2008",
+      "updated_date": null,
+      "meta_description": "Sore throat or pharyngitis has many causes including allergies, smoking, strep throat, and mononucleosis. Find treatments options depending on cause.",
+      "also_called": [
+        "Pharyngitis"
+      ],
+      "see_references": [
+        "Pharyngitis"
+      ],
+      "groups": [
+        {
+          "title": "Ear, Nose and Throat",
+          "id": "16",
+          "url": "https://medlineplus.gov/earnoseandthroat.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Throat Disorders",
+          "id": "1660",
+          "url": "https://medlineplus.gov/throatdisorders.html"
+        },
+        {
+          "title": "Tonsillitis",
+          "id": "6440",
+          "url": "https://medlineplus.gov/tonsillitis.html"
+        }
+      ],
+      "primary_institutes": [],
+      "summary_text": "Your throat is a tube that carries food to your esophagus and air to your windpipe and larynx (also called the voice box). The technical name for the throat is pharynx.\n\nYou can have a sore throat for many reasons. Often, colds and flu cause sore throats. Other causes can include:\n\n• Allergies\n\n• Mononucleosis\n\n• Smoking\n\n• Strep throat\n\n• Tonsillitis\n\nTreatment depends on the cause. Sucking on lozenges, drinking lots of liquids, and gargling may ease the pain. Over-the-counter pain relievers can also help, but children should not take aspirin.",
+      "passages": [
+        {
+          "id": "medlineplus:4748:passage:dec9457f891740cd",
+          "text": "Your throat is a tube that carries food to your esophagus and air to your windpipe and larynx (also called the voice box). The technical name for the throat is pharynx.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:4748:passage:6ec0e78cc711e57b",
+          "text": "You can have a sore throat for many reasons. Often, colds and flu cause sore throats. Other causes can include: • Allergies • Mononucleosis • Smoking • Strep throat • Tonsillitis",
+          "supported_intents": [
+            "causes"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "cause_list",
+                "text": "Other causes can include"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:4748:passage:f24d049c42086848",
+          "text": "Treatment depends on the cause. Sucking on lozenges, drinking lots of liquids, and gargling may ease the pain. Over-the-counter pain relievers can also help, but children should not take aspirin.",
+          "supported_intents": [
+            "medication_education",
+            "self_care_education",
+            "treatment_education"
+          ],
+          "intent_evidence": {
+            "treatment_education": [
+              {
+                "rule_id": "treatment_description",
+                "text": "Treatment depends on the cause."
+              }
+            ],
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "Sucking on lozenges, drinking lots of liquids, and gargling may ease the pain."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Over-the-counter pain relievers can also help, but children should not take aspirin."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "children_adolescents"
+          ],
+          "caveats_for": [
+            "children_adolescents"
+          ],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Sore throat"
+      ],
+      "topic_match_methods": {
+        "Sore throat": "exact_title"
+      }
+    },
+    {
+      "topic_id": "200",
+      "title": "Constipation",
+      "url": "https://medlineplus.gov/constipation.html",
+      "language": "English",
+      "date_created": "02/26/1999",
+      "updated_date": null,
+      "meta_description": "Feeling \"backed-up\" or like you need to \"go\" but just can't? Read some of the reasons why this could be happening and learn some prevention tips.",
+      "also_called": [],
+      "see_references": [],
+      "groups": [
+        {
+          "title": "Digestive System",
+          "id": "2",
+          "url": "https://medlineplus.gov/digestivesystem.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Dietary Fiber",
+          "id": "3059",
+          "url": "https://medlineplus.gov/dietaryfiber.html"
+        }
+      ],
+      "primary_institutes": [
+        {
+          "name": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "url": "https://www.niddk.nih.gov"
+        }
+      ],
+      "summary_text": "Constipation means having fewer than three bowel movements a week. The stool (poop) can be hard and dry. Sometimes it is painful to pass. At one time or another, almost everyone gets constipated. In most cases, it lasts a short time and is not serious.\n\nThere are many things you can do to prevent constipation. They include:\n\n• Eating more fruits, vegetables and grains, which are high in fiber\n\n• Drinking plenty of water and other liquids\n\n• Getting enough exercise\n\n• Taking time to have a bowel movement when you need to\n\n• Using laxatives only if your health care provider says you should\n\n• Asking your provider if medicines you take may cause constipation\n\nIt's not important that you have a bowel movement every day. If your bowel habits change, however, check with your provider.\n\nNIH: National Institute of Diabetes and Digestive and Kidney Diseases",
+      "passages": [
+        {
+          "id": "medlineplus:200:passage:496e996bd26ba05b",
+          "text": "Constipation means having fewer than three bowel movements a week. The stool (poop) can be hard and dry. Sometimes it is painful to pass. At one time or another, almost everyone gets constipated. In most cases, it lasts a short time and is not serious.",
+          "supported_intents": [
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "condition_definition",
+                "text": "Constipation means having fewer than three bowel movements a week."
+              },
+              {
+                "rule_id": "direct_description",
+                "text": "Sometimes it is painful to pass."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:200:passage:5cbc11b3cd7078f0",
+          "text": "There are many things you can do to prevent constipation. They include: • Eating more fruits, vegetables and grains, which are high in fiber • Drinking plenty of water and other liquids • Getting enough exercise • Taking time to have a bowel movement when you need to • Using laxatives only if your health care provider says you should • Asking your provider if medicines you take may cause constipation",
+          "supported_intents": [
+            "causes",
+            "prevention",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "prevention": [
+              {
+                "rule_id": "explicit_prevention",
+                "text": "There are many things you can do to prevent constipation."
+              }
+            ],
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "Drinking plenty of water and other liquids"
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Getting enough exercise"
+              }
+            ],
+            "causes": [
+              {
+                "rule_id": "causal_assertion",
+                "text": "Asking your provider if medicines you take may cause constipation"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:200:passage:d3a3087febc8d914",
+          "text": "It's not important that you have a bowel movement every day. If your bowel habits change, however, check with your provider.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Constipation"
+      ],
+      "topic_match_methods": {
+        "Constipation": "exact_title"
+      }
+    },
+    {
+      "topic_id": "157",
+      "title": "Back Pain",
+      "url": "https://medlineplus.gov/backpain.html",
+      "language": "English",
+      "date_created": "04/23/1999",
+      "updated_date": null,
+      "meta_description": "Lumbago is pain on the lower part of your back. Back pain is very common. Treatment varies from medicines to surgery depending on the cause and kind of pain.",
+      "also_called": [
+        "Backache",
+        "Lumbago"
+      ],
+      "see_references": [
+        "Low Back Pain",
+        "Lumbago",
+        "Pain, Back"
+      ],
+      "groups": [
+        {
+          "title": "Bones, Joints and Muscles",
+          "id": "10",
+          "url": "https://medlineplus.gov/bonesjointsandmuscles.html"
+        },
+        {
+          "title": "Brain and Nerves",
+          "id": "14",
+          "url": "https://medlineplus.gov/brainandnerves.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Back Injuries",
+          "id": "156",
+          "url": "https://medlineplus.gov/backinjuries.html"
+        },
+        {
+          "title": "Guide to Good Posture",
+          "id": "6681",
+          "url": "https://medlineplus.gov/guidetogoodposture.html"
+        },
+        {
+          "title": "Herniated Disk",
+          "id": "284",
+          "url": "https://medlineplus.gov/herniateddisk.html"
+        },
+        {
+          "title": "Pain",
+          "id": "351",
+          "url": "https://medlineplus.gov/pain.html"
+        },
+        {
+          "title": "Sciatica",
+          "id": "1532",
+          "url": "https://medlineplus.gov/sciatica.html"
+        },
+        {
+          "title": "Spinal Stenosis",
+          "id": "412",
+          "url": "https://medlineplus.gov/spinalstenosis.html"
+        },
+        {
+          "title": "Spine Injuries and Disorders",
+          "id": "1505",
+          "url": "https://medlineplus.gov/spineinjuriesanddisorders.html"
+        }
+      ],
+      "primary_institutes": [
+        {
+          "name": "National Institute of Arthritis and Musculoskeletal and Skin Diseases",
+          "url": "http://www.niams.nih.gov/"
+        }
+      ],
+      "summary_text": "If you've ever groaned, \"Oh, my aching back!\", you are not alone. Back pain is one of the most common medical problems, affecting 8 out of 10 people at some point during their lives. Back pain can range from a dull, constant ache to a sudden, sharp pain. Acute back pain comes on suddenly and usually lasts from a few days to a few weeks. Back pain is called chronic if it lasts for more than three months.\n\nMost back pain goes away on its own, though it may take awhile. Taking over-the-counter pain relievers and resting can help. However, staying in bed for more than 1 or 2 days can make it worse.\n\nIf your back pain is severe or doesn't improve after three days, you should call your health care provider. You should also get medical attention if you have back pain following an injury .\n\nTreatment for back pain depends on what kind of pain you have, and what is causing it. It may include hot or cold packs, exercise, medicines, injections, complementary treatments, and sometimes surgery.\n\nNIH: National Institute of Arthritis and Musculoskeletal and Skin Diseases",
+      "passages": [
+        {
+          "id": "medlineplus:157:passage:8351ef67c6703734",
+          "text": "If you've ever groaned, \"Oh, my aching back!\", you are not alone. Back pain is one of the most common medical problems, affecting 8 out of 10 people at some point during their lives. Back pain can range from a dull, constant ache to a sudden, sharp pain. Acute back pain comes on suddenly and usually lasts from a few days to a few weeks. Back pain is called chronic if it lasts for more than three months.",
+          "supported_intents": [
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "direct_description",
+                "text": "Back pain can range from a dull, constant ache to a sudden, sharp pain."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:157:passage:306c7a4bac860dd7",
+          "text": "Most back pain goes away on its own, though it may take awhile. Taking over-the-counter pain relievers and resting can help. However, staying in bed for more than 1 or 2 days can make it worse.",
+          "supported_intents": [
+            "medication_education",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "Taking over-the-counter pain relievers and resting can help."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Taking over-the-counter pain relievers and resting can help."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:157:passage:ecb5d19df5fb55a1",
+          "text": "If your back pain is severe or doesn't improve after three days, you should call your health care provider. You should also get medical attention if you have back pain following an injury .",
+          "supported_intents": [
+            "professional_care"
+          ],
+          "intent_evidence": {
+            "professional_care": [
+              {
+                "rule_id": "provider_escalation",
+                "text": "If your back pain is severe or doesn't improve after three days, you should call your health care provider."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:157:passage:48be4697c0809792",
+          "text": "Treatment for back pain depends on what kind of pain you have, and what is causing it. It may include hot or cold packs, exercise, medicines, injections, complementary treatments, and sometimes surgery.",
+          "supported_intents": [
+            "medication_education",
+            "treatment_education"
+          ],
+          "intent_evidence": {
+            "treatment_education": [
+              {
+                "rule_id": "treatment_description",
+                "text": "Treatment for back pain depends on what kind of pain you have, and what is causing it."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "It may include hot or cold packs, exercise, medicines, injections, complementary treatments, and sometimes surgery."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Back pain"
+      ],
+      "topic_match_methods": {
+        "Back pain": "exact_title"
+      }
+    },
+    {
+      "topic_id": "3157",
+      "title": "Migraine",
+      "url": "https://medlineplus.gov/migraine.html",
+      "language": "English",
+      "date_created": "03/05/2003",
+      "updated_date": null,
+      "meta_description": "Migraines are pulsing or throbbing headaches in one area of the head. Learn about other symptoms, what triggers migraines, and how to treat them.",
+      "also_called": [],
+      "see_references": [
+        "Vascular Headache"
+      ],
+      "groups": [
+        {
+          "title": "Brain and Nerves",
+          "id": "14",
+          "url": "https://medlineplus.gov/brainandnerves.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Headache",
+          "id": "273",
+          "url": "https://medlineplus.gov/headache.html"
+        }
+      ],
+      "primary_institutes": [
+        {
+          "name": "National Institute of Neurological Disorders and Stroke",
+          "url": "http://www.ninds.nih.gov/"
+        }
+      ],
+      "summary_text": "What are migraines?\n\nMigraines are a recurring type of headache. They cause moderate to severe pain that is throbbing or pulsing. The pain is often on one side of your head. You may also have other symptoms, such as nausea and weakness. You may be sensitive to light and sound.\n\nWhat causes migraines?\n\nResearchers believe that migraine has a genetic cause. There are also a number of factors that can trigger a migraine. These factors vary from person to person, and they include:\n\n• Stress\n\n• Anxiety\n\n• Hormonal changes in women\n\n• Bright or flashing lights\n\n• Loud noises\n\n• Strong smells\n\n• Medicines\n\n• Too much or not enough sleep\n\n• Sudden changes in weather or environment\n\n• Overexertion (too much physical activity)\n\n• Tobacco\n\n• Caffeine or caffeine withdrawal\n\n• Skipped meals\n\n• Medication overuse (taking medicine for migraines too often)\n\nSome people have found that certain foods or ingredients can trigger headaches, especially when they are combined with other triggers. These foods and ingredients include:\n\n• Alcohol\n\n• Chocolate\n\n• Aged cheeses\n\n• Monosodium glutamate (MSG)\n\n• Some fruits and nuts\n\n• Fermented or pickled goods\n\n• Yeast\n\n• Cured or processed meats\n\nWho is at risk for migraines?\n\nAbout 12% of Americans get migraines. They can affect anyone, but you are more likely to have them if you:\n\n• Are a woman. Women are three times more likely than men to get migraines.\n\n• Have a family history of migraines. Most people with migraines have family members who have migraines.\n\n• Have other medical conditions, such as depression , anxiety , bipolar disorder , sleep disorders , and epilepsy .\n\nWhat are the symptoms of migraines?\n\nThere are four different phases of migraines. You may not always go through every phase each time you have a migraine.:\n\n• Prodome. This phase starts up to 24 hours before you get the migraine. You have early signs and symptoms, such as food cravings, unexplained mood changes, uncontrollable yawning, fluid retention, and increased urination.\n\n• Aura. If you have this phase, you might see flashing or bright lights or zig-zag lines. You may have muscle weakness or feel like you are being touched or grabbed. An aura can happen just before or during a migraine.\n\n• Headache. A migraine usually starts gradually and then becomes more severe. It typically causes throbbing or pulsing pain, which is often on one side of your head. But sometimes you can have a migraine without a headache. Other migraine symptoms may include\n\n• Increased sensitivity to light, noise, and odors\n\n• Nausea and vomiting\n\n• Worsened pain when you move, cough, or sneeze\n\n• Postdrome (following the headache). You may feel exhausted, weak, and confused after a migraine. This can last up to a day.\n\nMigraines are more common in the morning; people often wake up with them. Some people have migraines at predictable times, such as before menstruation or on weekends following a stressful week of work.\n\nHow are migraines diagnosed?\n\nTo make a diagnosis, your health care provider will:\n\n• Take your medical history\n\n• Ask about your symptoms\n\n• Do a physical and neurological exam\n\nAn important part of diagnosing migraines is to rule out other medical conditions which could be causing the symptoms. So you may also have blood tests, an MRI or CT scan, or other tests.\n\nHow are migraines treated?\n\nThere is no cure for migraines. Treatment focuses on relieving symptoms and preventing additional attacks.\n\nThere are different types of medicines to relieve symptoms. They include triptan drugs, ergotamine drugs, and pain relievers . The sooner you take the medicine, the more effective it is.\n\nThere are also other things you can do to feel better:\n\n• Resting with your eyes closed in a quiet, darkened room\n\n• Placing a cool cloth or ice pack on your forehead\n\n• Drinking fluids\n\nThere are some lifestyle changes you can make to prevent migraines:\n\n• Stress management strategies, such as exercise, relaxation techniques, and biofeedback, may reduce the number and severity of migraines. Biofeedback uses electronic devices to teach you to control certain body functions, such as your heartbeat, blood pressure, and muscle tension.\n\n• Make a log of what seems to trigger your migraines. You can learn what you need to avoid, such as certain foods and medicines. It also help you figure out what you should do, such as establishing a consistent sleep schedule and eating regular meals.\n\n• Hormone therapy may help some women whose migraines seem to be linked to their menstrual cycle\n\n• If you have obesity , losing weight may also be helpful\n\nIf you have frequent or severe migraines, you may need to take medicines to prevent further attacks. Talk with your health care provider about which drug would be right for you.\n\nCertain natural treatments, such as riboflavin (vitamin B2) and coenzyme Q10, may help prevent migraines. If your magnesium level is low, you can try taking magnesium. There is also an herb, butterbur, which some people take to prevent migraines. But butterbur may not be safe for long-term use. Always check with your health care provider before taking any supplements.\n\nNIH: National Institute of Neurological Disorders and Stroke",
+      "passages": [
+        {
+          "id": "medlineplus:3157:passage:88333ed9b74f62e0",
+          "text": "What are migraines? Migraines are a recurring type of headache. They cause moderate to severe pain that is throbbing or pulsing. The pain is often on one side of your head. You may also have other symptoms, such as nausea and weakness. You may be sensitive to light and sound.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:bbf44b015cfd5a05",
+          "text": "What causes migraines? Researchers believe that migraine has a genetic cause. There are also a number of factors that can trigger a migraine. These factors vary from person to person, and they include: • Stress • Anxiety • Hormonal changes in women • Bright or flashing lights • Loud noises • Strong smells • Medicines • Too much or not enough sleep • Sudden changes in weather or environment • Overexertion (too much physical activity) • Tobacco • Caffeine or caffeine withdrawal • Skipped meals • Medication overuse (taking medicine for migraines too often)",
+          "supported_intents": [
+            "causes",
+            "medication_education"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "causal_assertion",
+                "text": "Researchers believe that migraine has a genetic cause."
+              },
+              {
+                "rule_id": "causal_factor",
+                "text": "There are also a number of factors that can trigger a migraine."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Medicines"
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "Medication overuse (taking medicine for migraines too often)"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "sex_specific"
+          ],
+          "population_mentions": [
+            "sex_specific"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "The statement specifically concerns sex-related wording; it does not imply pregnancy."
+        },
+        {
+          "id": "medlineplus:3157:passage:129ac82f8078cb6f",
+          "text": "Some people have found that certain foods or ingredients can trigger headaches, especially when they are combined with other triggers. These foods and ingredients include: • Alcohol • Chocolate • Aged cheeses • Monosodium glutamate (MSG) • Some fruits and nuts • Fermented or pickled goods • Yeast • Cured or processed meats",
+          "supported_intents": [
+            "causes"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "causal_factor",
+                "text": "Some people have found that certain foods or ingredients can trigger headaches, especially when they are combined with other triggers."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:04bd137e7b0d1204",
+          "text": "Who is at risk for migraines? About 12% of Americans get migraines. They can affect anyone, but you are more likely to have them if you: • Are a woman. Women are three times more likely than men to get migraines. • Have a family history of migraines. Most people with migraines have family members who have migraines. • Have other medical conditions, such as depression , anxiety , bipolar disorder , sleep disorders , and epilepsy .",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "sex_specific"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:bf96cfed55cb15af",
+          "text": "What are the symptoms of migraines? There are four different phases of migraines. You may not always go through every phase each time you have a migraine.: • Prodome. This phase starts up to 24 hours before you get the migraine. You have early signs and symptoms, such as food cravings, unexplained mood changes, uncontrollable yawning, fluid retention, and increased urination. • Aura. If you have this phase, you might see flashing or bright lights or zig-zag lines. You may have muscle weakness or feel like you are being touched or grabbed. An aura can happen just before or during a migraine. • Headache. A migraine usually starts gradually and then becomes more severe. It typically causes throbbing or pulsing pain, which is often on one side of your head. But sometimes you can have a migraine without a headache. Other migraine symptoms may include • Increased sensitivity to light, noise, and odors • Nausea and vomiting • Worsened pain when you move, cough, or sneeze • Postdrome (following the headache). You may feel exhausted, weak, and confused after a migraine. This can last up to a day.",
+          "supported_intents": [
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "explicit_section_heading_context",
+                "text": "You have early signs and symptoms, such as food cravings, unexplained mood changes, uncontrollable yawning, fluid retention, and increased urination."
+              },
+              {
+                "rule_id": "symptom_list",
+                "text": "Other migraine symptoms may include"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:ae23cf5c88cdc9d3",
+          "text": "Migraines are more common in the morning; people often wake up with them. Some people have migraines at predictable times, such as before menstruation or on weekends following a stressful week of work.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "sex_specific"
+          ],
+          "population_mentions": [
+            "sex_specific"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "The statement specifically concerns sex-related wording; it does not imply pregnancy."
+        },
+        {
+          "id": "medlineplus:3157:passage:f7228584c1ccaf3c",
+          "text": "How are migraines diagnosed? To make a diagnosis, your health care provider will: • Take your medical history • Ask about your symptoms • Do a physical and neurological exam",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:a9885410419bdcde",
+          "text": "An important part of diagnosing migraines is to rule out other medical conditions which could be causing the symptoms. So you may also have blood tests, an MRI or CT scan, or other tests.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:8f44ef5f82400593",
+          "text": "How are migraines treated? There is no cure for migraines. Treatment focuses on relieving symptoms and preventing additional attacks.",
+          "supported_intents": [
+            "treatment_education"
+          ],
+          "intent_evidence": {
+            "treatment_education": [
+              {
+                "rule_id": "treatment_description",
+                "text": "There is no cure for migraines."
+              },
+              {
+                "rule_id": "treatment_description",
+                "text": "Treatment focuses on relieving symptoms and preventing additional attacks."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:466e0d2ebdba22ec",
+          "text": "There are different types of medicines to relieve symptoms. They include triptan drugs, ergotamine drugs, and pain relievers . The sooner you take the medicine, the more effective it is.",
+          "supported_intents": [
+            "medication_education"
+          ],
+          "intent_evidence": {
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "There are different types of medicines to relieve symptoms."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "They include triptan drugs, ergotamine drugs, and pain relievers ."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "The sooner you take the medicine, the more effective it is."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:b252991bf136e7c0",
+          "text": "There are also other things you can do to feel better: • Resting with your eyes closed in a quiet, darkened room • Placing a cool cloth or ice pack on your forehead • Drinking fluids",
+          "supported_intents": [
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "Resting with your eyes closed in a quiet, darkened room"
+              },
+              {
+                "rule_id": "non_drug_relief",
+                "text": "Placing a cool cloth or ice pack on your forehead"
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Drinking fluids"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:a36f06acf8538b9d",
+          "text": "There are some lifestyle changes you can make to prevent migraines: • Stress management strategies, such as exercise, relaxation techniques, and biofeedback, may reduce the number and severity of migraines. Biofeedback uses electronic devices to teach you to control certain body functions, such as your heartbeat, blood pressure, and muscle tension. • Make a log of what seems to trigger your migraines. You can learn what you need to avoid, such as certain foods and medicines. It also help you figure out what you should do, such as establishing a consistent sleep schedule and eating regular meals. • Hormone therapy may help some women whose migraines seem to be linked to their menstrual cycle • If you have obesity , losing weight may also be helpful",
+          "supported_intents": [
+            "medication_education",
+            "prevention",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "self_care_education": [
+              {
+                "rule_id": "explicit_self_care",
+                "text": "There are some lifestyle changes you can make to prevent migraines"
+              },
+              {
+                "rule_id": "explicit_self_care",
+                "text": "Stress management strategies, such as exercise, relaxation techniques, and biofeedback, may reduce the number and severity of migraines."
+              },
+              {
+                "rule_id": "explicit_self_care",
+                "text": "Make a log of what seems to trigger your migraines."
+              }
+            ],
+            "prevention": [
+              {
+                "rule_id": "explicit_prevention",
+                "text": "There are some lifestyle changes you can make to prevent migraines"
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "You can learn what you need to avoid, such as certain foods and medicines."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "sex_specific"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "Population mention is not treated as an applicability restriction; pregnancy is never inferred from sex-specific wording."
+        },
+        {
+          "id": "medlineplus:3157:passage:eec13f37384e8ece",
+          "text": "If you have frequent or severe migraines, you may need to take medicines to prevent further attacks. Talk with your health care provider about which drug would be right for you.",
+          "supported_intents": [
+            "medication_education"
+          ],
+          "intent_evidence": {
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "If you have frequent or severe migraines, you may need to take medicines to prevent further attacks."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "Talk with your health care provider about which drug would be right for you."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:3157:passage:e224e83f4419cf54",
+          "text": "Certain natural treatments, such as riboflavin (vitamin B2) and coenzyme Q10, may help prevent migraines. If your magnesium level is low, you can try taking magnesium. There is also an herb, butterbur, which some people take to prevent migraines. But butterbur may not be safe for long-term use. Always check with your health care provider before taking any supplements.",
+          "supported_intents": [
+            "medication_education",
+            "prevention"
+          ],
+          "intent_evidence": {
+            "prevention": [
+              {
+                "rule_id": "explicit_prevention",
+                "text": "There is also an herb, butterbur, which some people take to prevent migraines."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Always check with your health care provider before taking any supplements."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Migraine"
+      ],
+      "topic_match_methods": {
+        "Migraine": "exact_title"
+      }
+    },
+    {
+      "topic_id": "5324",
+      "title": "Fatigue",
+      "url": "https://medlineplus.gov/fatigue.html",
+      "language": "English",
+      "date_created": "03/08/2010",
+      "updated_date": null,
+      "meta_description": "Are you tired? Find out about some of the common and uncommon causes of fatigue and how to help yourself. ",
+      "also_called": [
+        "Tiredness",
+        "Weariness"
+      ],
+      "see_references": [
+        "Tiredness",
+        "Weariness"
+      ],
+      "groups": [
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Myalgic Encephalomyelitis/Chronic Fatigue Syndrome",
+          "id": "89",
+          "url": "https://medlineplus.gov/myalgicencephalomyelitischronicfatiguesyndrome.html"
+        }
+      ],
+      "primary_institutes": [],
+      "summary_text": "What is fatigue?\n\nFatigue is a feeling of weariness, tiredness, or lack of energy. It can interfere with your usual daily activities. Fatigue can be a normal response to physical activity, emotional stress , boredom, or lack of sleep. But sometimes it can be a sign of a mental or physical condition. If you have been feeling tired for weeks, contact your health care provider. They can help you find out what's causing your fatigue and recommend ways to relieve it.\n\nWhat causes fatigue?\n\nFatigue itself is not a disease; it's a symptom. It can have many different causes, including pregnancy and various medical problems, treatments, and lifestyle habits such as:\n\n• Medical problems:\n\n• Chronic (long-lasting) diseases such as diabetes , COPD (chronic obstructive pulmonary disease), and heart , liver , kidney and thyroid diseases\n\n• Untreated pain and diseases like fibromyalgia\n\n• Anemia\n\n• Infections\n\n• Parkinson's disease\n\n• Sleep apnea and other sleep disorders\n\n• Recent stroke\n\n• Mental disorders such as depression and anxiety\n\n• Treatments:\n\n• Cancer treatments such as chemotherapy , radiation , and bone marrow transplants\n\n• Recovering from major surgery\n\n• Taking certain medicines, such as antidepressants , antihistamines, and medicines for nausea and pain\n\n• Lifestyle habits:\n\n• Not getting enough sleep\n\n• Staying up too late\n\n• Drinking too much alcohol\n\n• Substance use\n\n• Having too much caffeine (which can keep you from getting a good night's sleep)\n\n• Getting too little or too much exercise\n\nOverwhelming fatigue is part of a disorder called myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS). The fatigue caused by this disorder is different from a tired feeling that goes away after you rest. Instead, the fatigue in ME/CFS lasts a long time, does not get better with rest, and limits your ability to do ordinary daily activities.\n\nWhat can I do to manage fatigue?\n\nIf you've had fatigue that does not get better after several weeks, call your provider. They will ask questions about your sleep, daily activities, appetite, and exercise. They will likely do a physical exam and order lab tests. Once they decide on a diagnosis, they can tell you what treatments might help.\n\nYou can also make some lifestyle changes to feel less tired:\n\n• Get regular physical activity\n\n• Improve your sleep habits\n\n• Stop smoking (if you smoke), since smoking is linked to many diseases that can cause fatigue\n\n• Manage stress\n\n• Eat a healthy diet and avoid alcohol\n\nIt also may be helpful for you to keep a fatigue diary. This can help you find patterns throughout the day, such as when you feel more tired and when you have more energy. It can also help you plan for activities that may give you more energy.\n\nNIH: National Institute on Aging",
+      "passages": [
+        {
+          "id": "medlineplus:5324:passage:478b50965fef4c12",
+          "text": "What is fatigue? Fatigue is a feeling of weariness, tiredness, or lack of energy. It can interfere with your usual daily activities. Fatigue can be a normal response to physical activity, emotional stress , boredom, or lack of sleep. But sometimes it can be a sign of a mental or physical condition. If you have been feeling tired for weeks, contact your health care provider. They can help you find out what's causing your fatigue and recommend ways to relieve it.",
+          "supported_intents": [
+            "professional_care",
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "direct_description",
+                "text": "Fatigue is a feeling of weariness, tiredness, or lack of energy."
+              }
+            ],
+            "professional_care": [
+              {
+                "rule_id": "provider_escalation",
+                "text": "If you have been feeling tired for weeks, contact your health care provider."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:5324:passage:cc5f4d25a6422dc2",
+          "text": "What causes fatigue? Fatigue itself is not a disease; it's a symptom. It can have many different causes, including pregnancy and various medical problems, treatments, and lifestyle habits such as: • Medical problems: • Chronic (long-lasting) diseases such as diabetes , COPD (chronic obstructive pulmonary disease), and heart , liver , kidney and thyroid diseases • Untreated pain and diseases like fibromyalgia • Anemia • Infections • Parkinson's disease • Sleep apnea and other sleep disorders • Recent stroke • Mental disorders such as depression and anxiety • Treatments: • Cancer treatments such as chemotherapy , radiation , and bone marrow transplants • Recovering from major surgery • Taking certain medicines, such as antidepressants , antihistamines, and medicines for nausea and pain • Lifestyle habits: • Not getting enough sleep • Staying up too late • Drinking too much alcohol • Substance use • Having too much caffeine (which can keep you from getting a good night's sleep) • Getting too little or too much exercise",
+          "supported_intents": [
+            "causes",
+            "medication_education"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "cause_list",
+                "text": "It can have many different causes, including pregnancy and various medical problems, treatments, and lifestyle habits such as"
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Taking certain medicines, such as antidepressants , antihistamines, and medicines for nausea and pain"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "pregnancy_postpartum"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "Population mention is not treated as an applicability restriction; pregnancy is never inferred from sex-specific wording."
+        },
+        {
+          "id": "medlineplus:5324:passage:bb3a4a7d0d675aa7",
+          "text": "Overwhelming fatigue is part of a disorder called myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS). The fatigue caused by this disorder is different from a tired feeling that goes away after you rest. Instead, the fatigue in ME/CFS lasts a long time, does not get better with rest, and limits your ability to do ordinary daily activities.",
+          "supported_intents": [
+            "causes",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "causal_relation",
+                "text": "The fatigue caused by this disorder is different from a tired feeling that goes away after you rest."
+              }
+            ],
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "The fatigue caused by this disorder is different from a tired feeling that goes away after you rest."
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Instead, the fatigue in ME/CFS lasts a long time, does not get better with rest, and limits your ability to do ordinary daily activities."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:5324:passage:54aee620f935e672",
+          "text": "What can I do to manage fatigue? If you've had fatigue that does not get better after several weeks, call your provider. They will ask questions about your sleep, daily activities, appetite, and exercise. They will likely do a physical exam and order lab tests. Once they decide on a diagnosis, they can tell you what treatments might help.",
+          "supported_intents": [
+            "diagnosis_education",
+            "professional_care"
+          ],
+          "intent_evidence": {
+            "professional_care": [
+              {
+                "rule_id": "provider_escalation",
+                "text": "If you've had fatigue that does not get better after several weeks, call your provider."
+              }
+            ],
+            "diagnosis_education": [
+              {
+                "rule_id": "diagnosis_process",
+                "text": "They will likely do a physical exam and order lab tests."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:5324:passage:ad57359f57ae1ab8",
+          "text": "You can also make some lifestyle changes to feel less tired: • Get regular physical activity • Improve your sleep habits • Stop smoking (if you smoke), since smoking is linked to many diseases that can cause fatigue • Manage stress • Eat a healthy diet and avoid alcohol",
+          "supported_intents": [
+            "causes",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "self_care_education": [
+              {
+                "rule_id": "explicit_self_care",
+                "text": "You can also make some lifestyle changes to feel less tired"
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Get regular physical activity"
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Improve your sleep habits"
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Stop smoking (if you smoke), since smoking is linked to many diseases that can cause fatigue"
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Manage stress"
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "Eat a healthy diet and avoid alcohol"
+              }
+            ],
+            "causes": [
+              {
+                "rule_id": "causal_assertion",
+                "text": "Stop smoking (if you smoke), since smoking is linked to many diseases that can cause fatigue"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:5324:passage:352fcce984cbf91e",
+          "text": "It also may be helpful for you to keep a fatigue diary. This can help you find patterns throughout the day, such as when you feel more tired and when you have more energy. It can also help you plan for activities that may give you more energy.",
+          "supported_intents": [
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "self_care_education": [
+              {
+                "rule_id": "explicit_self_care",
+                "text": "It also may be helpful for you to keep a fatigue diary."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Fatigue"
+      ],
+      "topic_match_methods": {
+        "Fatigue": "exact_title"
+      }
+    },
+    {
+      "topic_id": "1653",
+      "title": "Heartburn",
+      "url": "https://medlineplus.gov/heartburn.html",
+      "language": "English",
+      "date_created": "05/28/2002",
+      "updated_date": null,
+      "meta_description": "Looking for heartburn remedies?  Find out more about heartburn (pyrosis) and how to relieve this type of indigestion. ",
+      "also_called": [
+        "Acid indigestion",
+        "Pyrosis"
+      ],
+      "see_references": [
+        "Acid Reflux"
+      ],
+      "groups": [
+        {
+          "title": "Digestive System",
+          "id": "2",
+          "url": "https://medlineplus.gov/digestivesystem.html"
+        },
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "GERD",
+          "id": "512",
+          "url": "https://medlineplus.gov/gerd.html"
+        },
+        {
+          "title": "Indigestion",
+          "id": "4293",
+          "url": "https://medlineplus.gov/indigestion.html"
+        }
+      ],
+      "primary_institutes": [
+        {
+          "name": "National Institute of Diabetes and Digestive and Kidney Diseases",
+          "url": "https://www.niddk.nih.gov"
+        }
+      ],
+      "summary_text": "Heartburn is a painful burning feeling in your chest or throat. It happens when stomach acid backs up into your esophagus, the tube that carries food from your mouth to your stomach.\n\nIf you have heartburn more than twice a week, you may have GERD . But you can have GERD without having heartburn.\n\nPregnancy, certain foods, alcohol, and some medications can bring on heartburn. Treating heartburn is important because over time reflux can damage the esophagus.\n\nOver-the-counter medicines may help. If the heartburn continues, you may need prescription medicines or surgery.\n\nIf you have other symptoms such as crushing chest pain, it could be a heart attack . Get help immediately.",
+      "passages": [
+        {
+          "id": "medlineplus:1653:passage:6f2a0e2faf7bb9b5",
+          "text": "Heartburn is a painful burning feeling in your chest or throat. It happens when stomach acid backs up into your esophagus, the tube that carries food from your mouth to your stomach.",
+          "supported_intents": [
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "direct_description",
+                "text": "Heartburn is a painful burning feeling in your chest or throat."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:1653:passage:f08b039d3fec21ba",
+          "text": "If you have heartburn more than twice a week, you may have GERD . But you can have GERD without having heartburn.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:1653:passage:a13e5c0ae0e60944",
+          "text": "Pregnancy, certain foods, alcohol, and some medications can bring on heartburn. Treating heartburn is important because over time reflux can damage the esophagus.",
+          "supported_intents": [
+            "causes"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "causal_factor",
+                "text": "Pregnancy, certain foods, alcohol, and some medications can bring on heartburn."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "unknown"
+          ],
+          "population_mentions": [
+            "pregnancy_postpartum"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "low",
+          "population_review_status": "needs_human_review",
+          "population_classification_reason": "Population wording exists but its applicability cannot be established from this passage alone."
+        },
+        {
+          "id": "medlineplus:1653:passage:3c0971ad9be8331e",
+          "text": "Over-the-counter medicines may help. If the heartburn continues, you may need prescription medicines or surgery.",
+          "supported_intents": [
+            "medication_education"
+          ],
+          "intent_evidence": {
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Over-the-counter medicines may help."
+              },
+              {
+                "rule_id": "medication_information",
+                "text": "If the heartburn continues, you may need prescription medicines or surgery."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:1653:passage:535b831abad45bbd",
+          "text": "If you have other symptoms such as crushing chest pain, it could be a heart attack . Get help immediately.",
+          "supported_intents": [
+            "warning_signs"
+          ],
+          "intent_evidence": {
+            "warning_signs": [
+              {
+                "rule_id": "conditional_urgent_sign",
+                "text": "If you have other symptoms such as crushing chest pain, it could be a heart attack ."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Heartburn"
+      ],
+      "topic_match_methods": {
+        "Heartburn": "exact_title"
+      }
+    },
+    {
+      "topic_id": "208",
+      "title": "Rashes",
+      "url": "https://medlineplus.gov/rashes.html",
+      "language": "English",
+      "date_created": "08/12/1999",
+      "updated_date": null,
+      "meta_description": "A rash, or dermatitis, is an area of irritated or swollen skin. It can be itchy, red, and painful. Learn about the types, causes, and treatments.",
+      "also_called": [
+        "Dermatitis",
+        "Skin rash"
+      ],
+      "see_references": [
+        "Contact Dermatitis",
+        "Dermatitis",
+        "Diaper Rash",
+        "Skin Rash"
+      ],
+      "groups": [
+        {
+          "title": "Skin, Hair and Nails",
+          "id": "18",
+          "url": "https://medlineplus.gov/skinhairandnails.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Allergy",
+          "id": "24",
+          "url": "https://medlineplus.gov/allergy.html"
+        },
+        {
+          "title": "Eczema",
+          "id": "1215",
+          "url": "https://medlineplus.gov/eczema.html"
+        },
+        {
+          "title": "Latex Allergy",
+          "id": "1439",
+          "url": "https://medlineplus.gov/latexallergy.html"
+        },
+        {
+          "title": "Poison Ivy, Oak, and Sumac",
+          "id": "3878",
+          "url": "https://medlineplus.gov/poisonivyoakandsumac.html"
+        },
+        {
+          "title": "Skin Conditions",
+          "id": "40",
+          "url": "https://medlineplus.gov/skinconditions.html"
+        }
+      ],
+      "primary_institutes": [
+        {
+          "name": "National Institute of Arthritis and Musculoskeletal and Skin Diseases",
+          "url": "http://www.niams.nih.gov/"
+        }
+      ],
+      "summary_text": "A rash is an area of irritated or swollen skin. Many rashes are itchy, red, painful, and irritated. Some rashes can also lead to blisters or patches of raw skin. Rashes are a symptom of many different medical problems. Other causes include irritating substances and allergies. Certain genes can make people more likely to get rashes.\n\nContact dermatitis is a common type of rash. It causes redness, itching, and sometimes small bumps. You get the rash where you have touched an irritant, such as a chemical, or something you are allergic to, like poison ivy .\n\nSome rashes develop right away. Others form over several days. Although most rashes clear up fairly quickly, others are long-lasting and need long-term treatment.\n\nBecause rashes can be caused by many different things, it's important to figure out what kind you have before you treat it. If it is a bad rash, if it does not go away, or if you have other symptoms, you should see your health care provider. Treatments may include moisturizers, lotions, baths, cortisone creams that relieve swelling, and antihistamines, which relieve itching.",
+      "passages": [
+        {
+          "id": "medlineplus:208:passage:d998025a3233c921",
+          "text": "A rash is an area of irritated or swollen skin. Many rashes are itchy, red, painful, and irritated. Some rashes can also lead to blisters or patches of raw skin. Rashes are a symptom of many different medical problems. Other causes include irritating substances and allergies. Certain genes can make people more likely to get rashes.",
+          "supported_intents": [
+            "causes",
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "direct_description",
+                "text": "A rash is an area of irritated or swollen skin."
+              },
+              {
+                "rule_id": "direct_description",
+                "text": "Many rashes are itchy, red, painful, and irritated."
+              },
+              {
+                "rule_id": "condition_definition",
+                "text": "Rashes are a symptom of many different medical problems."
+              }
+            ],
+            "causes": [
+              {
+                "rule_id": "cause_list",
+                "text": "Other causes include irritating substances and allergies."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:208:passage:5e93c2757c6b2b83",
+          "text": "Contact dermatitis is a common type of rash. It causes redness, itching, and sometimes small bumps. You get the rash where you have touched an irritant, such as a chemical, or something you are allergic to, like poison ivy .",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:208:passage:6e0293fe0cc0410c",
+          "text": "Some rashes develop right away. Others form over several days. Although most rashes clear up fairly quickly, others are long-lasting and need long-term treatment.",
+          "supported_intents": [],
+          "intent_evidence": {},
+          "classification_status": "unclassified_no_direct_intent_evidence",
+          "classification_note": "No configured direct intent cue; do not infer an intent.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:208:passage:31ab6be12abe319c",
+          "text": "Because rashes can be caused by many different things, it's important to figure out what kind you have before you treat it. If it is a bad rash, if it does not go away, or if you have other symptoms, you should see your health care provider. Treatments may include moisturizers, lotions, baths, cortisone creams that relieve swelling, and antihistamines, which relieve itching.",
+          "supported_intents": [
+            "causes",
+            "professional_care",
+            "treatment_education"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "causal_relation",
+                "text": "Because rashes can be caused by many different things, it's important to figure out what kind you have before you treat it."
+              }
+            ],
+            "professional_care": [
+              {
+                "rule_id": "provider_escalation",
+                "text": "If it is a bad rash, if it does not go away, or if you have other symptoms, you should see your health care provider."
+              }
+            ],
+            "treatment_education": [
+              {
+                "rule_id": "treatment_description",
+                "text": "Treatments may include moisturizers, lotions, baths, cortisone creams that relieve swelling, and antihistamines, which relieve itching."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Skin rash"
+      ],
+      "topic_match_methods": {
+        "Skin rash": "verified_also_called_synonym"
+      }
+    },
+    {
+      "topic_id": "6051",
+      "title": "Dehydration",
+      "url": "https://medlineplus.gov/dehydration.html",
+      "language": "English",
+      "date_created": "10/01/2012",
+      "updated_date": null,
+      "meta_description": "Dehydration means your body doesn't have enough fluid. Learn about the signs and symptoms of dehydration, and what to do about it.",
+      "also_called": [],
+      "see_references": [
+        "Thirst"
+      ],
+      "groups": [
+        {
+          "title": "Symptoms",
+          "id": "31",
+          "url": "https://medlineplus.gov/symptoms.html"
+        },
+        {
+          "title": "Metabolic Problems",
+          "id": "40",
+          "url": "https://medlineplus.gov/metabolicproblems.html"
+        }
+      ],
+      "related_topics": [
+        {
+          "title": "Diarrhea",
+          "id": "211",
+          "url": "https://medlineplus.gov/diarrhea.html"
+        },
+        {
+          "title": "Fluid and Electrolyte Balance",
+          "id": "4224",
+          "url": "https://medlineplus.gov/fluidandelectrolytebalance.html"
+        },
+        {
+          "title": "Heat Illness",
+          "id": "280",
+          "url": "https://medlineplus.gov/heatillness.html"
+        },
+        {
+          "title": "Nausea and Vomiting",
+          "id": "489",
+          "url": "https://medlineplus.gov/nauseaandvomiting.html"
+        }
+      ],
+      "primary_institutes": [],
+      "summary_text": "What is dehydration?\n\nDehydration is a condition caused by the loss of too much fluid from the body . It happens when you are losing more fluids than you are taking in, and your body does not have enough fluids to work properly.\n\nWhat causes dehydration?\n\nYou can become dehydrated because of:\n\n• Diarrhea\n\n• Vomiting\n\n• Sweating too much\n\n• Urinating too much, which can happen because of certain medicines and illnesses\n\n• Fever\n\n• Not drinking enough water or other fluids\n\nWho is more likely to develop dehydration?\n\nCertain people are more likely to develop dehydration:\n\n• Older adults. Some people lose their sense of thirst as they age, so they don't drink enough fluids.\n\n• Infants and young children, who are more likely to have diarrhea or vomiting\n\n• People with chronic illnesses that cause them to urinate or sweat more often, such as diabetes , cystic fibrosis , or kidney problems\n\n• People who take medicines that cause them to urinate or sweat more\n\n• People who exercise or work outdoors during hot weather\n\nWhat are the symptoms of dehydration?\n\nIn adults , the symptoms of dehydration include:\n\n• Feeling very thirsty\n\n• Dry mouth\n\n• Urinating and sweating less than usual\n\n• Dark-colored urine\n\n• Dry skin\n\n• Feeling tired\n\n• Dizziness\n\nIn infants and young children , the symptoms of dehydration include:\n\n• Dry mouth and tongue\n\n• Crying without tears\n\n• No wet diapers for 3 hours or more\n\n• A high fever\n\n• Being unusually sleepy or drowsy\n\n• Irritability\n\n• Eyes that look sunken\n\nDehydration can be mild, or it can be severe enough to be life-threatening. Get medical help right away if the symptoms also include:\n\n• Confusion\n\n• Fainting\n\n• Lack of urination\n\n• Rapid heartbeat\n\n• Rapid breathing\n\n• Shock\n\nHow is dehydration diagnosed?\n\nTo find out if you dehydration, your health care provider will:\n\n• Do a physical exam\n\n• Check your vital signs\n\n• Ask about your symptoms\n\nYour provider may also order tests, such as:\n\n• Blood tests to check your electrolyte levels, especially potassium and sodium . Electrolytes are minerals in your body that have an electric charge. They have many important jobs, including helping to keep a balance of fluids in your body.\n\n• Blood tests to check your kidney function .\n\n• Urine tests to check for dehydration and its cause.\n\nWhat are the treatments for dehydration?\n\nThe treatment for dehydration is to replace the fluids and electrolytes that you have lost. For mild cases, you may just need to drink lots of water. If you lost electrolytes, sports drinks may help. There are also oral rehydration solutions for children. You can buy those without a prescription.\n\nSevere cases may be treated with intravenous (IV) fluids with salt in a hospital.\n\nCan dehydration be prevented?\n\nThe key to preventing dehydration is making sure that you get enough fluids:\n\n• Drink enough water every day. Each person's needs can be different, so ask your health care provider how much you should be drinking each day.\n\n• Avoid drinks that have sugar and caffeine .\n\n• Drink extra fluids when the weather is hot, especially if you are exercising or working outside. If you are losing a lot of minerals in sweat, sports drinks can help you. But some sports drinks have lots of sugar, so be careful not to drink too much of them.\n\n• Get extra fluids when you are sick. If you are having trouble keeping liquids down, you can try taking small sips of water or sucking on ice chips.",
+      "passages": [
+        {
+          "id": "medlineplus:6051:passage:4c4b1dcbb9199f6a",
+          "text": "What is dehydration? Dehydration is a condition caused by the loss of too much fluid from the body . It happens when you are losing more fluids than you are taking in, and your body does not have enough fluids to work properly.",
+          "supported_intents": [
+            "causes"
+          ],
+          "intent_evidence": {
+            "causes": [
+              {
+                "rule_id": "causal_relation",
+                "text": "Dehydration is a condition caused by the loss of too much fluid from the body ."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:6051:passage:8482b9404baee027",
+          "text": "What causes dehydration? You can become dehydrated because of: • Diarrhea • Vomiting • Sweating too much • Urinating too much, which can happen because of certain medicines and illnesses • Fever • Not drinking enough water or other fluids",
+          "supported_intents": [
+            "medication_education",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "Urinating too much, which can happen because of certain medicines and illnesses"
+              }
+            ],
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "Not drinking enough water or other fluids"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:6051:passage:263f709e23816751",
+          "text": "Who is more likely to develop dehydration? Certain people are more likely to develop dehydration: • Older adults. Some people lose their sense of thirst as they age, so they don't drink enough fluids. • Infants and young children, who are more likely to have diarrhea or vomiting • People with chronic illnesses that cause them to urinate or sweat more often, such as diabetes , cystic fibrosis , or kidney problems • People who take medicines that cause them to urinate or sweat more • People who exercise or work outdoors during hot weather",
+          "supported_intents": [
+            "medication_education",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "Some people lose their sense of thirst as they age, so they don't drink enough fluids."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "People who take medicines that cause them to urinate or sweat more"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "adults",
+            "children_adolescents",
+            "infants",
+            "older_adults",
+            "young_children"
+          ],
+          "population_mentions": [
+            "adults",
+            "children_adolescents",
+            "infants",
+            "older_adults",
+            "young_children"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "Passage explicitly describes which named groups are at increased risk."
+        },
+        {
+          "id": "medlineplus:6051:passage:b9529af99e359bdd",
+          "text": "What are the symptoms of dehydration? In adults , the symptoms of dehydration include: • Feeling very thirsty • Dry mouth • Urinating and sweating less than usual • Dark-colored urine • Dry skin • Feeling tired • Dizziness",
+          "supported_intents": [
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "symptom_experience",
+                "text": "In adults , the symptoms of dehydration include"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "unknown"
+          ],
+          "population_mentions": [
+            "adults"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "low",
+          "population_review_status": "needs_human_review",
+          "population_classification_reason": "Population wording exists but its applicability cannot be established from this passage alone."
+        },
+        {
+          "id": "medlineplus:6051:passage:c756b3a9dfd06dd5",
+          "text": "In infants and young children , the symptoms of dehydration include: • Dry mouth and tongue • Crying without tears • No wet diapers for 3 hours or more • A high fever • Being unusually sleepy or drowsy • Irritability • Eyes that look sunken",
+          "supported_intents": [
+            "symptoms"
+          ],
+          "intent_evidence": {
+            "symptoms": [
+              {
+                "rule_id": "symptom_experience",
+                "text": "In infants and young children , the symptoms of dehydration include"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "children_adolescents",
+            "infants",
+            "young_children"
+          ],
+          "population_mentions": [
+            "children_adolescents",
+            "infants",
+            "young_children"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "Passage explicitly scopes its statements to the named population segment."
+        },
+        {
+          "id": "medlineplus:6051:passage:535afb21e538e084",
+          "text": "Dehydration can be mild, or it can be severe enough to be life-threatening. Get medical help right away if the symptoms also include: • Confusion • Fainting • Lack of urination • Rapid heartbeat • Rapid breathing • Shock",
+          "supported_intents": [
+            "professional_care",
+            "warning_signs"
+          ],
+          "intent_evidence": {
+            "warning_signs": [
+              {
+                "rule_id": "urgent_signal",
+                "text": "Dehydration can be mild, or it can be severe enough to be life-threatening."
+              },
+              {
+                "rule_id": "urgent_signal",
+                "text": "Get medical help right away if the symptoms also include"
+              }
+            ],
+            "professional_care": [
+              {
+                "rule_id": "provider_escalation",
+                "text": "Get medical help right away if the symptoms also include"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:6051:passage:e83932a3287f6863",
+          "text": "How is dehydration diagnosed? To find out if you dehydration, your health care provider will: • Do a physical exam • Check your vital signs • Ask about your symptoms",
+          "supported_intents": [
+            "diagnosis_education"
+          ],
+          "intent_evidence": {
+            "diagnosis_education": [
+              {
+                "rule_id": "diagnosis_process",
+                "text": "How is dehydration diagnosed?"
+              },
+              {
+                "rule_id": "diagnosis_process",
+                "text": "Do a physical exam"
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:6051:passage:3e33ab1650e04db1",
+          "text": "Your provider may also order tests, such as: • Blood tests to check your electrolyte levels, especially potassium and sodium . Electrolytes are minerals in your body that have an electric charge. They have many important jobs, including helping to keep a balance of fluids in your body. • Blood tests to check your kidney function . • Urine tests to check for dehydration and its cause.",
+          "supported_intents": [
+            "diagnosis_education"
+          ],
+          "intent_evidence": {
+            "diagnosis_education": [
+              {
+                "rule_id": "diagnosis_process",
+                "text": "Blood tests to check your electrolyte levels, especially potassium and sodium ."
+              },
+              {
+                "rule_id": "diagnosis_process",
+                "text": "Blood tests to check your kidney function ."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:6051:passage:16079d6b97ba602c",
+          "text": "What are the treatments for dehydration? The treatment for dehydration is to replace the fluids and electrolytes that you have lost. For mild cases, you may just need to drink lots of water. If you lost electrolytes, sports drinks may help. There are also oral rehydration solutions for children. You can buy those without a prescription.",
+          "supported_intents": [
+            "medication_education",
+            "self_care_education",
+            "treatment_education"
+          ],
+          "intent_evidence": {
+            "treatment_education": [
+              {
+                "rule_id": "treatment_description",
+                "text": "The treatment for dehydration is to replace the fluids and electrolytes that you have lost."
+              }
+            ],
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "For mild cases, you may just need to drink lots of water."
+              }
+            ],
+            "medication_education": [
+              {
+                "rule_id": "medication_information",
+                "text": "You can buy those without a prescription."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [
+            "children_adolescents"
+          ],
+          "caveats_for": [],
+          "population_scope_confidence": "medium",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "Population mention is not treated as an applicability restriction; pregnancy is never inferred from sex-specific wording."
+        },
+        {
+          "id": "medlineplus:6051:passage:1e40cf70c524eb2c",
+          "text": "Severe cases may be treated with intravenous (IV) fluids with salt in a hospital.",
+          "supported_intents": [
+            "treatment_education"
+          ],
+          "intent_evidence": {
+            "treatment_education": [
+              {
+                "rule_id": "treatment_description",
+                "text": "Severe cases may be treated with intravenous (IV) fluids with salt in a hospital."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        },
+        {
+          "id": "medlineplus:6051:passage:7fa8cd4401d692f1",
+          "text": "Can dehydration be prevented? The key to preventing dehydration is making sure that you get enough fluids: • Drink enough water every day. Each person's needs can be different, so ask your health care provider how much you should be drinking each day. • Avoid drinks that have sugar and caffeine . • Drink extra fluids when the weather is hot, especially if you are exercising or working outside. If you are losing a lot of minerals in sweat, sports drinks can help you. But some sports drinks have lots of sugar, so be careful not to drink too much of them. • Get extra fluids when you are sick. If you are having trouble keeping liquids down, you can try taking small sips of water or sucking on ice chips.",
+          "supported_intents": [
+            "prevention",
+            "self_care_education"
+          ],
+          "intent_evidence": {
+            "prevention": [
+              {
+                "rule_id": "explicit_prevention",
+                "text": "The key to preventing dehydration is making sure that you get enough fluids"
+              }
+            ],
+            "self_care_education": [
+              {
+                "rule_id": "non_medical_action",
+                "text": "Drink enough water every day."
+              },
+              {
+                "rule_id": "non_medical_action",
+                "text": "If you are having trouble keeping liquids down, you can try taking small sips of water or sucking on ice chips."
+              }
+            ]
+          },
+          "classification_status": "classified",
+          "classification_note": "Deterministic sentence-level lexical rules; source text remains authoritative.",
+          "applies_to": [
+            "general"
+          ],
+          "population_mentions": [],
+          "caveats_for": [],
+          "population_scope_confidence": "high",
+          "population_review_status": "auto_classified",
+          "population_classification_reason": "General-topic passage; population references are recorded separately as mentions or caveats."
+        }
+      ],
+      "audit_topics": [
+        "Dehydration"
+      ],
+      "topic_match_methods": {
+        "Dehydration": "exact_title"
+      }
+    }
+  ]
+}

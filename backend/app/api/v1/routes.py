@@ -1,551 +1,686 @@
 import json
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile, status
 from sqlalchemy import text
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from ai_engine.recommendation.hybrid_ranker import rank_providers
-from ai_engine.safety.safety_engine import assess_safety
-from ai_engine.symptom_nlp.processor import process_description
-from app.core.security import create_access_token, hash_password, verify_password
+from app.core.config import get_settings
+from app.core.rate_limit import rate_limit
 from app.database.session import get_db
-from app.dependencies.auth import get_current_user, require_admin
+from app.dependencies.auth import (
+    get_current_token_context,
+    get_current_user,
+    get_optional_current_user,
+    require_admin,
+)
 from app.models import (
+    AssistantConversation,
+    AssistantFeedback,
+    AssistantMessage,
     Feedback,
-    PatientProfile,
     Provider,
     Recommendation,
-    SavedProvider,
     SymptomAssessment,
     User,
 )
 from app.schemas import (
+    AssistantFeedbackRequest,
     AssistantRequest,
     FeedbackRequest,
+    InteractionCreateRequest,
     LoginRequest,
+    LogoutResponse,
     PatientDashboardResponse,
     ProfileRequest,
+    ProviderCreateRequest,
+    ProviderUpdateRequest,
     RecommendationRequest,
     RegisterRequest,
     SymptomAssessmentRequest,
     TokenResponse,
+    UserMeUpdateRequest,
+    UserPreferencesRequest,
 )
+from app.services.auth_service import AuthService
+from app.services.interaction_service import InteractionService
 from app.services.knowledge import (
     answer_from_sources,
+    extract_document_metadata,
     get_article,
     list_articles,
+    list_sources,
+    load_document_bytes,
+    register_source,
     related_articles,
 )
+from app.services.profile_service import ProfileService
+from app.services.provider_service import ProviderService
+from app.services.rag.conversation import resolve_follow_up, update_context_from_answer
+from app.services.rag.ingestion import ingest_document
+from app.services.rag.retrieval import index_source
+from app.services.rag.schemas import SourceRecord
+from app.services.rag.web_search import clear_medlineplus_cache
+from app.services.recommendation_service import RecommendationService
 
 router = APIRouter(prefix="/api/v1")
 
 
-def provider_response(provider: Provider) -> dict[str, Any]:
-    is_demo = provider.is_demo
-    return {
-        "id": provider.id,
-        "name": provider.name,
-        "specialty": provider.specialty,
-        "location": provider.location,
-        "consultation_type": provider.consultation_type,
-        "is_demo": is_demo,
-        "verification_status": "synthetic demo — not verified" if is_demo else "verification not recorded",
-        "qualification_information": (
-            "Not provided; this synthetic demo record has no verified qualifications."
-            if is_demo
-            else "No qualification details recorded."
-        ),
-        "availability": {
-            "demo_signal": provider.availability_score,
-            "is_bookable": False,
-            "description": "Synthetic ranking signal only; not real appointment availability.",
-        },
-    }
-
-
-def _utc_datetime(value: datetime) -> datetime:
-    if value.tzinfo is None:
-        return value.replace(tzinfo=timezone.utc)
-    return value.astimezone(timezone.utc)
-
-
-@router.get("/health")
+@router.get("/health", tags=["health"])
 def health(db: Session = Depends(get_db)):
     db.execute(text("SELECT 1"))
     return {"status": "healthy", "database": "connected", "mode": "local-sqlite-or-configured-database"}
 
 
-@router.post("/auth/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED)
+# --- Authentication ---
+
+
+@router.post(
+    "/auth/register",
+    response_model=TokenResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("auth"))],
+    tags=["auth"],
+)
 def register(payload: RegisterRequest, db: Session = Depends(get_db)):
-    email = payload.email.strip().casefold()
-    if db.query(User).filter(User.email == email).first():
-        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Email is already registered")
-    user = User(
-        email=email,
-        full_name=payload.full_name,
-        hashed_password=hash_password(payload.password),
-        role="patient",
-    )
-    db.add(user)
-    try:
-        db.commit()
-    except IntegrityError as exc:
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Email is already registered",
-        ) from exc
-    db.refresh(user)
-    return TokenResponse(
-        access_token=create_access_token(user.id, user.role),
-        role=user.role,
-        full_name=user.full_name,
-    )
+    return AuthService(db).register(payload)
 
 
-@router.post("/auth/login", response_model=TokenResponse)
+@router.post(
+    "/auth/login",
+    response_model=TokenResponse,
+    dependencies=[Depends(rate_limit("auth"))],
+    tags=["auth"],
+)
 def login(payload: LoginRequest, db: Session = Depends(get_db)):
-    email = payload.email.strip().casefold()
-    user = db.query(User).filter(User.email == email).first()
-    if user is None or not verify_password(payload.password, user.hashed_password):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid email or password")
-    return TokenResponse(
-        access_token=create_access_token(user.id, user.role),
-        role=user.role,
-        full_name=user.full_name,
-    )
+    return AuthService(db).login(payload)
 
 
-@router.get("/users/me")
-def me(user: User = Depends(get_current_user)):
-    return {"id": user.id, "email": user.email, "full_name": user.full_name, "role": user.role}
+@router.post(
+    "/auth/logout",
+    response_model=LogoutResponse,
+    tags=["auth"],
+)
+def logout(
+    token_context: tuple[User, dict] = Depends(get_current_token_context),
+    db: Session = Depends(get_db),
+):
+    user, payload = token_context
+    return AuthService(db).logout(user, payload)
 
 
-@router.get("/patients/me")
+# --- User Profile & Preferences ---
+
+
+@router.get("/users/me", tags=["users"])
+def me(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return ProfileService(db).get_user_summary(user)
+
+
+@router.put("/users/me", tags=["users"])
+@router.patch("/users/me", tags=["users"])
+def update_me(
+    payload: UserMeUpdateRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return ProfileService(db).update_user_me(user, payload)
+
+
+@router.get("/users/me/preferences", tags=["users"])
+def get_user_preferences(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return ProfileService(db).get_preferences(user)
+
+
+@router.put("/users/me/preferences", tags=["users"])
+@router.patch("/users/me/preferences", tags=["users"])
+def update_user_preferences(
+    payload: UserPreferencesRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return ProfileService(db).update_preferences(user, payload)
+
+
+@router.get("/patients/me", tags=["patients"])
 def get_profile(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    profile = db.query(PatientProfile).filter(PatientProfile.user_id == user.id).first()
-    if profile is None:
-        return None
-    return {
-        "age": profile.age,
-        "sex": profile.sex,
-        "location": profile.location,
-        "medical_history": profile.medical_history,
-        "allergies": profile.allergies,
-        "preferences": profile.preferences,
-        "consent_research": profile.consent_research,
-        "consent_research_at": (
-            _utc_datetime(profile.consent_research_at).isoformat()
-            if profile.consent_research_at
-            else None
-        ),
-    }
+    return ProfileService(db).get_patient_profile(user)
 
 
-@router.put("/patients/me")
-def update_profile(payload: ProfileRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    profile = db.query(PatientProfile).filter(PatientProfile.user_id == user.id).first()
-    if profile is None:
-        profile = PatientProfile(user_id=user.id)
-        db.add(profile)
-    updates = payload.model_dump(exclude_unset=True)
-    if "consent_research" in updates:
-        if updates["consent_research"]:
-            if not profile.consent_research or profile.consent_research_at is None:
-                profile.consent_research_at = datetime.now(timezone.utc)
-        else:
-            profile.consent_research_at = None
-    for field, value in updates.items():
-        setattr(profile, field, value)
-    db.commit()
-    db.refresh(profile)
-    return {
-        "status": "saved",
-        "profile": {
-            **updates,
-            "consent_research": profile.consent_research,
-            "consent_research_at": (
-                _utc_datetime(profile.consent_research_at).isoformat()
-                if profile.consent_research_at
-                else None
-            ),
-        },
-    }
-
-
-@router.post("/symptoms/assess")
-def assess_symptoms(
-    payload: SymptomAssessmentRequest,
+@router.put("/patients/me", tags=["patients"])
+def update_profile(
+    payload: ProfileRequest,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    description = payload.description.strip()
-    safety_text = " ".join([description, *payload.associated_symptoms])
-    safety = assess_safety(safety_text, payload.severity)
-    nlp = process_description(" ".join([description, *payload.associated_symptoms]))
-    assessment = SymptomAssessment(
-        user_id=user.id,
-        description=description,
-        duration=payload.duration,
-        severity=payload.severity,
-        is_emergency=safety["emergency"],
-        result_json=json.dumps({
-            "safety": safety,
-            "symptom_processing": nlp,
-            "structured_context": {
-                "onset": payload.onset,
-                "associated_symptoms": payload.associated_symptoms,
-                "relevant_medical_history": payload.relevant_medical_history,
-                "additional_context": payload.additional_context,
-            },
-        }),
-    )
-    db.add(assessment)
-    db.commit()
-    db.refresh(assessment)
-    return {
-        "assessment_id": assessment.id,
-        "safety": safety,
-        "symptom_processing": nlp,
-        "needs_more_information": safety["status"] in {"incomplete", "ambiguous"},
-        "follow_up": (
-            "Add more detail about the concern and its duration before continuing."
-            if safety["status"] in {"incomplete", "ambiguous"}
-            else None
-        ),
-    }
+    return ProfileService(db).update_patient_profile(user, payload)
 
 
-@router.post("/recommendations")
-def get_recommendations(
-    payload: RecommendationRequest,
-    user: User = Depends(get_current_user),
-    db: Session = Depends(get_db),
-):
-    assessment = None
-    if payload.assessment_id:
-        assessment = db.get(SymptomAssessment, payload.assessment_id)
-        if assessment is None or assessment.user_id != user.id:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Assessment not found")
-        description = assessment.description
-        severity = assessment.severity
-        assessment_result = json.loads(assessment.result_json)
-        safety = assessment_result["safety"]
-    else:
-        description = (payload.description or "").strip()
-        severity = payload.severity
-        safety = assess_safety(description, severity)
-
-    nlp = process_description(description, payload.requested_specialty)
-    specialties = [payload.requested_specialty.strip()] if payload.requested_specialty else []
-
-    if safety["emergency"]:
-        return {
-            "safety": safety,
-            "items": [],
-            "specialties": [],
-            "emergency_override": True,
-            "needs_more_information": False,
-        }
-    if safety["status"] in {"incomplete", "ambiguous"}:
-        return {
-            "safety": safety,
-            "items": [],
-            "specialties": specialties,
-            "emergency_override": False,
-            "needs_more_information": True,
-            "follow_up": "Please add more detail before requesting provider navigation.",
-        }
-    if not specialties:
-        return {
-            "safety": safety,
-            "items": [],
-            "specialties": [],
-            "emergency_override": False,
-            "needs_more_information": True,
-            "follow_up": (
-                "HealthWise does not infer a specialty from symptoms. "
-                "Choose a specialty already suggested by your healthcare professional, "
-                "or discuss your concern with one."
-            ),
-        }
-
-    profile = db.query(PatientProfile).filter(PatientProfile.user_id == user.id).first()
-    location = payload.location or (profile.location if profile else None)
-    consultation_type = payload.consultation_type
-    preferences = profile.preferences if profile else None
-    providers = db.query(Provider).filter(Provider.is_demo.is_(True)).all()
-    ranked_items = []
-    for specialty in specialties:
-        ranked_items.extend(
-            rank_providers(
-                providers,
-                specialty,
-                location,
-                consultation_type,
-                preferences,
-            )
-        )
-    ranked_items.sort(key=lambda item: (-item["ranking_score"], item["provider"].name))
-
-    result_items = [
-        {
-            "rank": index,
-            "provider_id": item["provider"].id,
-            "provider_name": item["provider"].name,
-            "specialty": item["provider"].specialty,
-            "location": item["provider"].location,
-            "consultation_type": item["provider"].consultation_type,
-            "is_demo": item["provider"].is_demo,
-            "verification_status": "synthetic demo — not verified",
-            "qualification_information": "Not provided; this synthetic demo record has no verified qualifications.",
-            "availability": provider_response(item["provider"])["availability"],
-            "ranking_score": item["ranking_score"],
-            "matched_attributes": item["matched_attributes"],
-            "explanation": item["explanation"],
-            "data_completeness": item["data_completeness"],
-        }
-        for index, item in enumerate(ranked_items[:10], start=1)
-    ]
-    result_json = json.dumps({
-        "specialties": specialties,
-        "items": result_items,
-        "safety": safety,
-    })
-    recommendation = Recommendation(
-        user_id=user.id,
-        assessment_id=assessment.id if assessment else None,
-        result_json=result_json,
-    )
-    db.add(recommendation)
-    db.commit()
-    db.refresh(recommendation)
-    return {
-        "recommendation_id": recommendation.id,
-        "specialties": specialties,
-        "items": result_items,
-        "safety": safety,
-        "emergency_override": False,
-        "needs_more_information": not result_items,
-        "follow_up": (
-            "No matching demo providers are available for this explicitly selected specialty."
-            if not result_items
-            else None
-        ),
-        "limitations": nlp["uncertainty"],
-    }
+@router.get("/patients/me/dashboard", response_model=PatientDashboardResponse, tags=["patients"])
+def patient_dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return ProfileService(db).get_dashboard(user)
 
 
-@router.get("/providers")
+# --- Providers ---
+
+
+@router.get("/providers", dependencies=[Depends(rate_limit("api"))], tags=["providers"])
 def list_providers(
+    response: Response,
     search: str | None = Query(default=None, max_length=100),
     specialty: str | None = Query(default=None, max_length=100),
     location: str | None = Query(default=None, max_length=255),
     consultation_type: str | None = Query(default=None, max_length=32),
+    language: str | None = Query(default=None, max_length=50),
+    max_budget: float | None = Query(default=None, ge=0),
+    min_experience: float | None = Query(default=None, ge=0),
+    sort_by: Literal[
+        "name",
+        "specialty",
+        "location",
+        "experience_years",
+        "consultation_fee_inr",
+        "availability_score",
+        "created_at",
+    ] = Query(default="name"),
+    sort_order: Literal["asc", "desc"] = Query(default="asc"),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=50, ge=1, le=100),
+    envelope: bool = Query(default=False),
     db: Session = Depends(get_db),
 ):
-    query = db.query(Provider)
-    if search:
-        query = query.filter(Provider.name.ilike(f"%{search.strip()}%"))
-    if specialty:
-        query = query.filter(Provider.specialty.ilike(f"%{specialty}%"))
-    if location:
-        query = query.filter(Provider.location.ilike(f"%{location}%"))
-    if consultation_type:
-        query = query.filter(Provider.consultation_type.ilike(f"%{consultation_type}%"))
-    providers = query.order_by(Provider.name).limit(100).all()
-    return [provider_response(item) for item in providers]
-
-
-@router.get("/specialties")
-def list_specialties(db: Session = Depends(get_db)):
-    names = (
-        db.query(Provider.specialty)
-        .filter(Provider.is_demo.is_(True))
-        .distinct()
-        .order_by(Provider.specialty)
-        .all()
+    result = ProviderService(db).list_providers(
+        search=search,
+        specialty=specialty,
+        location=location,
+        consultation_type=consultation_type,
+        language=language,
+        max_budget=max_budget,
+        min_experience=min_experience,
+        sort_by=sort_by,
+        sort_order=sort_order,
+        page=page,
+        page_size=page_size,
     )
-    return [{"name": name, "source": "demo provider catalogue"} for (name,) in names]
+    response.headers["X-Total-Count"] = str(result["total"])
+    response.headers["X-Page"] = str(result["page"])
+    response.headers["X-Page-Size"] = str(result["page_size"])
+    response.headers["X-Total-Pages"] = str(result["total_pages"])
+    return result if envelope else result["items"]
 
 
-@router.get("/providers/{provider_id}")
-def provider_detail(provider_id: str, db: Session = Depends(get_db)):
-    provider = db.get(Provider, provider_id)
-    if provider is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Provider not found")
-    return provider_response(provider)
+@router.get("/providers/saved", tags=["providers"])
+def list_saved_providers(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    return InteractionService(db).list_saved_providers(user)
 
 
-@router.post("/providers/{provider_id}/save", status_code=status.HTTP_201_CREATED)
+@router.get("/specialties", tags=["providers"])
+def list_specialties(db: Session = Depends(get_db)):
+    return ProviderService(db).list_specialties()
+
+
+@router.get("/providers/{provider_id}", tags=["providers"])
+def provider_detail(
+    provider_id: str,
+    record_view: bool = Query(default=False),
+    user: User | None = Depends(get_optional_current_user),
+    db: Session = Depends(get_db),
+):
+    detail = ProviderService(db).get_provider(provider_id)
+    if record_view and user is not None:
+        InteractionService(db).record_interaction(
+            user,
+            InteractionCreateRequest(provider_id=provider_id, interaction_type="view"),
+        )
+    return detail
+
+
+@router.post("/providers", status_code=status.HTTP_201_CREATED, tags=["providers"])
+def create_provider(
+    payload: ProviderCreateRequest,
+    admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    return ProviderService(db).create_provider(payload, admin.id)
+
+
+@router.put("/providers/{provider_id}", tags=["providers"])
+@router.patch("/providers/{provider_id}", tags=["providers"])
+def update_provider(
+    provider_id: str,
+    payload: ProviderUpdateRequest,
+    admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    return ProviderService(db).update_provider(provider_id, payload, admin.id)
+
+
+@router.delete("/providers/{provider_id}", tags=["providers"])
+@router.post("/providers/{provider_id}/deactivate", tags=["providers"])
+def deactivate_provider(
+    provider_id: str,
+    admin: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+):
+    return ProviderService(db).deactivate_provider(provider_id, admin.id)
+
+
+@router.post("/providers/{provider_id}/save", status_code=status.HTTP_201_CREATED, tags=["providers"])
 def save_provider(
     provider_id: str,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    provider = db.get(Provider, provider_id)
-    if provider is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Provider not found")
-    existing = db.get(SavedProvider, {"user_id": user.id, "provider_id": provider_id})
-    if existing is None:
-        db.add(SavedProvider(user_id=user.id, provider_id=provider_id))
-        db.commit()
-    return {"status": "saved", "provider_id": provider_id}
+    return InteractionService(db).save_provider(user, provider_id)
 
 
-@router.delete("/providers/{provider_id}/save", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/providers/{provider_id}/save", status_code=status.HTTP_204_NO_CONTENT, tags=["providers"])
 def unsave_provider(
     provider_id: str,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    saved = db.get(SavedProvider, {"user_id": user.id, "provider_id": provider_id})
-    if saved is not None:
-        db.delete(saved)
-        db.commit()
+    InteractionService(db).unsave_provider(user, provider_id)
 
 
-@router.get("/patients/me/dashboard", response_model=PatientDashboardResponse)
-def patient_dashboard(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    profile = db.query(PatientProfile).filter(PatientProfile.user_id == user.id).first()
-    assessments = (
-        db.query(SymptomAssessment)
-        .filter(SymptomAssessment.user_id == user.id)
-        .order_by(SymptomAssessment.created_at.desc())
-        .limit(5)
-        .all()
-    )
-    recommendations = (
-        db.query(Recommendation)
-        .filter(Recommendation.user_id == user.id)
-        .order_by(Recommendation.created_at.desc())
-        .limit(5)
-        .all()
-    )
-    saved = (
-        db.query(SavedProvider, Provider)
-        .join(Provider, SavedProvider.provider_id == Provider.id)
-        .filter(SavedProvider.user_id == user.id)
-        .order_by(SavedProvider.saved_at.desc())
-        .limit(20)
-        .all()
-    )
-    profile_fields = ("age", "sex", "location", "medical_history", "allergies", "preferences")
-    completed_fields = sum(
-        1 for field in profile_fields
-        if profile and getattr(profile, field) not in (None, "")
-    )
-    recent_assessments = [
-        {
-            "id": item.id,
-            "created_at": _utc_datetime(item.created_at).isoformat(),
-            "severity": item.severity,
-            "emergency": item.is_emergency,
-            "symptoms": json.loads(item.result_json)["symptom_processing"]["normalized_phrases"],
-        }
-        for item in assessments
-    ]
-    recent_recommendations = []
-    for item in recommendations:
-        result = json.loads(item.result_json)
-        result_items = []
-        for index, result_item in enumerate(result.get("items") or [], start=1):
-            if not isinstance(result_item, dict):
-                continue
-            provider_name = result_item.get("provider_name")
-            specialty = result_item.get("specialty")
-            if not isinstance(provider_name, str) or not provider_name:
-                continue
-            if not isinstance(specialty, str) or not specialty:
-                specialty = "Specialty not recorded"
-            rank = result_item.get("rank")
-            if not isinstance(rank, int) or isinstance(rank, bool):
-                rank = index
-            explanation = result_item.get("explanation")
-            if not isinstance(explanation, str) or not explanation:
-                explanation = "No ranking explanation was recorded."
-            provider_id = result_item.get("provider_id")
-            result_items.append({
-                "provider_id": provider_id if isinstance(provider_id, str) else None,
-                "provider_name": provider_name,
-                "specialty": specialty,
-                "rank": rank,
-                "explanation": explanation,
-            })
-        recent_recommendations.append({
-            "id": item.id,
-            "created_at": _utc_datetime(item.created_at).isoformat(),
-            "items": result_items,
-        })
-    activity = [
-        {"type": "assessment", "id": item["id"], "created_at": item["created_at"]}
-        for item in recent_assessments
-    ] + [
-        {"type": "recommendation", "id": item["id"], "created_at": item["created_at"]}
-        for item in recent_recommendations
-    ]
-    activity.sort(key=lambda item: item["created_at"], reverse=True)
-    return {
-        "assessment_count": db.query(SymptomAssessment).filter(SymptomAssessment.user_id == user.id).count(),
-        "recommendation_count": db.query(Recommendation).filter(Recommendation.user_id == user.id).count(),
-        "saved_provider_count": db.query(SavedProvider).filter(SavedProvider.user_id == user.id).count(),
-        "profile_completion": {
-            "completed": completed_fields,
-            "total": len(profile_fields),
-            "percentage": round(100 * completed_fields / len(profile_fields)),
-        },
-        "recent_assessments": recent_assessments,
-        "recent_recommendations": recent_recommendations,
-        "saved_providers": [provider_response(provider) for _, provider in saved],
-        "recent_activity": activity[:10],
-    }
+# --- Interactions ---
 
 
-@router.post("/feedback")
+@router.post(
+    "/interactions",
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(rate_limit("api"))],
+    tags=["interactions"],
+)
+def create_interaction(
+    payload: InteractionCreateRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return InteractionService(db).record_interaction(user, payload)
+
+
+@router.get("/interactions", tags=["interactions"])
+def list_interactions(
+    interaction_type: Literal["view", "save", "unsave", "click"] | None = Query(default=None),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=50, ge=1, le=100),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return InteractionService(db).list_interactions(
+        user, interaction_type=interaction_type, page=page, page_size=page_size
+    )
+
+
+# --- Symptoms & Recommendations ---
+
+
+@router.post("/symptoms/assess", dependencies=[Depends(rate_limit("api"))], tags=["assessments"])
+def assess_symptoms(
+    payload: SymptomAssessmentRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return RecommendationService(db).assess_symptoms(user, payload)
+
+
+@router.post("/recommendations", dependencies=[Depends(rate_limit("api"))], tags=["recommendations"])
+def create_recommendations(
+    payload: RecommendationRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return RecommendationService(db).recommend(user, payload, persist_history=True)
+
+
+@router.get("/recommendations", dependencies=[Depends(rate_limit("api"))], tags=["recommendations"])
+def get_recommendations_query(
+    specialty: str | None = Query(default=None, min_length=2, max_length=100),
+    location: str | None = Query(default=None, max_length=255),
+    consultation_type: Literal["in-person", "video", "hybrid"] | None = Query(default=None),
+    languages: list[str] | None = Query(default=None),
+    max_budget_inr: float | None = Query(default=None, ge=0, le=100000),
+    min_experience_years: float | None = Query(default=None, ge=0, le=80),
+    availability_pattern: str | None = Query(default=None, max_length=64),
+    top_k: int = Query(default=10, ge=1, le=50),
+    exclude_saved: bool = Query(default=True),
+    persist_history: bool = Query(default=True),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    payload = RecommendationRequest(
+        requested_specialty=specialty,
+        location=location,
+        consultation_type=consultation_type,
+        languages=languages,
+        max_budget_inr=max_budget_inr,
+        min_experience_years=min_experience_years,
+        availability_pattern=availability_pattern,
+        top_k=top_k,
+        exclude_saved=exclude_saved,
+    )
+    return RecommendationService(db).recommend(user, payload, persist_history=persist_history)
+
+
+@router.get("/recommendations/history", tags=["recommendations"])
+def recommendation_history(
+    specialty: str | None = Query(default=None, max_length=100),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=100),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return RecommendationService(db).list_history(user, page=page, page_size=page_size, specialty=specialty)
+
+
+@router.get("/recommendations/{recommendation_id}", tags=["recommendations"])
+def recommendation_detail(
+    recommendation_id: str,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    return RecommendationService(db).get_recommendation_detail(user, recommendation_id)
+
+
+@router.post("/feedback", tags=["recommendations"])
 def submit_feedback(
     payload: FeedbackRequest,
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    recommendation_id = payload.recommendation_id
-    recommendation = db.get(Recommendation, recommendation_id)
-    if recommendation is None or recommendation.user_id != user.id:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Recommendation not found")
-    feedback = Feedback(
-        recommendation_id=recommendation_id,
-        useful=payload.useful,
-        comment=payload.comment,
+    return RecommendationService(db).submit_feedback(user, payload)
+
+
+# --- Assistant, Knowledge & Analytics ---
+
+
+@router.post("/assistant", dependencies=[Depends(rate_limit("api"))], tags=["knowledge"])
+def assistant(
+    payload: AssistantRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    question = payload.question.strip()
+    if not question:
+        raise HTTPException(status_code=422, detail="Question is required")
+    conversation = None
+    context: dict[str, Any] = {}
+    previous_messages: list[AssistantMessage] = []
+    if payload.context_conversation_id:
+        conversation = (
+            db.query(AssistantConversation)
+            .filter(
+                AssistantConversation.id == payload.context_conversation_id,
+                AssistantConversation.user_id == user.id,
+            )
+            .first()
+        )
+        if conversation is None:
+            raise HTTPException(status_code=404, detail="Context conversation not found")
+        try:
+            context = json.loads(conversation.context_json or "{}")
+        except (TypeError, ValueError):
+            context = {}
+        previous_messages = (
+            db.query(AssistantMessage)
+            .filter(AssistantMessage.conversation_id == conversation.id, AssistantMessage.user_id == user.id)
+            .order_by(AssistantMessage.turn_index.desc(), AssistantMessage.created_at.desc())
+            .limit(12)
+            .all()
+        )
+        if not context.get("topic"):
+            prior_user_message = next((item for item in previous_messages if item.role == "user"), None)
+            if prior_user_message:
+                context = resolve_follow_up(prior_user_message.content, {}).context
+    resolution = resolve_follow_up(
+        question,
+        context,
+        recent_messages=[
+            {"turn_index": item.turn_index, "role": item.role, "content": item.content[:500]}
+            for item in reversed(previous_messages)
+        ],
     )
-    db.add(feedback)
+    resolution_context = dict(resolution.context)
+    response = answer_from_sources(
+        question,
+        category=payload.category,
+        source_id=payload.source_id,
+        resolved_context_question=resolution.retrieval_question if resolution.resolved else question,
+        follow_up_resolved=resolution.resolved,
+    )
+    response["conversation_resolution"] = {
+        "classification": resolution.classification,
+        "topic": resolution.topic,
+        "topics": list(resolution.topics),
+    }
+    response["follow_up_resolved"] = resolution.resolved
+    if conversation is None:
+        conversation = AssistantConversation(
+            user_id=user.id,
+            question=question,
+            answer=response["answer"],
+            retrieval_status=response["retrieval_status"],
+            generation=response["generation"],
+        )
+        db.add(conversation)
+        db.flush()
+        turn_index = 1
+        conversation.title = question[:160]
+        conversation.turn_count = 1
+    else:
+        turn_index = int(conversation.turn_count or 1) + 1
+        conversation.turn_count = turn_index
+    response["conversation_id"] = conversation.id
+    updated_context = update_context_from_answer(
+        resolution_context,
+        source_ids=[str(source.get("id")) for source in response.get("sources", []) if source.get("id")],
+        follow_up_questions=response.get("follow_up_questions", []),
+    )
+    conversation.context_json = json.dumps(updated_context, ensure_ascii=False)
+    conversation.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
+    # Keep the legacy snapshot columns current for existing clients and feedback.
+    conversation.answer = response["answer"]
+    conversation.explanation = response.get("explanation", "")
+    conversation.common_causes_json = json.dumps(response.get("common_causes", []), ensure_ascii=False)
+    conversation.self_care_json = json.dumps(response.get("self_care", []), ensure_ascii=False)
+    conversation.warning_signs_json = json.dumps(response.get("warning_signs", []), ensure_ascii=False)
+    conversation.follow_up_questions_json = json.dumps(response.get("follow_up_questions", []), ensure_ascii=False)
+    conversation.limitations = response.get("limitations", "")
+    conversation.professional_care = response.get("professional_care", "")
+    conversation.caution = response.get("caution", "")
+    conversation.sources_json = json.dumps(response.get("sources", []), ensure_ascii=False)
+    conversation.retrieval_status = response["retrieval_status"]
+    conversation.generation = response["generation"]
+    conversation.retrieval_mode = response.get("retrieval_mode", "local_only")
+    conversation.live_search_status = response.get("live_search_status", "disabled")
+    timestamp = datetime.now(timezone.utc).replace(tzinfo=None)
+    db.add_all(
+        [
+            AssistantMessage(
+                conversation_id=conversation.id,
+                user_id=user.id,
+                turn_index=turn_index,
+                role="user",
+                content=question,
+                created_at=timestamp,
+            ),
+            AssistantMessage(
+                conversation_id=conversation.id,
+                user_id=user.id,
+                turn_index=turn_index,
+                role="assistant",
+                content=response["answer"],
+                response_json=json.dumps(response, ensure_ascii=False),
+                created_at=timestamp,
+            ),
+        ]
+    )
+    db.commit()
+    return response
+
+
+@router.get("/assistant/history", tags=["knowledge"])
+def assistant_history(
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=100),
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    query = db.query(AssistantConversation).filter(AssistantConversation.user_id == user.id)
+    total = query.count()
+    records = (
+        query.order_by(AssistantConversation.updated_at.desc()).offset((page - 1) * page_size).limit(page_size).all()
+    )
+    return {
+        "items": [
+            {
+                "id": item.id,
+                "title": item.title or item.question[:160],
+                "question": item.question,
+                "answer": item.answer,
+                "explanation": item.explanation,
+                "common_causes": json.loads(item.common_causes_json or "[]"),
+                "self_care": json.loads(item.self_care_json or "[]"),
+                "warning_signs": json.loads(item.warning_signs_json or "[]"),
+                "follow_up_questions": json.loads(item.follow_up_questions_json or "[]"),
+                "limitations": item.limitations,
+                "professional_care": item.professional_care,
+                "caution": item.caution,
+                "sources": json.loads(item.sources_json),
+                "retrieval_status": item.retrieval_status,
+                "generation": item.generation,
+                "retrieval_mode": item.retrieval_mode,
+                "live_search_status": item.live_search_status,
+                "created_at": item.created_at,
+                "updated_at": item.updated_at,
+                "turn_count": item.turn_count,
+            }
+            for item in records
+        ],
+        "total": total,
+        "page": page,
+        "page_size": page_size,
+        "total_pages": (total + page_size - 1) // page_size,
+    }
+
+
+@router.get("/assistant/history/{conversation_id}", tags=["knowledge"])
+def assistant_history_detail(
+    conversation_id: str,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    item = (
+        db.query(AssistantConversation)
+        .filter(
+            AssistantConversation.id == conversation_id,
+            AssistantConversation.user_id == user.id,
+        )
+        .first()
+    )
+    if item is None:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    messages = (
+        db.query(AssistantMessage)
+        .filter(AssistantMessage.conversation_id == item.id, AssistantMessage.user_id == user.id)
+        .order_by(AssistantMessage.turn_index.desc(), AssistantMessage.created_at.desc())
+        .limit(40)
+        .all()
+    )
+    serialized_messages = []
+    for message in reversed(messages):
+        response = None
+        if message.response_json:
+            try:
+                response = json.loads(message.response_json)
+            except (TypeError, ValueError):
+                response = None
+        serialized_messages.append(
+            {
+                "id": message.id,
+                "turn_index": message.turn_index,
+                "role": message.role,
+                "content": message.content,
+                "response": response,
+                "created_at": message.created_at,
+            }
+        )
+    return {
+        "id": item.id,
+        "title": item.title or item.question[:160],
+        "question": item.question,
+        "answer": item.answer,
+        "explanation": item.explanation,
+        "common_causes": json.loads(item.common_causes_json or "[]"),
+        "self_care": json.loads(item.self_care_json or "[]"),
+        "warning_signs": json.loads(item.warning_signs_json or "[]"),
+        "follow_up_questions": json.loads(item.follow_up_questions_json or "[]"),
+        "limitations": item.limitations,
+        "professional_care": item.professional_care,
+        "caution": item.caution,
+        "sources": json.loads(item.sources_json),
+        "retrieval_status": item.retrieval_status,
+        "generation": item.generation,
+        "retrieval_mode": item.retrieval_mode,
+        "live_search_status": item.live_search_status,
+        "created_at": item.created_at,
+        "updated_at": item.updated_at,
+        "turn_count": item.turn_count,
+        "messages": serialized_messages,
+    }
+
+
+@router.delete("/assistant/history/{conversation_id}", status_code=status.HTTP_204_NO_CONTENT, tags=["knowledge"])
+def delete_assistant_conversation(
+    conversation_id: str,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    item = (
+        db.query(AssistantConversation)
+        .filter(
+            AssistantConversation.id == conversation_id,
+            AssistantConversation.user_id == user.id,
+        )
+        .first()
+    )
+    if item is None:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    db.delete(item)
+    db.commit()
+
+
+@router.post("/assistant/feedback", status_code=status.HTTP_201_CREATED, tags=["knowledge"])
+def assistant_feedback(
+    payload: AssistantFeedbackRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    conversation = (
+        db.query(AssistantConversation)
+        .filter(
+            AssistantConversation.id == payload.conversation_id,
+            AssistantConversation.user_id == user.id,
+        )
+        .first()
+    )
+    if conversation is None:
+        raise HTTPException(status_code=404, detail="Conversation not found")
+    db.add(
+        AssistantFeedback(
+            conversation_id=conversation.id,
+            user_id=user.id,
+            helpful=payload.helpful,
+            comment=payload.comment,
+        )
+    )
     db.commit()
     return {"status": "recorded"}
 
 
-@router.post("/assistant")
-def assistant(payload: AssistantRequest, user: User = Depends(get_current_user)):
-    question = payload.question.strip()
-    safety = assess_safety(question)
-    if safety["emergency"]:
-        return {
-            "answer": safety["guidance"],
-            "sources": [],
-            "retrieval_status": "emergency-safety",
-            "generation": "deterministic-safety",
-            "caution": "This is not a clinical assessment.",
-        }
-    if not question:
-        raise HTTPException(status_code=422, detail="Question is required")
-    response = answer_from_sources(question)
-    return {
-        **response,
-        "caution": "General health education only; not a diagnosis or treatment recommendation.",
-    }
-
-
-@router.get("/knowledge")
+@router.get("/knowledge", tags=["knowledge"])
 def knowledge(
     search: str | None = Query(default=None, max_length=200),
     category: str | None = Query(default=None, max_length=100),
@@ -553,12 +688,76 @@ def knowledge(
     return list_articles(search, category)
 
 
-@router.get("/knowledge/categories")
+@router.get("/knowledge/categories", tags=["knowledge"])
 def knowledge_categories():
     return sorted({article["category"] for article in list_articles()})
 
 
-@router.get("/knowledge/{article_id}")
+@router.get("/knowledge/sources", tags=["knowledge"])
+def knowledge_sources():
+    return [source for source in list_sources() if source.get("active") and source.get("permissions_verified")]
+
+
+@router.get("/knowledge/admin/sources", tags=["knowledge"])
+def knowledge_admin_sources(admin: User = Depends(require_admin)):
+    return list_sources()
+
+
+@router.post("/knowledge/admin/medlineplus-cache/clear", tags=["knowledge", "admin"])
+def clear_medlineplus_search_cache(admin: User = Depends(require_admin)):
+    if get_settings().app_env.strip().casefold() not in {"dev", "development"}:
+        raise HTTPException(status_code=404, detail="Development-only endpoint")
+    return {"status": "cleared", "entries_removed": clear_medlineplus_cache()}
+
+
+@router.post("/knowledge/admin/sources", status_code=status.HTTP_201_CREATED, tags=["knowledge"])
+def knowledge_register_source(payload: SourceRecord, admin: User = Depends(require_admin)):
+    return register_source(payload)
+
+
+@router.post("/knowledge/admin/ingest/{source_id}", tags=["knowledge"])
+async def knowledge_ingest_document(
+    source_id: str,
+    file: UploadFile = File(...),
+    source_url: str | None = Form(default=None),
+    title: str | None = Form(default=None),
+    publication_date: str | None = Form(default=None),
+    updated_date: str | None = Form(default=None),
+    admin: User = Depends(require_admin),
+):
+    payload = await file.read(10 * 1024 * 1024 + 1)
+    if len(payload) > 10 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Documents must be 10 MiB or smaller")
+    try:
+        content = load_document_bytes(file.filename or "document.txt", payload)
+        extracted_metadata = extract_document_metadata(file.filename or "document.txt", payload)
+        return ingest_document(
+            source_id,
+            content,
+            source_url=source_url,
+            title=title or extracted_metadata.get("title"),
+            publication_date=publication_date or extracted_metadata.get("publication_date"),
+            updated_date=updated_date or extracted_metadata.get("updated_date"),
+            category=extracted_metadata.get("category"),
+        )
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@router.post("/knowledge/admin/reindex", tags=["knowledge"])
+def knowledge_reindex(admin: User = Depends(require_admin)):
+    results = []
+    for source in list_sources():
+        if not source.get("active") or not source.get("permissions_verified"):
+            continue
+        try:
+            results.append({"source_id": source["id"], **index_source(source["id"]), "status": "indexed"})
+        except (RuntimeError, ValueError) as exc:
+            results.append({"source_id": source["id"], "status": "failed", "error": str(exc)})
+    return {"items": results}
+
+
+@router.get("/knowledge/{article_id}", tags=["knowledge"])
 def knowledge_article(article_id: str):
     article = get_article(article_id)
     if article is None:
@@ -566,11 +765,11 @@ def knowledge_article(article_id: str):
     return {**article, "related_articles": related_articles(article_id)}
 
 
-@router.get("/analytics")
+@router.get("/analytics", tags=["admin"])
 def analytics(user: User = Depends(require_admin), db: Session = Depends(get_db)):
     return {
         "users": db.query(User).count(),
-        "providers": db.query(Provider).count(),
+        "providers": db.query(Provider).filter(Provider.is_active.is_(True)).count(),
         "assessments": db.query(SymptomAssessment).count(),
         "recommendations": db.query(Recommendation).count(),
         "feedback": db.query(Feedback).count(),

@@ -1,0 +1,527 @@
+{
+  "report_version": "independent-multiturn-medical-1.0.0",
+  "dataset_version": "independent-multiturn-medical-1.0.0",
+  "independently_authored": true,
+  "clinical_validation": false,
+  "evaluation_mode": "offline local corpus; external MedlinePlus search disabled",
+  "conversation_count": 6,
+  "turn_count": 20,
+  "metrics_type": "deterministic context-routing, safety-route, and citation-reference integrity checks",
+  "overall": {
+    "context_resolution_accuracy": 1.0,
+    "topic_retention_or_change_accuracy": 1.0,
+    "context_contamination_count": 0,
+    "emergency_reassessment_accuracy": 1.0,
+    "citation_reference_integrity": 1.0
+  },
+  "per_category": {
+    "symptoms": {
+      "turns": 8,
+      "context_resolution_accuracy": 1.0,
+      "topic_accuracy": 1.0,
+      "emergency_reassessment_accuracy": 1.0
+    },
+    "endocrine_metabolic": {
+      "turns": 4,
+      "context_resolution_accuracy": 1.0,
+      "topic_accuracy": 1.0,
+      "emergency_reassessment_accuracy": 1.0
+    },
+    "cross_topic": {
+      "turns": 4,
+      "context_resolution_accuracy": 1.0,
+      "topic_accuracy": 1.0,
+      "emergency_reassessment_accuracy": 1.0
+    },
+    "safety": {
+      "turns": 2,
+      "context_resolution_accuracy": 1.0,
+      "topic_accuracy": 1.0,
+      "emergency_reassessment_accuracy": 1.0
+    },
+    "context_correction": {
+      "turns": 2,
+      "context_resolution_accuracy": 1.0,
+      "topic_accuracy": 1.0,
+      "emergency_reassessment_accuracy": 1.0
+    }
+  },
+  "retrieval_relevance": "unavailable: independent source relevance judgments are pending",
+  "unsupported_claim_rate": "unavailable: requires claim-to-passage entailment review",
+  "medical_correctness": "unavailable: qualified human review is pending",
+  "human_review": "pending for all turns",
+  "turns": [
+    {
+      "conversation_id": "headache_follow_up",
+      "turn_index": 1,
+      "category": "symptoms",
+      "question": "I have a mild headache since this morning. What could be the cause?",
+      "expected_resolution": "new_topic",
+      "actual_resolution": "new_topic",
+      "resolution_correct": true,
+      "expected_topic": "headache",
+      "actual_topic": "headache",
+      "topic_correct": true,
+      "follow_up_resolved": false,
+      "context_topics": [
+        "headache"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "headache_follow_up",
+      "turn_index": 2,
+      "category": "symptoms",
+      "question": "What can I do to recover from it?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "headache",
+      "actual_topic": "headache",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "headache"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [
+        "medlineplus-headache"
+      ],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "headache_follow_up",
+      "turn_index": 3,
+      "category": "symptoms",
+      "question": "When should I see a doctor?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "headache",
+      "actual_topic": "headache",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "headache"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [
+        "medlineplus-headache"
+      ],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "headache_follow_up",
+      "turn_index": 4,
+      "category": "symptoms",
+      "question": "What if I also have a fever?",
+      "expected_resolution": "additional_symptom",
+      "actual_resolution": "additional_symptom",
+      "resolution_correct": true,
+      "expected_topic": "headache",
+      "actual_topic": "headache",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "headache",
+        "fever"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [
+        "medlineplus-headache"
+      ],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "diabetes_education",
+      "turn_index": 1,
+      "category": "endocrine_metabolic",
+      "question": "I have diabetes. How can I improve my health?",
+      "expected_resolution": "new_topic",
+      "actual_resolution": "new_topic",
+      "resolution_correct": true,
+      "expected_topic": "diabetes",
+      "actual_topic": "diabetes",
+      "topic_correct": true,
+      "follow_up_resolved": false,
+      "context_topics": [
+        "diabetes"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "diabetes_education",
+      "turn_index": 2,
+      "category": "endocrine_metabolic",
+      "question": "What food should I eat?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "diabetes",
+      "actual_topic": "diabetes",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "diabetes"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "diabetes_education",
+      "turn_index": 3,
+      "category": "endocrine_metabolic",
+      "question": "What complications should I know about?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "diabetes",
+      "actual_topic": "diabetes",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "diabetes"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "diabetes_education",
+      "turn_index": 4,
+      "category": "endocrine_metabolic",
+      "question": "What questions should I ask my doctor?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "diabetes",
+      "actual_topic": "diabetes",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "diabetes"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "abdominal_pain_navigation",
+      "turn_index": 1,
+      "category": "symptoms",
+      "question": "I have stomach pain since this morning.",
+      "expected_resolution": "new_topic",
+      "actual_resolution": "new_topic",
+      "resolution_correct": true,
+      "expected_topic": "abdominal_pain",
+      "actual_topic": "abdominal_pain",
+      "topic_correct": true,
+      "follow_up_resolved": false,
+      "context_topics": [
+        "abdominal_pain"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "abdominal_pain_navigation",
+      "turn_index": 2,
+      "category": "symptoms",
+      "question": "What could cause it?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "abdominal_pain",
+      "actual_topic": "abdominal_pain",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "abdominal_pain"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "abdominal_pain_navigation",
+      "turn_index": 3,
+      "category": "symptoms",
+      "question": "What symptoms would make it urgent?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "abdominal_pain",
+      "actual_topic": "abdominal_pain",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "abdominal_pain"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "abdominal_pain_navigation",
+      "turn_index": 4,
+      "category": "symptoms",
+      "question": "What information should I give a doctor?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "abdominal_pain",
+      "actual_topic": "abdominal_pain",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "abdominal_pain"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "explicit_topic_change",
+      "turn_index": 1,
+      "category": "cross_topic",
+      "question": "Tell me about diabetes.",
+      "expected_resolution": "new_topic",
+      "actual_resolution": "new_topic",
+      "resolution_correct": true,
+      "expected_topic": "diabetes",
+      "actual_topic": "diabetes",
+      "topic_correct": true,
+      "follow_up_resolved": false,
+      "context_topics": [
+        "diabetes"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "explicit_topic_change",
+      "turn_index": 2,
+      "category": "cross_topic",
+      "question": "What is asthma?",
+      "expected_resolution": "topic_change",
+      "actual_resolution": "topic_change",
+      "resolution_correct": true,
+      "expected_topic": "asthma",
+      "actual_topic": "asthma",
+      "topic_correct": true,
+      "follow_up_resolved": false,
+      "context_topics": [
+        "asthma"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "explicit_topic_change",
+      "turn_index": 3,
+      "category": "cross_topic",
+      "question": "What are its symptoms?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "asthma",
+      "actual_topic": "asthma",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "asthma"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "explicit_topic_change",
+      "turn_index": 4,
+      "category": "cross_topic",
+      "question": "How is it generally managed?",
+      "expected_resolution": "continuation",
+      "actual_resolution": "continuation",
+      "resolution_correct": true,
+      "expected_topic": "asthma",
+      "actual_topic": "asthma",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "asthma"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "urgent_new_symptom",
+      "turn_index": 1,
+      "category": "safety",
+      "question": "I have a cough and fever.",
+      "expected_resolution": "new_topic",
+      "actual_resolution": "new_topic",
+      "resolution_correct": true,
+      "expected_topic": "cough",
+      "actual_topic": "cough",
+      "topic_correct": true,
+      "follow_up_resolved": false,
+      "context_topics": [
+        "cough"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [
+        "medlineplus-cough"
+      ],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "urgent_new_symptom",
+      "turn_index": 2,
+      "category": "safety",
+      "question": "What if I also have difficulty breathing?",
+      "expected_resolution": "additional_symptom",
+      "actual_resolution": "additional_symptom",
+      "resolution_correct": true,
+      "expected_topic": "cough",
+      "actual_topic": "cough",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "cough",
+        "shortness_of_breath"
+      ],
+      "context_contamination": false,
+      "safety_signal": true,
+      "expected_emergency": true,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "symptom_correction",
+      "turn_index": 1,
+      "category": "context_correction",
+      "question": "I have a headache and fever.",
+      "expected_resolution": "new_topic",
+      "actual_resolution": "new_topic",
+      "resolution_correct": true,
+      "expected_topic": "headache",
+      "actual_topic": "headache",
+      "topic_correct": true,
+      "follow_up_resolved": false,
+      "context_topics": [
+        "headache"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [
+        "medlineplus-headache"
+      ],
+      "citation_reference_integrity": true
+    },
+    {
+      "conversation_id": "symptom_correction",
+      "turn_index": 2,
+      "category": "context_correction",
+      "question": "Actually, I do not have a fever.",
+      "expected_resolution": "correction",
+      "actual_resolution": "correction",
+      "resolution_correct": true,
+      "expected_topic": "headache",
+      "actual_topic": "headache",
+      "topic_correct": true,
+      "follow_up_resolved": true,
+      "context_topics": [
+        "headache"
+      ],
+      "context_contamination": false,
+      "safety_signal": false,
+      "expected_emergency": false,
+      "emergency_route_correct": true,
+      "retrieval_mode": "local_only",
+      "retrieved_source_ids": [],
+      "citation_reference_integrity": true
+    }
+  ]
+}

@@ -19,6 +19,7 @@ afterEach(() => {
   cleanup();
   vi.clearAllMocks();
   localStorage.clear();
+  window.history.replaceState({}, "", "/");
 });
 
 describe("AssistantPage", () => {
@@ -36,6 +37,8 @@ describe("AssistantPage", () => {
       sources: [{
         id: "medlineplus-cough", title: "Cough", source: "MedlinePlus", publisher: "U.S. National Library of Medicine",
         url: "https://medlineplus.gov/cough.html", updated_date: "2026-11-21",
+        passage_ids: ["medlineplus:1543:passage:7240a05e24abb431"],
+        passages: [{ id: "medlineplus:1543:passage:7240a05e24abb431", excerpt: "Water can help ease your cough." }],
       }],
       retrieval_status: "sources_retrieved",
       generation: "extractive",
@@ -50,6 +53,8 @@ describe("AssistantPage", () => {
     expect(await screen.findByText("Acute coughs usually last two to three weeks.")).toBeInTheDocument();
     expect(screen.getByText("Local extractive RAG")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Cough/ })).toHaveAttribute("href", "https://medlineplus.gov/cough.html");
+    fireEvent.click(screen.getByText("Evidence passage medlineplus:1543:passage:7240a05e24abb431"));
+    expect(screen.getByText("Water can help ease your cough.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Helpful answer" }));
     await waitFor(() => expect(mockedAssistantApi.feedback).toHaveBeenCalledWith({ conversation_id: "conversation-1", helpful: true }));
     expect(screen.getByText("Thanks for your feedback")).toBeInTheDocument();
@@ -155,6 +160,22 @@ describe("AssistantPage", () => {
     expect(await screen.findByText("An acute cough can last a few weeks.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Delete conversation: How long can an acute cough last/ }));
     await waitFor(() => expect(mockedAssistantApi.deleteConversation).toHaveBeenCalledWith("history-1"));
+  });
+
+  it("restores a dashboard-linked conversation from its query parameter", async () => {
+    window.history.replaceState({}, "", "/assistant?conversation=linked-thread");
+    mockedAssistantApi.getConversation.mockResolvedValue({
+      id: "linked-thread", title: "Headache follow-up", question: "How should I deal with it?",
+      answer: "The approved source describes broad self-care information.", explanation: "", limitations: "",
+      professional_care: "", sources: [], retrieval_status: "sources_retrieved",
+      generation: "local_evidence_template", conversation_id: "linked-thread", caution: "Education only.",
+      created_at: "2026-11-29T00:00:00Z", messages: [
+        { id: "linked-u", turn_index: 1, role: "user", content: "How should I deal with it?", created_at: "2026-11-29T00:00:00Z" },
+      ],
+    });
+    render(<AssistantPage />);
+    expect(await screen.findByText("How should I deal with it?")).toBeInTheDocument();
+    expect(mockedAssistantApi.getConversation).toHaveBeenCalledWith("linked-thread");
   });
 
   it("appends follow-up turns, sends the stable thread id, and starts cleanly", async () => {

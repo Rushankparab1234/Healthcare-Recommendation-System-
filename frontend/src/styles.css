@@ -1753,6 +1753,13 @@ main {
 .citation-number { display: grid; flex: 0 0 23px; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: var(--teal-tint); font-size: 12px; font-weight: 750; }
 .citation-list a b, .citation-list a small { display: block; }
 .citation-list a small { margin-top: 3px; color: var(--muted); font-size: 11px; }
+.citation-item { padding: 8px; border: 1px solid var(--border); border-radius: 9px; }
+.citation-item a { padding: 0; border: 0; }
+.citation-passages { display: block; margin: 7px 0 0 33px; }
+.citation-passages details { padding: 6px 0; border-top: 1px solid var(--border); }
+.citation-passages summary { color: var(--teal-dark); font-size: 11px; cursor: pointer; }
+.citation-passages p { margin: 5px 0 0; color: var(--text-muted, #5f6f75); font-size: 12px; line-height: 1.55; white-space: pre-line; }
+.passage-reference { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
 .assistant-boundary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .assistant-boundary-grid > div { padding: 12px; border-radius: 8px; background: #f7f9fa; }
 .assistant-boundary-grid strong { color: var(--navy); font-size: 12px; }

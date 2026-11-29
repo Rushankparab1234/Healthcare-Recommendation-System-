@@ -1,0 +1,87 @@
+{
+  "version": "1.0.0",
+  "reviewed_at": "2026-11-28",
+  "policy": "A source is enabled only when its specific endpoint, content type, reuse rights, attribution, and retrieval behavior are documented. Public accessibility alone is insufficient.",
+  "sources": [
+    {
+      "name": "MedlinePlus Web Service",
+      "status": "integrated",
+      "access_method": "Official XML Web Service; compact topic search queries; 12-hour bounded cache",
+      "content_scope": "Public-domain summaries on health topic pages; article pages are linked but not downloaded/copied by this adapter",
+      "reuse_and_attribution": "NLM states that health-topic summaries are public domain and asks for MedlinePlus/NLM attribution. Other page content (including A.D.A.M. encyclopedia and drug monographs) has separate copyrights and is excluded.",
+      "freshness": "Retrieval timestamp and cache status are retained; live service availability is not guaranteed.",
+      "geographic_limitations": "U.S.-authored source; international local-care guidance may differ.",
+      "reference": "https://medlineplus.gov/about/developers/webservices/; https://medlineplus.gov/about/using/usingcontent/"
+    },
+    {
+      "name": "WHO",
+      "status": "not_integrated_pending_document_and_noncommercial_use_confirmation",
+      "access_method": "Public web and publication repository; no adapter enabled",
+      "content_scope": "The 2025 WHO headache-disorders fact sheet was reviewed and contains overview, condition-specific, and lifestyle passages. WHO's site-wide terms permit extracts for educational/non-commercial use but require prior written permission for substantial portions or other uses; an exact page license and permission for durable indexing/synthesis were not established.",
+      "reuse_and_attribution": "WHO attribution and exact URL are required. A general WHO publication CC BY-NC-SA policy does not itself settle rights for every page; noncommercial status and any third-party contributions need review. No material ingested.",
+      "freshness": "Publication/update date varies by document.",
+      "geographic_limitations": "Often global guidance; country-specific clinical and emergency pathways may differ.",
+      "reference": "https://www.who.int/about/policies/publishing/copyright; https://www.who.int/about/policies/terms-of-use; https://www.who.int/news-room/fact-sheets/detail/headache-disorders"
+    },
+    {
+      "name": "CDC",
+      "status": "not_integrated_pending_content_and_endpoint_review",
+      "access_method": "No source adapter enabled",
+      "content_scope": "CDC says most CDC/ATSDR website information is public domain; pages may contain third-party material that remains protected. No stable retrieval endpoint or bounded adapter has been selected.",
+      "reuse_and_attribution": "Review each page for third-party notices and follow CDC credit guidance before ingesting. The general statement does not approve every item or method of reuse.",
+      "freshness": "Page-specific; no synchronizer configured.",
+      "geographic_limitations": "U.S.-specific public-health recommendations may not generalize.",
+      "reference": "https://www.cdc.gov/other/agencymaterials.html"
+    },
+    {
+      "name": "NHS",
+      "status": "not_integrated_pending_onboarding_and_content_review",
+      "access_method": "NHS Website Content API v2 is documented in project research; production onboarding, an API key, and an Online Connection Agreement are required. No credentials or adapter are configured.",
+      "content_scope": "Some NHS England web information is reusable under OGL v3 unless identified as third-party; API syndicated content has its own attribution and access requirements.",
+      "reuse_and_attribution": "Page-level OGL and third-party exclusions still require review; syndicated content attribution obligations must be met. This is not blanket approval for every NHS-branded page.",
+      "freshness": "Not configured.",
+      "geographic_limitations": "UK health-system pathways may not apply elsewhere.",
+      "reference": "https://www.england.nhs.uk/terms-and-conditions-2/"
+    },
+    {
+      "name": "National Cancer Institute",
+      "status": "not_integrated_clinical_trials_api_out_of_scope_for_general_medical_claims",
+      "access_method": "NCI exposes a Clinical Trials Search API and separate content syndication/RSS options. No endpoint, key, or adapter is configured.",
+      "content_scope": "The API is for NCI-supported clinical-trial discovery, not a general disease education or treatment guideline corpus.",
+      "reuse_and_attribution": "NCI text is generally reusable when not otherwise marked; credit and link to NCI. Graphics and third-party items have separate rights. Clinical trial records should not be presented as treatment recommendations.",
+      "freshness": "Not configured.",
+      "geographic_limitations": "Primarily U.S. cancer system and screening context.",
+      "reference": "https://www.cancer.gov/policies/copyright-reuse"
+    },
+    {
+      "name": "NIH/NCCIH content syndication",
+      "status": "not_integrated_web_syndication_not_a_rag_api",
+      "access_method": "HHS Syndication Storefront account; selected content is embedded and updated on partner websites.",
+      "content_scope": "A curated set of NIH web content, not a general structured medical search API. Syndicated web embedding is not assumed to permit local extraction, transformation, or answer synthesis.",
+      "reuse_and_attribution": "Follow the selected content's storefront usage guidelines and content-specific terms; obtain approval before using content outside the provided syndication mechanism.",
+      "freshness": "Embedded web content updates automatically when served through the approved channel; no local freshness sync is configured.",
+      "geographic_limitations": "U.S. federal health education content.",
+      "reference": "https://www.nccih.nih.gov/syndication"
+    },
+    {
+      "name": "NLM Learning Resources API",
+      "status": "not_integrated_resource_catalog_not_condition_evidence",
+      "access_method": "Documented REST API for finding NLM-produced learning resources.",
+      "content_scope": "Videos, tutorials, handouts, and developer education; not structured evidence for condition-specific clinical claims.",
+      "reuse_and_attribution": "NLM says NLM-produced learning resources may be reused; each returned record still needs producer and resource-type validation. Not added as an answer evidence provider.",
+      "freshness": "Catalog-managed; no adapter configured.",
+      "geographic_limitations": "Primarily U.S. federal health education material.",
+      "reference": "https://learn.nlm.nih.gov/documentation/rest_uris/"
+    },
+    {
+      "name": "India MoHFW / ICMR",
+      "status": "partially_integrated_curated_headache_warning_passage_only",
+      "access_method": "No source adapter enabled",
+      "content_scope": "An ICMR Standard Treatment Workflow PDF for headache was reviewed (October 2019). Only its red-flag/referral section is included in the local approved corpus. Its clinical management, investigations, and medication tables are excluded because the document is clinician-facing and not appropriate for self-treatment answers.",
+      "reuse_and_attribution": "ICMR copyright policy allows free, accurate reproduction with prominent acknowledgment and excludes third-party material. The exact PDF red-flag/referral section was manually reviewed and attribution is retained with retrieved evidence.",
+      "freshness": "Publication date retained as 2019-10; no automated freshness check. Review before future expansion.",
+      "geographic_limitations": "India-specific government health source; warning signs retained, but local care pathways may differ.",
+      "reference": "https://www.icmr.gov.in/copyright-policy; https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952344_neurology_headache.pdf; https://mohfw.gov.in/"
+    }
+  ]
+}

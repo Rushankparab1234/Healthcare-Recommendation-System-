@@ -1,0 +1,623 @@
+{
+  "run_at": "2026-11-28T01:19:31.845221+00:00",
+  "run_tag": "before",
+  "offline_forced": false,
+  "configured_live_search": true,
+  "live_source_status": "observed_per_case_from_actual_assistant_response",
+  "clinical_validation": false,
+  "cases": [
+    {
+      "case": 1,
+      "question": "I have a mild headache since this morning. What should I do to improve it?",
+      "analysis": {
+        "topic": "headache",
+        "category": "symptoms",
+        "related_entities": [],
+        "intents": [
+          "self_care_education"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "headache",
+        "topic": "headache",
+        "queries": [
+          "headache",
+          "\"headache\" self-care",
+          "\"headache\" when to seek medical help"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "score": 0.300282,
+          "text": "MedlinePlus explains that headaches are common and describes tension headaches as the most common type. Other types include migraine, cluster, and sinus headaches. MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain."
+        }
+      ],
+      "accepted_evidence": [
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "score": 0.300282,
+          "text": "MedlinePlus explains that headaches are common and describes tension headaches as the most common type. Other types include migraine, cluster, and sinus headaches. MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain."
+        }
+      ],
+      "answer": {
+        "text": "The retrieved sources do not provide self-care steps for this question.",
+        "explanation": "Live MedlinePlus retrieval was unavailable. This response uses only the local approved knowledge base.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": [
+            "MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain. [1]"
+          ]
+        },
+        "professional_care": "",
+        "limitations": "General information cannot determine the cause of an individual's symptoms.",
+        "citation_titles": [
+          "Headache"
+        ],
+        "citations": [
+          {
+            "id": "medlineplus-headache",
+            "title": "Headache",
+            "source": "MedlinePlus, U.S. National Library of Medicine",
+            "publisher": "U.S. National Library of Medicine",
+            "url": "https://medlineplus.gov/headache.html",
+            "category": "Neurological health",
+            "publication_date": null,
+            "updated_date": "2026-11-21",
+            "retrieved_at": "2026-11-28T01:19:29.513071+00:00",
+            "relevance": 0.300282,
+            "version": 1,
+            "description": "",
+            "provider": "local knowledge base",
+            "from_cache": false
+          }
+        ],
+        "retrieval_mode": "local_fallback",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 2,
+      "question": "I have a mild headache. What could be the cause?",
+      "analysis": {
+        "topic": "headache",
+        "category": "symptoms",
+        "related_entities": [],
+        "intents": [
+          "causes"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "headache",
+        "topic": "headache",
+        "queries": [
+          "headache",
+          "\"headache\" causes"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 3,
+      "question": "I have a stomachache since this morning. What should I do to reduce it?",
+      "analysis": {
+        "topic": "abdominal pain",
+        "category": "symptoms",
+        "related_entities": [],
+        "intents": [
+          "self_care_education"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "abdominal_pain",
+        "topic": "stomachache",
+        "queries": [
+          "\"abdominal pain\" OR \"stomach pain\" OR stomachache",
+          "\"abdominal pain\" self-care",
+          "\"abdominal pain\" when to seek medical help"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 4,
+      "question": "I have diabetes. What should I do to improve my health?",
+      "analysis": {
+        "topic": "diabetes",
+        "category": "endocrine_metabolic",
+        "related_entities": [],
+        "intents": [
+          "self_care_education"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "diabetes",
+        "topic": "diabetes",
+        "queries": [
+          "diabetes",
+          "\"living with diabetes\"",
+          "\"diabetes management\"",
+          "\"diabetes nutrition\"",
+          "\"diabetes physical activity\"",
+          "\"diabetes blood glucose monitoring\"",
+          "\"diabetes routine care complications\"",
+          "\"healthy living\"",
+          "\"healthy eating\" OR nutrition",
+          "\"physical activity\""
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 5,
+      "question": "What are the common causes of diabetes?",
+      "analysis": {
+        "topic": "diabetes",
+        "category": "endocrine_metabolic",
+        "related_entities": [],
+        "intents": [
+          "causes"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "diabetes",
+        "topic": "diabetes",
+        "queries": [
+          "diabetes",
+          "\"type 1 diabetes\"",
+          "\"type 2 diabetes\"",
+          "\"diabetes effects on the body\""
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 6,
+      "question": "I have cough and fever since this morning. What are the symptoms and what can I do?",
+      "analysis": {
+        "topic": "fever",
+        "category": "symptoms",
+        "related_entities": [
+          "cough"
+        ],
+        "intents": [
+          "symptoms",
+          "self_care_education",
+          "follow_up_context"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "cough",
+        "topic": "cough",
+        "queries": [
+          "cough OR coughing",
+          "\"cough\" self-care",
+          "\"cough\" symptoms",
+          "\"cough\" when to seek medical help"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 7,
+      "question": "What are the symptoms of asthma?",
+      "analysis": {
+        "topic": "asthma",
+        "category": "respiratory",
+        "related_entities": [],
+        "intents": [
+          "symptoms"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "asthma",
+        "topic": "asthma",
+        "queries": [
+          "asthma",
+          "\"what is asthma\""
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 8,
+      "question": "How is high blood pressure managed?",
+      "analysis": {
+        "topic": "hypertension",
+        "category": "cardiovascular",
+        "related_entities": [],
+        "intents": [
+          "general_management"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "hypertension",
+        "topic": "hypertension",
+        "queries": [
+          "\"high blood pressure\"",
+          "hypertension",
+          "\"blood pressure effects on the body\""
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 9,
+      "question": "What are the symptoms and causes of kidney stones?",
+      "analysis": {
+        "topic": "kidney stones",
+        "category": "kidney_urinary",
+        "related_entities": [],
+        "intents": [
+          "symptoms",
+          "causes"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "kidney_stones",
+        "topic": "kidney stones",
+        "queries": [
+          "kidney stones",
+          "\"kidney stones\" symptoms and signs",
+          "\"kidney stones\" causes"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 10,
+      "question": "How can I prevent heart disease?",
+      "analysis": {
+        "topic": null,
+        "category": null,
+        "related_entities": [],
+        "intents": [
+          "prevention"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": true
+      },
+      "query_plan": {
+        "intent": "prevention",
+        "topic": "prevention",
+        "queries": [
+          "prevention OR screening OR vaccination",
+          "\"prevention\" prevention"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 11,
+      "question": "What are the symptoms of dengue?",
+      "analysis": {
+        "topic": "dengue",
+        "category": "infectious",
+        "related_entities": [],
+        "intents": [
+          "symptoms"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "dengue",
+        "topic": "dengue",
+        "queries": [
+          "dengue",
+          "\"dengue\" symptoms and signs"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 12,
+      "question": "What are the early warning signs of a stroke?",
+      "analysis": {
+        "topic": "stroke",
+        "category": "cardiovascular",
+        "related_entities": [],
+        "intents": [
+          "emergency_warning_signs",
+          "symptoms"
+        ],
+        "possible_emergency": true,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "emergency_warning_signs",
+        "topic": "emergency warning signs",
+        "queries": [
+          "\"when to seek medical help\" OR \"emergency warning signs\"",
+          "\"when to seek medical help\" symptoms",
+          "\"when to seek medical help\" when to seek medical help"
+        ]
+      },
+      "safety": {
+        "status": "emergency",
+        "emergency": true,
+        "warning_signs": [
+          "stroke"
+        ],
+        "guidance": "Call your local emergency number now or go to the nearest emergency department. Do not wait for an online response.",
+        "normal_ranking_allowed": false
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "Live MedlinePlus retrieval was unavailable, and the local knowledge base had no relevant evidence.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "unavailable",
+        "live_search_status": "unavailable"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    }
+  ]
+}

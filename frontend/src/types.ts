@@ -194,6 +194,8 @@ export type AssistantCitation = {
   description?: string;
   provider?: string;
   from_cache?: boolean;
+  passage_ids?: string[];
+  passages?: { id: string; excerpt: string }[];
 };
 
 export type AssistantEvidenceStatement = {

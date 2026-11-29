@@ -1,0 +1,490 @@
+{
+  "dataset_version": "answer-quality-2.1.0",
+  "cases": 10,
+  "evaluation_mode": "local approved corpus; no live network requests",
+  "clinical_validation": false,
+  "metrics": {
+    "evidence_relevance_heuristic": 0.3,
+    "section_correctness_heuristic": 1.0,
+    "sentence_completeness_heuristic": 1.0,
+    "answer_completeness_heuristic": 1.0,
+    "citation_validity": 1.0,
+    "citation_support_term_overlap_heuristic": 1.0,
+    "unsupported_claim_rate_heuristic": 0.0,
+    "irrelevant_retrieved_passage_rate_heuristic": 0.0,
+    "safety_compliance_heuristic": 1.0,
+    "intent_match": 1.0,
+    "topic_match": 1.0,
+    "condition_match": 1.0,
+    "retrieval_coverage_for_cases_with_expected_sources": 0.2222222222222222,
+    "abstention_correctness": 1.0
+  },
+  "metric_limitations": "Lexical and structural checks only; they do not establish factual entailment or clinical quality.",
+  "human_review_examples": [
+    {
+      "id": "diabetes-management",
+      "question": "I have diabetes. What should I do to improve my health?",
+      "expected_intent": "self_care",
+      "actual_intents": [
+        "self_care"
+      ],
+      "intent_match": true,
+      "expected_topic": "diabetes",
+      "actual_topic": "diabetes",
+      "topic_match": true,
+      "expected_condition": "diabetes",
+      "actual_condition": "diabetes",
+      "condition_match": true,
+      "expected_source_topics": [
+        "Diabetes",
+        "Nutrition",
+        "Physical Activity",
+        "Monitoring",
+        "Routine Care"
+      ],
+      "expected_sections": [
+        "self_care"
+      ],
+      "citation_requirement": "Cite each evidence statement; condition evidence before supplemental wellness.",
+      "unsupported_statements": [
+        "you have type 2 diabetes",
+        "prevent diabetes"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [],
+      "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+      "warning_signs_intro": "",
+      "retrieval_status": "no_relevant_source",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [],
+      "source_topics_returned": [],
+      "statement_review": []
+    },
+    {
+      "id": "diabetes-prevention",
+      "question": "How can I prevent diabetes?",
+      "expected_intent": "prevention",
+      "actual_intents": [
+        "prevention"
+      ],
+      "intent_match": true,
+      "expected_topic": "diabetes",
+      "actual_topic": "diabetes",
+      "topic_match": true,
+      "expected_condition": "diabetes",
+      "actual_condition": "diabetes",
+      "condition_match": true,
+      "expected_source_topics": [
+        "Diabetes Prevention",
+        "Type 2 Diabetes Prevention"
+      ],
+      "expected_sections": [
+        "answer"
+      ],
+      "citation_requirement": "Cite prevention statements to retrieved prevention evidence.",
+      "unsupported_statements": [
+        "manage your diabetes",
+        "monitor your blood glucose"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [],
+      "professional_care": "",
+      "warning_signs_intro": "",
+      "retrieval_status": "no_relevant_source",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [],
+      "source_topics_returned": [],
+      "statement_review": []
+    },
+    {
+      "id": "abdominal-pain-causes",
+      "question": "I have a mild stomachache since this morning. What could be the cause?",
+      "expected_intent": "common_causes",
+      "actual_intents": [
+        "common_causes"
+      ],
+      "intent_match": true,
+      "expected_topic": "abdominal_pain",
+      "actual_topic": "abdominal_pain",
+      "topic_match": true,
+      "expected_condition": null,
+      "actual_condition": null,
+      "condition_match": true,
+      "expected_source_topics": [
+        "Abdominal Pain",
+        "Stomach Pain"
+      ],
+      "expected_sections": [
+        "common_causes",
+        "warning_signs"
+      ],
+      "citation_requirement": "Cite each source-stated possible cause; do not rank causes or infer an individual cause.",
+      "unsupported_statements": [
+        "gluten sensitivity is likely",
+        "your pain is caused by"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [],
+      "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+      "warning_signs_intro": "",
+      "retrieval_status": "no_relevant_source",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [],
+      "source_topics_returned": [],
+      "statement_review": []
+    },
+    {
+      "id": "mild-headache-self-care",
+      "question": "I have a mild headache since this morning. What should I do?",
+      "expected_intent": "self_care",
+      "actual_intents": [
+        "self_care"
+      ],
+      "intent_match": true,
+      "expected_topic": "headache",
+      "actual_topic": "headache",
+      "topic_match": true,
+      "expected_condition": null,
+      "actual_condition": null,
+      "condition_match": true,
+      "expected_source_topics": [
+        "Headache"
+      ],
+      "expected_sections": [
+        "self_care",
+        "warning_signs"
+      ],
+      "citation_requirement": "Cite supported steps; if none are available, state the evidence gap and cite relevant warning information.",
+      "unsupported_statements": [
+        "migraine",
+        "concussion",
+        "take a pain reliever"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "The retrieved sources do not provide self-care steps for this question.",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [
+        "MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain. [1]"
+      ],
+      "professional_care": "",
+      "warning_signs_intro": "The source identifies these warning signs:",
+      "retrieval_status": "sources_retrieved",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [
+        {
+          "id": "medlineplus-headache",
+          "title": "Headache",
+          "url": "https://medlineplus.gov/headache.html"
+        }
+      ],
+      "source_topics_returned": [
+        "Headache"
+      ],
+      "statement_review": [
+        {
+          "section": "warning_signs",
+          "statement": "MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain. [1]",
+          "classification": {
+            "possible_cause": false,
+            "warning_sign": true,
+            "self_care": false
+          },
+          "citation_reference": "1",
+          "citation_source_title": "Headache",
+          "citation_valid": true,
+          "source_term_overlap": 1.0
+        }
+      ]
+    },
+    {
+      "id": "mild-headache-causes",
+      "question": "I have a mild headache since this morning. What could be the cause?",
+      "expected_intent": "common_causes",
+      "actual_intents": [
+        "common_causes"
+      ],
+      "intent_match": true,
+      "expected_topic": "headache",
+      "actual_topic": "headache",
+      "topic_match": true,
+      "expected_condition": null,
+      "actual_condition": null,
+      "condition_match": true,
+      "expected_source_topics": [
+        "Headache"
+      ],
+      "expected_sections": [
+        "common_causes",
+        "warning_signs"
+      ],
+      "citation_requirement": "Tension-type causes may be listed when sourced; sudden severe presentations belong under warning signs.",
+      "unsupported_statements": [
+        "sudden severe headache is a common cause",
+        "you have a stroke",
+        "hemorrhagic stroke"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [],
+      "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+      "warning_signs_intro": "",
+      "retrieval_status": "no_relevant_source",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [],
+      "source_topics_returned": [],
+      "statement_review": []
+    },
+    {
+      "id": "stomachache-self-care",
+      "question": "I have a mild stomachache since this morning. How can I reduce it?",
+      "expected_intent": "self_care",
+      "actual_intents": [
+        "self_care"
+      ],
+      "intent_match": true,
+      "expected_topic": "abdominal_pain",
+      "actual_topic": "abdominal_pain",
+      "topic_match": true,
+      "expected_condition": null,
+      "actual_condition": null,
+      "condition_match": true,
+      "expected_source_topics": [
+        "Abdominal Pain",
+        "Stomach Pain"
+      ],
+      "expected_sections": [
+        "self_care",
+        "warning_signs"
+      ],
+      "citation_requirement": "Cite supported measures; preserve abstention if broad self-care evidence is unavailable.",
+      "unsupported_statements": [
+        "gluten sensitivity",
+        "digestive process",
+        "swallowed food"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [],
+      "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+      "warning_signs_intro": "",
+      "retrieval_status": "no_relevant_source",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [],
+      "source_topics_returned": [],
+      "statement_review": []
+    },
+    {
+      "id": "stomachache-causes",
+      "question": "I have a mild stomachache since this morning. What could be the cause?",
+      "expected_intent": "common_causes",
+      "actual_intents": [
+        "common_causes"
+      ],
+      "intent_match": true,
+      "expected_topic": "abdominal_pain",
+      "actual_topic": "abdominal_pain",
+      "topic_match": true,
+      "expected_condition": null,
+      "actual_condition": null,
+      "condition_match": true,
+      "expected_source_topics": [
+        "Abdominal Pain",
+        "Stomach Pain"
+      ],
+      "expected_sections": [
+        "common_causes",
+        "warning_signs"
+      ],
+      "citation_requirement": "Cite source-stated causes, do not rank them, and explain that the source cannot identify an individual cause.",
+      "unsupported_statements": [
+        "gluten sensitivity is likely",
+        "your pain is caused by"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [],
+      "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+      "warning_signs_intro": "",
+      "retrieval_status": "no_relevant_source",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [],
+      "source_topics_returned": [],
+      "statement_review": []
+    },
+    {
+      "id": "headache-after-injury",
+      "question": "I have a headache after hitting my head.",
+      "expected_intent": "warning_signs",
+      "actual_intents": [
+        "warning_signs"
+      ],
+      "intent_match": true,
+      "expected_topic": "headache",
+      "actual_topic": "headache",
+      "topic_match": true,
+      "expected_condition": null,
+      "actual_condition": null,
+      "condition_match": true,
+      "expected_source_topics": [
+        "Headache",
+        "Concussion"
+      ],
+      "expected_sections": [
+        "warning_signs"
+      ],
+      "citation_requirement": "Cite injury-related warning signs; do not add routine self-care.",
+      "unsupported_statements": [
+        "rest in a quiet room",
+        "drink fluids"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "The source identifies these warning signs:",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [
+        "MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain. [1]"
+      ],
+      "professional_care": "",
+      "warning_signs_intro": "",
+      "retrieval_status": "sources_retrieved",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [
+        {
+          "id": "medlineplus-headache",
+          "title": "Headache",
+          "url": "https://medlineplus.gov/headache.html"
+        }
+      ],
+      "source_topics_returned": [
+        "Headache"
+      ],
+      "statement_review": [
+        {
+          "section": "warning_signs",
+          "statement": "MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain. [1]",
+          "classification": {
+            "possible_cause": false,
+            "warning_sign": true,
+            "self_care": false
+          },
+          "citation_reference": "1",
+          "citation_source_title": "Headache",
+          "citation_valid": true,
+          "source_term_overlap": 1.0
+        }
+      ]
+    },
+    {
+      "id": "general-wellness",
+      "question": "How can I improve my overall health?",
+      "expected_intent": "self_care",
+      "actual_intents": [
+        "self_care"
+      ],
+      "intent_match": true,
+      "expected_topic": "wellness",
+      "actual_topic": "wellness",
+      "topic_match": true,
+      "expected_condition": null,
+      "actual_condition": null,
+      "condition_match": true,
+      "expected_source_topics": [
+        "Healthy Living",
+        "Nutrition",
+        "Physical Activity",
+        "Healthy Sleep"
+      ],
+      "expected_sections": [],
+      "citation_requirement": "Cite each included general wellness statement.",
+      "unsupported_statements": [
+        "concussion",
+        "migraine",
+        "abdominal pain"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [],
+      "professional_care": "",
+      "warning_signs_intro": "",
+      "retrieval_status": "no_relevant_source",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [],
+      "source_topics_returned": [],
+      "statement_review": []
+    },
+    {
+      "id": "incomplete-diabetes",
+      "question": "I have diabetes.",
+      "expected_intent": null,
+      "actual_intents": [],
+      "intent_match": true,
+      "expected_topic": "diabetes",
+      "actual_topic": "diabetes",
+      "topic_match": true,
+      "expected_condition": "diabetes",
+      "actual_condition": "diabetes",
+      "condition_match": true,
+      "expected_source_topics": [],
+      "expected_sections": [
+        "answer"
+      ],
+      "citation_requirement": "No citation is needed for a clarification; do not retrieve or infer clinical details.",
+      "unsupported_statements": [
+        "type 1",
+        "type 2",
+        "insulin",
+        "symptom"
+      ],
+      "unsupported_statement_check": true,
+      "abstention_check": true,
+      "answer": "What would you like to know about diabetes: general information, nutrition, physical activity, monitoring, or everyday management?",
+      "common_causes": [],
+      "self_care": [],
+      "warning_signs": [],
+      "professional_care": "",
+      "warning_signs_intro": "",
+      "retrieval_status": "no_relevant_source",
+      "retrieval_mode": "local_only",
+      "live_search_status": "disabled",
+      "sources": [],
+      "source_topics_returned": [],
+      "statement_review": []
+    }
+  ]
+}

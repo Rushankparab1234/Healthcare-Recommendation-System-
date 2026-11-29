@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime, timedelta, timezone
 
 from app.core.config import get_settings
@@ -19,11 +20,22 @@ def verify_password(password: str, hashed_password: str) -> bool:
         return False
 
 
-def create_access_token(subject: str, role: str) -> str:
+def create_access_token(
+    subject: str,
+    role: str,
+    expires_delta: timedelta | None = None,
+) -> str:
     settings = get_settings()
-    expire = datetime.now(timezone.utc) + timedelta(minutes=settings.jwt_access_token_minutes)
+    now = datetime.now(timezone.utc)
+    expire = now + (expires_delta or timedelta(minutes=settings.jwt_access_token_minutes))
     return jwt.encode(
-        {"sub": subject, "role": role, "exp": expire},
+        {
+            "sub": subject,
+            "role": role,
+            "jti": uuid.uuid4().hex,
+            "iat": int(now.timestamp()),
+            "exp": expire,
+        },
         settings.jwt_secret_key.get_secret_value(),
         algorithm=settings.jwt_algorithm,
     )

@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Passage metadata corrections require an explicit human approval record. Pending or invalid entries are never applied; unresolved passages remain flagged for review.",
+  "overrides": []
+}

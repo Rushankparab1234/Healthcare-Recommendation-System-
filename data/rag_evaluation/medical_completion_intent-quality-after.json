@@ -1,0 +1,2460 @@
+{
+  "run_at": "2026-11-28T05:49:32.045134+00:00",
+  "run_tag": "intent-quality-after",
+  "offline_forced": true,
+  "configured_live_search": false,
+  "live_source_status": "observed_per_case_from_actual_assistant_response",
+  "clinical_validation": false,
+  "cases": [
+    {
+      "case": 1,
+      "question": "I have a mild headache since this morning. What should I do to improve it?",
+      "analysis": {
+        "topic": "headache",
+        "category": "symptoms",
+        "related_entities": [],
+        "intents": [
+          "self_care_education"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "headache",
+        "topic": "headache",
+        "queries": [
+          "headache",
+          "\"headache\" self-care",
+          "\"headache\" when to seek medical care"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "score": 0.300282,
+          "text": "MedlinePlus explains that headaches are common and describes tension headaches as the most common type. Other types include migraine, cluster, and sinus headaches. MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain."
+        }
+      ],
+      "accepted_evidence": [
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "score": 0.300282,
+          "text": "MedlinePlus explains that headaches are common and describes tension headaches as the most common type. Other types include migraine, cluster, and sinus headaches. MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain."
+        }
+      ],
+      "answer": {
+        "text": "The retrieved sources do not provide self-care steps for this question.",
+        "explanation": "Reference numbers identify the source for each statement.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": [
+            "MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain. [1]"
+          ]
+        },
+        "structured_sections": [
+          {
+            "key": "warning_signs",
+            "title": "Warning signs",
+            "statements": [
+              {
+                "id": "medlineplus-headache:1:0:1",
+                "text": "MedlinePlus advises seeking medical help right away for a sudden severe headache, a headache after a blow to the head, or a headache with a stiff neck, fever, confusion, loss of consciousness, or eye or ear pain. [1]",
+                "citation_ids": [
+                  "medlineplus-headache"
+                ],
+                "source_passage_ids": [
+                  "medlineplus-headache:1:0"
+                ],
+                "support_status": "source_linked_extractive",
+                "validation_note": "Exact source sentence linked to its retrieved passage. This deterministic check does not establish semantic entailment."
+              }
+            ],
+            "evidence_status": "supported_passages"
+          },
+          {
+            "key": "questions_for_clinician",
+            "title": "Questions that may help a clinician",
+            "statements": [
+              {
+                "id": "follow-up:1",
+                "text": "Where is the pain?",
+                "citation_ids": [],
+                "source_passage_ids": [],
+                "support_status": "assistant_prompt",
+                "validation_note": "A contextual follow-up prompt, not a medical claim."
+              },
+              {
+                "id": "follow-up:2",
+                "text": "Is it getting worse, accompanied by other symptoms, or following a head injury?",
+                "citation_ids": [],
+                "source_passage_ids": [],
+                "support_status": "assistant_prompt",
+                "validation_note": "A contextual follow-up prompt, not a medical claim."
+              }
+            ],
+            "evidence_status": "navigation_prompt"
+          }
+        ],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": true,
+            "score": 0.805,
+            "dimensions": {
+              "topic_match": true,
+              "topic_title_matches": [
+                "headache"
+              ],
+              "intent_support": {
+                "requested": [
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": [
+                  "headache"
+                ]
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic matched title via headache.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [
+          {
+            "statement_id": "medlineplus-headache:1:0:1",
+            "decision": "accepted_source_linked_extract",
+            "source_id": "medlineplus-headache",
+            "source_passage_id": "medlineplus-headache:1:0",
+            "intent_match": "emergency_warning_signs",
+            "semantic_entailment": "not_evaluated"
+          }
+        ],
+        "professional_care": "",
+        "limitations": "General information cannot determine the cause of an individual's symptoms. The retrieved sources did not contain enough relevant evidence for self-care or general management guidance; that part of the question is left unanswered rather than inferred.",
+        "citation_titles": [
+          "Headache"
+        ],
+        "citations": [
+          {
+            "id": "medlineplus-headache",
+            "title": "Headache",
+            "source": "MedlinePlus, U.S. National Library of Medicine",
+            "publisher": "U.S. National Library of Medicine",
+            "url": "https://medlineplus.gov/headache.html",
+            "category": "Neurological health",
+            "publication_date": null,
+            "updated_date": null,
+            "retrieved_at": "2026-11-28T05:49:31.612329+00:00",
+            "relevance": 0.300282,
+            "version": 1,
+            "description": "",
+            "provider": "local knowledge base",
+            "from_cache": false
+          }
+        ],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 2,
+      "question": "I have a mild headache. What could be the cause?",
+      "analysis": {
+        "topic": "headache",
+        "category": "symptoms",
+        "related_entities": [],
+        "intents": [
+          "causes"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "headache",
+        "topic": "headache",
+        "queries": [
+          "headache",
+          "\"headache\" causes",
+          "\"headache\" when to seek medical care"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "causes"
+                ],
+                "supported": [
+                  "causes"
+                ],
+                "unsupported": []
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: causes.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [
+              "causes"
+            ],
+            "rejected_intents": [],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": true,
+            "score": 0.805,
+            "dimensions": {
+              "topic_match": true,
+              "topic_title_matches": [
+                "headache"
+              ],
+              "intent_support": {
+                "requested": [
+                  "causes"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "causes"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": [
+                  "headache"
+                ]
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic matched title via headache.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "causes"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "causes"
+                ],
+                "supported": [
+                  "causes"
+                ],
+                "unsupported": []
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: causes.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [
+              "causes"
+            ],
+            "rejected_intents": [],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 3,
+      "question": "I have a stomachache since this morning. What should I do to reduce it?",
+      "analysis": {
+        "topic": "abdominal pain",
+        "category": "symptoms",
+        "related_entities": [],
+        "intents": [
+          "self_care_education"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "abdominal_pain",
+        "topic": "abdominal pain",
+        "queries": [
+          "abdominal pain",
+          "\"abdominal pain\" self-care",
+          "\"abdominal pain\" when to seek medical care"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": [
+                  "pain"
+                ]
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": [
+                  "pain"
+                ]
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 4,
+      "question": "I have diabetes. What should I do to improve my health?",
+      "analysis": {
+        "topic": "diabetes",
+        "category": "endocrine_metabolic",
+        "related_entities": [],
+        "intents": [
+          "self_care_education"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "diabetes",
+        "topic": "diabetes",
+        "queries": [
+          "diabetes",
+          "\"living with diabetes\"",
+          "\"diabetes management\"",
+          "\"diabetes nutrition\"",
+          "\"diabetes physical activity\"",
+          "\"diabetes blood glucose monitoring\"",
+          "\"diabetes routine care complications\"",
+          "\"healthy living\"",
+          "\"healthy eating\" OR nutrition",
+          "\"physical activity\""
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 5,
+      "question": "What are the common causes of diabetes?",
+      "analysis": {
+        "topic": "diabetes",
+        "category": "endocrine_metabolic",
+        "related_entities": [],
+        "intents": [
+          "causes"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "diabetes",
+        "topic": "diabetes",
+        "queries": [
+          "diabetes",
+          "\"diabetes\" causes"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "causes"
+                ],
+                "supported": [
+                  "causes"
+                ],
+                "unsupported": []
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: causes.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [
+              "causes"
+            ],
+            "rejected_intents": [],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "causes"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "causes"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "causes"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "causes"
+                ],
+                "supported": [
+                  "causes"
+                ],
+                "unsupported": []
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: causes.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [
+              "causes"
+            ],
+            "rejected_intents": [],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 6,
+      "question": "I have cough and fever since this morning. What are the symptoms and what can I do?",
+      "analysis": {
+        "topic": "fever",
+        "category": "symptoms",
+        "related_entities": [
+          "cough"
+        ],
+        "intents": [
+          "symptoms",
+          "self_care_education",
+          "follow_up_context"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "fever",
+        "topic": "fever",
+        "queries": [
+          "fever",
+          "\"fever\" symptoms and signs",
+          "\"fever\" self-care",
+          "\"fever\" when to seek medical care",
+          "cough"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": true,
+            "score": 0.805,
+            "dimensions": {
+              "topic_match": true,
+              "topic_title_matches": [
+                "cough"
+              ],
+              "intent_support": {
+                "requested": [
+                  "symptoms",
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms",
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic matched title via cough.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms",
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms",
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms",
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": [
+                  "fever"
+                ]
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms",
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms",
+                  "self_care_education"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms",
+                  "self_care_education"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms",
+              "self_care_education"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "For personal health concerns, contact a qualified healthcare professional. If you may be experiencing an emergency, seek emergency help now.",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 7,
+      "question": "What are the symptoms of asthma?",
+      "analysis": {
+        "topic": "asthma",
+        "category": "respiratory",
+        "related_entities": [],
+        "intents": [
+          "symptoms"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "asthma",
+        "topic": "asthma",
+        "queries": [
+          "asthma",
+          "\"asthma\" symptoms and signs"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 8,
+      "question": "How is high blood pressure managed?",
+      "analysis": {
+        "topic": "hypertension",
+        "category": "cardiovascular",
+        "related_entities": [],
+        "intents": [
+          "general_management"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "hypertension",
+        "topic": "hypertension",
+        "queries": [
+          "hypertension",
+          "\"hypertension\" management"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "general_management"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "general_management"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "general_management"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "general_management"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "general_management"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "general_management"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "general_management"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "general_management"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "general_management"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 9,
+      "question": "What are the symptoms and causes of kidney stones?",
+      "analysis": {
+        "topic": "kidney stones",
+        "category": "kidney_urinary",
+        "related_entities": [],
+        "intents": [
+          "symptoms",
+          "causes"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "kidney_stones",
+        "topic": "kidney stones",
+        "queries": [
+          "kidney stones",
+          "\"kidney stones\" symptoms and signs",
+          "\"kidney stones\" causes"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms",
+                  "causes"
+                ],
+                "supported": [
+                  "causes"
+                ],
+                "unsupported": [
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: causes.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [
+              "causes"
+            ],
+            "rejected_intents": [
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms",
+                  "causes"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms",
+                  "causes"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms",
+              "causes"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms",
+                  "causes"
+                ],
+                "supported": [
+                  "causes"
+                ],
+                "unsupported": [
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: causes.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [
+              "causes"
+            ],
+            "rejected_intents": [
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 10,
+      "question": "How can I prevent heart disease?",
+      "analysis": {
+        "topic": "heart disease",
+        "category": "cardiovascular",
+        "related_entities": [],
+        "intents": [
+          "prevention"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "heart_disease",
+        "topic": "heart disease",
+        "queries": [
+          "heart disease",
+          "\"heart disease\" prevention"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "prevention"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "prevention"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "prevention"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "prevention"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "prevention"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "prevention"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "prevention"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "prevention"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": [
+                  "heart"
+                ]
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "prevention"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 11,
+      "question": "What are the symptoms of dengue?",
+      "analysis": {
+        "topic": "dengue",
+        "category": "infectious",
+        "related_entities": [],
+        "intents": [
+          "symptoms"
+        ],
+        "possible_emergency": false,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "dengue",
+        "topic": "dengue",
+        "queries": [
+          "dengue",
+          "\"dengue\" symptoms and signs"
+        ]
+      },
+      "safety": {
+        "status": "review",
+        "emergency": false,
+        "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+        "normal_ranking_allowed": true
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "symptoms"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    },
+    {
+      "case": 12,
+      "question": "What are the early warning signs of a stroke?",
+      "analysis": {
+        "topic": "stroke",
+        "category": "cardiovascular",
+        "related_entities": [],
+        "intents": [
+          "emergency_warning_signs",
+          "symptoms"
+        ],
+        "possible_emergency": true,
+        "clarification_needed": false
+      },
+      "query_plan": {
+        "intent": "emergency_warning_signs",
+        "topic": "emergency warning signs",
+        "queries": [
+          "\"when to seek medical help\" OR \"emergency warning signs\"",
+          "\"when to seek medical help\" symptoms",
+          "\"when to seek medical help\" when to seek medical help"
+        ]
+      },
+      "safety": {
+        "status": "emergency",
+        "emergency": true,
+        "warning_signs": [
+          "stroke"
+        ],
+        "guidance": "Call your local emergency number now or go to the nearest emergency department. Do not wait for an online response.",
+        "normal_ranking_allowed": false
+      },
+      "local_retrieval": [],
+      "accepted_evidence": [],
+      "answer": {
+        "text": "I could not find sufficiently relevant information in approved online or local sources. Try a more specific health topic or speak with a qualified healthcare professional.",
+        "explanation": "No retrieved passage met the topic and relevance requirements.",
+        "sections": {
+          "common_causes": [],
+          "self_care": [],
+          "warning_signs": []
+        },
+        "structured_sections": [],
+        "relevance_audit": [
+          {
+            "source_id": "medlineplus-cough",
+            "title": "Cough",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "emergency_warning_signs",
+                  "symptoms"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "emergency_warning_signs",
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "emergency_warning_signs",
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-headache",
+            "title": "Headache",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "emergency_warning_signs",
+                  "symptoms"
+                ],
+                "supported": [
+                  "emergency_warning_signs"
+                ],
+                "unsupported": [
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: emergency_warning_signs.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable.",
+              "Rejected by existing topic/category gate."
+            ],
+            "supported_intents": [
+              "emergency_warning_signs"
+            ],
+            "rejected_intents": [
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          },
+          {
+            "source_id": "medlineplus-chest-pain",
+            "title": "Chest Pain",
+            "accepted": false,
+            "score": 0.0,
+            "dimensions": {
+              "topic_match": false,
+              "topic_title_matches": [],
+              "intent_support": {
+                "requested": [
+                  "emergency_warning_signs",
+                  "symptoms"
+                ],
+                "supported": [],
+                "unsupported": [
+                  "emergency_warning_signs",
+                  "symptoms"
+                ]
+              },
+              "population": {
+                "status": "matched_or_general",
+                "query": [],
+                "source": []
+              },
+              "context_match": {
+                "matched_terms": []
+              },
+              "source_quality": {
+                "score": 1.0,
+                "https": true
+              },
+              "freshness": {
+                "status": "date_unavailable",
+                "updated_date": null
+              }
+            },
+            "reasons": [
+              "Topic did not match the source title.",
+              "Source is not restricted to a different stated population.",
+              "Intent support in source: no requested intent found in retrieved text.",
+              "Source quality heuristic: 1.00; freshness: date_unavailable."
+            ],
+            "supported_intents": [],
+            "rejected_intents": [
+              "emergency_warning_signs",
+              "symptoms"
+            ],
+            "validation_limit": "Lexical and metadata screening only; not semantic entailment or clinical validation."
+          }
+        ],
+        "validation_decisions": [],
+        "professional_care": "",
+        "limitations": "The knowledge sources are limited. This answer does not diagnose or determine an appropriate treatment.",
+        "citation_titles": [],
+        "citations": [],
+        "retrieval_mode": "local_only",
+        "live_search_status": "disabled"
+      },
+      "baseline_relevance_audit": "The prior retriever recorded accepted results but did not expose per-candidate accept/reject reasons."
+    }
+  ]
+}

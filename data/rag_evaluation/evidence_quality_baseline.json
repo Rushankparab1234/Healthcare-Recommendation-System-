@@ -1,0 +1,2953 @@
+{
+  "report_version": 1,
+  "captured_at": "2026-11-28T22:09:58.571825+00:00",
+  "mode": "baseline_before_evidence_quality_changes",
+  "corpus": {
+    "logical_document_count": 15,
+    "passage_count": 72,
+    "intent_label_distribution": {
+      "causes": 16,
+      "emergency_warning_signs": 7,
+      "prevention": 5,
+      "professional_care": 8,
+      "self_care_education": 11,
+      "symptoms": 9
+    },
+    "population_metadata_distribution": {
+      "Not specified in this passage": 55,
+      "adults": 1,
+      "children/adolescents": 5,
+      "children/adolescents; adults": 2,
+      "general headache warning signs; workflow originally prepared for health workers": 1,
+      "general; not age-specific": 1,
+      "infants/young children; children/adolescents": 2,
+      "infants/young children; children/adolescents; adults": 1,
+      "pregnancy/postpartum or sex-specific wording present": 4
+    },
+    "multiple_intent_passage_count": 11,
+    "ambiguous_or_review_candidate_count": 25,
+    "multiple_intent_passages": [
+      {
+        "source_id": "medlineplus-headache",
+        "version": 2,
+        "title": "Headache",
+        "url": "https://medlineplus.gov/headache.html",
+        "passage_id": "medlineplus-headache:2:3:001f0df31526",
+        "text": "Not all headaches require a doctor's attention. But sometimes headaches warn of a more serious disorder. Let your health care provider know if you have sudden, severe headaches. Get medical help right away if you have a headache after a blow to your head, or if you have a headache along with a stiff neck, fever, confusion, loss of consciousness, or pain in the eye or ear.",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3061",
+        "version": 1,
+        "title": "Abdominal Pain",
+        "url": "https://medlineplus.gov/abdominalpain.html",
+        "passage_id": "medlineplus-topic-3061:1:1:11a4ec91b421",
+        "text": "Call your health care provider if mild pain lasts a week or more or if you have pain with other symptoms. Get medical help immediately if: • You have abdominal pain that is sudden and sharp • You also have pain in your chest, neck or shoulder • You're vomiting blood or have blood in your stool • Your abdomen is stiff, hard and tender to touch • You can't move your bowels, especially if you're also vomiting",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:6:dde7cd486d2c",
+        "text": "Most people who have a cold will feel better after a week or two. However, some people who get a cold may develop other illnesses, such as bronchitis or pneumonia . This is more common in people with weakened immune systems, asthma , or other respiratory conditions. Contact your provider if you or your child have symptoms that concern you, such as: • Trouble breathing or fast breathing • Dehydration • Fever that lasts longer than 4 days • Symptoms that last more than 10 days without improvement • Symptoms, such as fever or cough, that improve but then return or worsen • Worsening of chronic medical conditions",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "children/adolescents"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:11:a36f06acf853",
+        "text": "There are some lifestyle changes you can make to prevent migraines: • Stress management strategies, such as exercise, relaxation techniques, and biofeedback, may reduce the number and severity of migraines. Biofeedback uses electronic devices to teach you to control certain body functions, such as your heartbeat, blood pressure, and muscle tension. • Make a log of what seems to trigger your migraines. You can learn what you need to avoid, such as certain foods and medicines. It also help you figure out what you should do, such as establishing a consistent sleep schedule and eating regular meals. • Hormone therapy may help some women whose migraines seem to be linked to their menstrual cycle • If you have obesity , losing weight may also be helpful",
+        "intents": [
+          "prevention",
+          "self_care_education"
+        ],
+        "population": "pregnancy/postpartum or sex-specific wording present"
+      },
+      {
+        "source_id": "medlineplus-topic-5324",
+        "version": 1,
+        "title": "Fatigue",
+        "url": "https://medlineplus.gov/fatigue.html",
+        "passage_id": "medlineplus-topic-5324:1:4:ad57359f57ae",
+        "text": "You can also make some lifestyle changes to feel less tired: • Get regular physical activity • Improve your sleep habits • Stop smoking (if you smoke), since smoking is linked to many diseases that can cause fatigue • Manage stress • Eat a healthy diet and avoid alcohol",
+        "intents": [
+          "causes",
+          "self_care_education"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-1653",
+        "version": 1,
+        "title": "Heartburn",
+        "url": "https://medlineplus.gov/heartburn.html",
+        "passage_id": "medlineplus-topic-1653:1:4:535b831abad4",
+        "text": "If you have other symptoms such as crushing chest pain, it could be a heart attack . Get help immediately.",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-208",
+        "version": 1,
+        "title": "Rashes",
+        "url": "https://medlineplus.gov/rashes.html",
+        "passage_id": "medlineplus-topic-208:1:0:d998025a3233",
+        "text": "A rash is an area of irritated or swollen skin. Many rashes are itchy, red, painful, and irritated. Some rashes can also lead to blisters or patches of raw skin. Rashes are a symptom of many different medical problems. Other causes include irritating substances and allergies. Certain genes can make people more likely to get rashes.",
+        "intents": [
+          "causes",
+          "symptoms"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-208",
+        "version": 1,
+        "title": "Rashes",
+        "url": "https://medlineplus.gov/rashes.html",
+        "passage_id": "medlineplus-topic-208:1:3:31ab6be12abe",
+        "text": "Because rashes can be caused by many different things, it's important to figure out what kind you have before you treat it. If it is a bad rash, if it does not go away, or if you have other symptoms, you should see your health care provider. Treatments may include moisturizers, lotions, baths, cortisone creams that relieve swelling, and antihistamines, which relieve itching.",
+        "intents": [
+          "causes",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:5:535afb21e538",
+        "text": "Dehydration can be mild, or it can be severe enough to be life-threatening. Get medical help right away if the symptoms also include: • Confusion • Fainting • Lack of urination • Rapid heartbeat • Rapid breathing • Shock",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:10:7fa8cd4401d6",
+        "text": "Can dehydration be prevented? The key to preventing dehydration is making sure that you get enough fluids: • Drink enough water every day. Each person's needs can be different, so ask your health care provider how much you should be drinking each day. • Avoid drinks that have sugar and caffeine . • Drink extra fluids when the weather is hot, especially if you are exercising or working outside. If you are losing a lot of minerals in sweat, sports drinks can help you. But some sports drinks have lots of sugar, so be careful not to drink too much of them. • Get extra fluids when you are sick. If you are having trouble keeping liquids down, you can try taking small sips of water or sucking on ice chips.",
+        "intents": [
+          "prevention",
+          "self_care_education"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-chest-pain",
+        "version": 1,
+        "title": "Chest Pain",
+        "url": "https://medlineplus.gov/chestpain.html",
+        "passage_id": null,
+        "text": "MedlinePlus notes that chest pain can have many causes and does not always mean a heart attack; some causes can be serious. It advises immediate medical care for chest pain that does not go away, crushing pain or pressure, or chest pain with nausea, sweating, dizziness, or shortness of breath. This information is not a way to determine the cause of an individual's chest pain.",
+        "intents": [
+          "causes",
+          "emergency_warning_signs"
+        ],
+        "population": "general; not age-specific"
+      }
+    ],
+    "ambiguous_or_review_candidates": [
+      {
+        "source_id": "icmr-headache-warning-signs",
+        "version": 1,
+        "title": "Headache red flag signs and referral",
+        "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952344_neurology_headache.pdf",
+        "passage_id": null,
+        "text": "ICMR's Standard Treatment Workflow for headache lists a first or worst headache of the patient's life as a red flag sign. Focal neurologic signs (not typical aura) are listed as a red flag sign. Severe headache awakening from sleep is listed as a red flag sign. Headache with fever, change in personality, mental status, or level of consciousness is listed as a red flag sign. Fever with neck stiffness or meningism is listed as a red flag sign. New onset of severe headache in pregnancy or postpartum or while on hormone treatment is listed as a red flag sign. Rapid onset with strenuous exercise is listed as a red flag sign. Sudden onset reaching maximal intensity within seconds to minutes (thunderclap headache) is listed as a red flag sign. A new headache type in a patient with malignancy or immunosuppression is listed as a red flag sign. ICMR says headaches with danger signs should be immediately referred and investigated for potentially dangerous conditions. This is an Indian clinician-facing workflow, not a diagnostic checklist for an individual.",
+        "intents": [
+          "emergency_warning_signs"
+        ],
+        "population": "general headache warning signs; workflow originally prepared for health workers",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-headache",
+        "version": 2,
+        "title": "Headache",
+        "url": "https://medlineplus.gov/headache.html",
+        "passage_id": "medlineplus-headache:2:3:001f0df31526",
+        "text": "Not all headaches require a doctor's attention. But sometimes headaches warn of a more serious disorder. Let your health care provider know if you have sudden, severe headaches. Get medical help right away if you have a headache after a blow to your head, or if you have a headache along with a stiff neck, fever, confusion, loss of consciousness, or pain in the eye or ear.",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-3061",
+        "version": 1,
+        "title": "Abdominal Pain",
+        "url": "https://medlineplus.gov/abdominalpain.html",
+        "passage_id": "medlineplus-topic-3061:1:1:11a4ec91b421",
+        "text": "Call your health care provider if mild pain lasts a week or more or if you have pain with other symptoms. Get medical help immediately if: • You have abdominal pain that is sudden and sharp • You also have pain in your chest, neck or shoulder • You're vomiting blood or have blood in your stool • Your abdomen is stiff, hard and tender to touch • You can't move your bowels, especially if you're also vomiting",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-511",
+        "version": 1,
+        "title": "Fever",
+        "url": "https://medlineplus.gov/fever.html",
+        "passage_id": "medlineplus-topic-511:1:3:b30e9b2a16e0",
+        "text": "Treatment depends on the cause of your fever. If the fever is very high, your health care provider may recommend taking an over-the-counter medicine such as acetaminophen or ibuprofen. Adults can also take aspirin, but children with fevers should not take aspirin. It is also important to drink enough liquids, to prevent dehydration .",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents; adults",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-cough",
+        "version": 2,
+        "title": "Cough",
+        "url": "https://medlineplus.gov/cough.html",
+        "passage_id": "medlineplus-cough:2:0:800f3116dcd4",
+        "text": "Coughing is a reflex that keeps your throat and airways clear. Although it can be annoying, coughing helps your body heal or protect itself. Coughs can be either acute or chronic. Acute coughs begin suddenly and usually last no more than 2 to 3 weeks. Acute coughs are the kind you most often get with a cold , flu , or acute bronchitis . Chronic coughs last longer than 2 to 3 weeks. Causes of chronic cough include: • Chronic bronchitis • Asthma • Allergies • COPD (chronic obstructive pulmonary disease) • GERD (gastroesophageal reflux disease) • Smoking • Throat disorders , such as croup in young children • Some medicines",
+        "intents": [
+          "causes"
+        ],
+        "population": "infants/young children; children/adolescents",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-cough",
+        "version": 2,
+        "title": "Cough",
+        "url": "https://medlineplus.gov/cough.html",
+        "passage_id": "medlineplus-cough:2:1:7240a05e24ab",
+        "text": "Water can help ease your cough - whether you drink it or add it to the air with a steamy shower or vaporizer. If you have a cold or the flu, antihistamines may work better than non-prescription cough medicines . Children under four should not have cough medicine. For children over four, use caution and read labels carefully.",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:0:72dbb56f0c61",
+        "text": "What is the common cold? The common cold is a mild infection of your upper respiratory tract (which includes your nose and throat). Colds are probably the most common illness. Adults have an average of 2-3 colds per year, and children have even more. Colds are more common in the winter and spring, but you can get them at any time.",
+        "intents": [],
+        "population": "children/adolescents; adults",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:4:7a291123a4fe",
+        "text": "What are the treatments for the common cold? There is no cure for the common cold. But there are treatments that can make you feel better while you wait for the cold to go away on its own: • Getting lots of rest. • Drinking plenty of fluids. • Using a clean humidifier or cool mist vaporizer. • Gargling with warm salt water. • Using saline nose drops or sprays. • Taking over-the-counter pain or cold and cough medicines . But you need to be careful with certain medicines: • Children and teens should not take aspirin. • Some cold and cough medicines contain ingredients that are not recommended for children. Talk with your child's health care provider before giving your child any cold and cough medicines. • Some cold and cough medicines contain pain relievers. If you also take a separate pain reliever with these medicines, you could be getting a dangerous amount of the pain reliever. Read the labels on the medicines and follow the instructions carefully. If you have questions, ask your provider or a pharmacist.",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:6:dde7cd486d2c",
+        "text": "Most people who have a cold will feel better after a week or two. However, some people who get a cold may develop other illnesses, such as bronchitis or pneumonia . This is more common in people with weakened immune systems, asthma , or other respiratory conditions. Contact your provider if you or your child have symptoms that concern you, such as: • Trouble breathing or fast breathing • Dehydration • Fever that lasts longer than 4 days • Symptoms that last more than 10 days without improvement • Symptoms, such as fever or cough, that improve but then return or worsen • Worsening of chronic medical conditions",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "children/adolescents",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review",
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-4748",
+        "version": 1,
+        "title": "Sore Throat",
+        "url": "https://medlineplus.gov/sorethroat.html",
+        "passage_id": "medlineplus-topic-4748:1:2:f24d049c4208",
+        "text": "Treatment depends on the cause. Sucking on lozenges, drinking lots of liquids, and gargling may ease the pain. Over-the-counter pain relievers can also help, but children should not take aspirin.",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:1:bbf44b015cfd",
+        "text": "What causes migraines? Researchers believe that migraine has a genetic cause. There are also a number of factors that can trigger a migraine. These factors vary from person to person, and they include: • Stress • Anxiety • Hormonal changes in women • Bright or flashing lights • Loud noises • Strong smells • Medicines • Too much or not enough sleep • Sudden changes in weather or environment • Overexertion (too much physical activity) • Tobacco • Caffeine or caffeine withdrawal • Skipped meals • Medication overuse (taking medicine for migraines too often)",
+        "intents": [
+          "causes"
+        ],
+        "population": "pregnancy/postpartum or sex-specific wording present",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat",
+          "legacy population scope conflates pregnancy and sex-specific wording"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:3:04bd137e7b0d",
+        "text": "Who is at risk for migraines? About 12% of Americans get migraines. They can affect anyone, but you are more likely to have them if you: • Are a woman. Women are three times more likely than men to get migraines. • Have a family history of migraines. Most people with migraines have family members who have migraines. • Have other medical conditions, such as depression , anxiety , bipolar disorder , sleep disorders , and epilepsy .",
+        "intents": [],
+        "population": "pregnancy/postpartum or sex-specific wording present",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat",
+          "legacy population scope conflates pregnancy and sex-specific wording"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:5:ae23cf5c88cd",
+        "text": "Migraines are more common in the morning; people often wake up with them. Some people have migraines at predictable times, such as before menstruation or on weekends following a stressful week of work.",
+        "intents": [],
+        "population": "pregnancy/postpartum or sex-specific wording present",
+        "review_reasons": [
+          "legacy population scope conflates pregnancy and sex-specific wording"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:11:a36f06acf853",
+        "text": "There are some lifestyle changes you can make to prevent migraines: • Stress management strategies, such as exercise, relaxation techniques, and biofeedback, may reduce the number and severity of migraines. Biofeedback uses electronic devices to teach you to control certain body functions, such as your heartbeat, blood pressure, and muscle tension. • Make a log of what seems to trigger your migraines. You can learn what you need to avoid, such as certain foods and medicines. It also help you figure out what you should do, such as establishing a consistent sleep schedule and eating regular meals. • Hormone therapy may help some women whose migraines seem to be linked to their menstrual cycle • If you have obesity , losing weight may also be helpful",
+        "intents": [
+          "prevention",
+          "self_care_education"
+        ],
+        "population": "pregnancy/postpartum or sex-specific wording present",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review",
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat",
+          "legacy population scope conflates pregnancy and sex-specific wording"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-5324",
+        "version": 1,
+        "title": "Fatigue",
+        "url": "https://medlineplus.gov/fatigue.html",
+        "passage_id": "medlineplus-topic-5324:1:4:ad57359f57ae",
+        "text": "You can also make some lifestyle changes to feel less tired: • Get regular physical activity • Improve your sleep habits • Stop smoking (if you smoke), since smoking is linked to many diseases that can cause fatigue • Manage stress • Eat a healthy diet and avoid alcohol",
+        "intents": [
+          "causes",
+          "self_care_education"
+        ],
+        "population": "Not specified in this passage",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-1653",
+        "version": 1,
+        "title": "Heartburn",
+        "url": "https://medlineplus.gov/heartburn.html",
+        "passage_id": "medlineplus-topic-1653:1:4:535b831abad4",
+        "text": "If you have other symptoms such as crushing chest pain, it could be a heart attack . Get help immediately.",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-208",
+        "version": 1,
+        "title": "Rashes",
+        "url": "https://medlineplus.gov/rashes.html",
+        "passage_id": "medlineplus-topic-208:1:0:d998025a3233",
+        "text": "A rash is an area of irritated or swollen skin. Many rashes are itchy, red, painful, and irritated. Some rashes can also lead to blisters or patches of raw skin. Rashes are a symptom of many different medical problems. Other causes include irritating substances and allergies. Certain genes can make people more likely to get rashes.",
+        "intents": [
+          "causes",
+          "symptoms"
+        ],
+        "population": "Not specified in this passage",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-208",
+        "version": 1,
+        "title": "Rashes",
+        "url": "https://medlineplus.gov/rashes.html",
+        "passage_id": "medlineplus-topic-208:1:3:31ab6be12abe",
+        "text": "Because rashes can be caused by many different things, it's important to figure out what kind you have before you treat it. If it is a bad rash, if it does not go away, or if you have other symptoms, you should see your health care provider. Treatments may include moisturizers, lotions, baths, cortisone creams that relieve swelling, and antihistamines, which relieve itching.",
+        "intents": [
+          "causes",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:2:263f709e2381",
+        "text": "Who is more likely to develop dehydration? Certain people are more likely to develop dehydration: • Older adults. Some people lose their sense of thirst as they age, so they don't drink enough fluids. • Infants and young children, who are more likely to have diarrhea or vomiting • People with chronic illnesses that cause them to urinate or sweat more often, such as diabetes , cystic fibrosis , or kidney problems • People who take medicines that cause them to urinate or sweat more • People who exercise or work outdoors during hot weather",
+        "intents": [],
+        "population": "infants/young children; children/adolescents; adults",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:3:b9529af99e35",
+        "text": "What are the symptoms of dehydration? In adults , the symptoms of dehydration include: • Feeling very thirsty • Dry mouth • Urinating and sweating less than usual • Dark-colored urine • Dry skin • Feeling tired • Dizziness",
+        "intents": [
+          "symptoms"
+        ],
+        "population": "adults",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:4:c756b3a9dfd0",
+        "text": "In infants and young children , the symptoms of dehydration include: • Dry mouth and tongue • Crying without tears • No wet diapers for 3 hours or more • A high fever • Being unusually sleepy or drowsy • Irritability • Eyes that look sunken",
+        "intents": [],
+        "population": "infants/young children; children/adolescents",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:5:535afb21e538",
+        "text": "Dehydration can be mild, or it can be severe enough to be life-threatening. Get medical help right away if the symptoms also include: • Confusion • Fainting • Lack of urination • Rapid heartbeat • Rapid breathing • Shock",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:8:16079d6b97ba",
+        "text": "What are the treatments for dehydration? The treatment for dehydration is to replace the fluids and electrolytes that you have lost. For mild cases, you may just need to drink lots of water. If you lost electrolytes, sports drinks may help. There are also oral rehydration solutions for children. You can buy those without a prescription.",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents",
+        "review_reasons": [
+          "mentions a population but metadata does not distinguish applicability, mentions, or caveat"
+        ]
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:10:7fa8cd4401d6",
+        "text": "Can dehydration be prevented? The key to preventing dehydration is making sure that you get enough fluids: • Drink enough water every day. Each person's needs can be different, so ask your health care provider how much you should be drinking each day. • Avoid drinks that have sugar and caffeine . • Drink extra fluids when the weather is hot, especially if you are exercising or working outside. If you are losing a lot of minerals in sweat, sports drinks can help you. But some sports drinks have lots of sugar, so be careful not to drink too much of them. • Get extra fluids when you are sick. If you are having trouble keeping liquids down, you can try taking small sips of water or sucking on ice chips.",
+        "intents": [
+          "prevention",
+          "self_care_education"
+        ],
+        "population": "Not specified in this passage",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review"
+        ]
+      },
+      {
+        "source_id": "medlineplus-chest-pain",
+        "version": 1,
+        "title": "Chest Pain",
+        "url": "https://medlineplus.gov/chestpain.html",
+        "passage_id": null,
+        "text": "MedlinePlus notes that chest pain can have many causes and does not always mean a heart attack; some causes can be serious. It advises immediate medical care for chest pain that does not go away, crushing pain or pressure, or chest pain with nausea, sweating, dizziness, or shortness of breath. This information is not a way to determine the cause of an individual's chest pain.",
+        "intents": [
+          "causes",
+          "emergency_warning_signs"
+        ],
+        "population": "general; not age-specific",
+        "review_reasons": [
+          "multiple intent labels require sentence-level review"
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "source_id": "icmr-headache-warning-signs",
+        "version": 1,
+        "title": "Headache red flag signs and referral",
+        "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952344_neurology_headache.pdf",
+        "passage_id": null,
+        "text": "ICMR's Standard Treatment Workflow for headache lists a first or worst headache of the patient's life as a red flag sign. Focal neurologic signs (not typical aura) are listed as a red flag sign. Severe headache awakening from sleep is listed as a red flag sign. Headache with fever, change in personality, mental status, or level of consciousness is listed as a red flag sign. Fever with neck stiffness or meningism is listed as a red flag sign. New onset of severe headache in pregnancy or postpartum or while on hormone treatment is listed as a red flag sign. Rapid onset with strenuous exercise is listed as a red flag sign. Sudden onset reaching maximal intensity within seconds to minutes (thunderclap headache) is listed as a red flag sign. A new headache type in a patient with malignancy or immunosuppression is listed as a red flag sign. ICMR says headaches with danger signs should be immediately referred and investigated for potentially dangerous conditions. This is an Indian clinician-facing workflow, not a diagnostic checklist for an individual.",
+        "intents": [
+          "emergency_warning_signs"
+        ],
+        "population": "general headache warning signs; workflow originally prepared for health workers"
+      },
+      {
+        "source_id": "medlineplus-headache",
+        "version": 2,
+        "title": "Headache",
+        "url": "https://medlineplus.gov/headache.html",
+        "passage_id": "medlineplus-headache:2:0:63391ff2b62e",
+        "text": "Almost everyone has had a headache. Headache is the most common form of pain. It's a major reason people miss days at work or school or visit the doctor.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-headache",
+        "version": 2,
+        "title": "Headache",
+        "url": "https://medlineplus.gov/headache.html",
+        "passage_id": "medlineplus-headache:2:1:c57bfcbe51ea",
+        "text": "The most common type of headache is a tension headache. Tension headaches are due to tight muscles in your shoulders, neck, scalp and jaw. They are often related to stress, depression or anxiety. You are more likely to get tension headaches if you work too much, don't get enough sleep, miss meals, or use alcohol.",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-headache",
+        "version": 2,
+        "title": "Headache",
+        "url": "https://medlineplus.gov/headache.html",
+        "passage_id": "medlineplus-headache:2:2:224da9030723",
+        "text": "Other common types of headaches include migraines , cluster headaches, and sinus headaches. Most people can feel much better by making lifestyle changes, learning ways to relax and taking pain relievers .",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-headache",
+        "version": 2,
+        "title": "Headache",
+        "url": "https://medlineplus.gov/headache.html",
+        "passage_id": "medlineplus-headache:2:3:001f0df31526",
+        "text": "Not all headaches require a doctor's attention. But sometimes headaches warn of a more serious disorder. Let your health care provider know if you have sudden, severe headaches. Get medical help right away if you have a headache after a blow to your head, or if you have a headache along with a stiff neck, fever, confusion, loss of consciousness, or pain in the eye or ear.",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3061",
+        "version": 1,
+        "title": "Abdominal Pain",
+        "url": "https://medlineplus.gov/abdominalpain.html",
+        "passage_id": "medlineplus-topic-3061:1:0:91d1301206d2",
+        "text": "Your abdomen extends from below your chest to your groin. Some people call it the stomach, but your abdomen contains many other important organs. Pain in the abdomen can come from any one of them. The pain may start somewhere else, such as your chest. Severe pain doesn't always mean a serious problem. Nor does mild pain mean a problem is not serious.",
+        "intents": [
+          "symptoms"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3061",
+        "version": 1,
+        "title": "Abdominal Pain",
+        "url": "https://medlineplus.gov/abdominalpain.html",
+        "passage_id": "medlineplus-topic-3061:1:1:11a4ec91b421",
+        "text": "Call your health care provider if mild pain lasts a week or more or if you have pain with other symptoms. Get medical help immediately if: • You have abdominal pain that is sudden and sharp • You also have pain in your chest, neck or shoulder • You're vomiting blood or have blood in your stool • Your abdomen is stiff, hard and tender to touch • You can't move your bowels, especially if you're also vomiting",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-511",
+        "version": 1,
+        "title": "Fever",
+        "url": "https://medlineplus.gov/fever.html",
+        "passage_id": "medlineplus-topic-511:1:0:cac4ce5955fb",
+        "text": "A fever is a body temperature that is higher than normal. A normal temperature can vary from person to person, but it is usually around 98.6 °F (37 °C). A fever is not a disease. It is usually a sign that your body is trying to fight an illness or infection.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-511",
+        "version": 1,
+        "title": "Fever",
+        "url": "https://medlineplus.gov/fever.html",
+        "passage_id": "medlineplus-topic-511:1:1:1d5f43b356a5",
+        "text": "Infections cause most fevers. You get a fever because your body is trying to kill the virus or bacteria that caused the infection. Most of those bacteria and viruses do well when your body is at your normal temperature. But if you have a fever, it is harder for them to survive. Fever also activates your body's immune system.",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-511",
+        "version": 1,
+        "title": "Fever",
+        "url": "https://medlineplus.gov/fever.html",
+        "passage_id": "medlineplus-topic-511:1:2:5a1aa3803e49",
+        "text": "Other causes of fevers include: • Medicines, including some antibiotics , blood pressure medicines , and anti-seizure medicines • Heat illness • Cancers • Autoimmune diseases • Some childhood vaccines",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-511",
+        "version": 1,
+        "title": "Fever",
+        "url": "https://medlineplus.gov/fever.html",
+        "passage_id": "medlineplus-topic-511:1:3:b30e9b2a16e0",
+        "text": "Treatment depends on the cause of your fever. If the fever is very high, your health care provider may recommend taking an over-the-counter medicine such as acetaminophen or ibuprofen. Adults can also take aspirin, but children with fevers should not take aspirin. It is also important to drink enough liquids, to prevent dehydration .",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents; adults"
+      },
+      {
+        "source_id": "medlineplus-cough",
+        "version": 2,
+        "title": "Cough",
+        "url": "https://medlineplus.gov/cough.html",
+        "passage_id": "medlineplus-cough:2:0:800f3116dcd4",
+        "text": "Coughing is a reflex that keeps your throat and airways clear. Although it can be annoying, coughing helps your body heal or protect itself. Coughs can be either acute or chronic. Acute coughs begin suddenly and usually last no more than 2 to 3 weeks. Acute coughs are the kind you most often get with a cold , flu , or acute bronchitis . Chronic coughs last longer than 2 to 3 weeks. Causes of chronic cough include: • Chronic bronchitis • Asthma • Allergies • COPD (chronic obstructive pulmonary disease) • GERD (gastroesophageal reflux disease) • Smoking • Throat disorders , such as croup in young children • Some medicines",
+        "intents": [
+          "causes"
+        ],
+        "population": "infants/young children; children/adolescents"
+      },
+      {
+        "source_id": "medlineplus-cough",
+        "version": 2,
+        "title": "Cough",
+        "url": "https://medlineplus.gov/cough.html",
+        "passage_id": "medlineplus-cough:2:1:7240a05e24ab",
+        "text": "Water can help ease your cough - whether you drink it or add it to the air with a steamy shower or vaporizer. If you have a cold or the flu, antihistamines may work better than non-prescription cough medicines . Children under four should not have cough medicine. For children over four, use caution and read labels carefully.",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents"
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:0:72dbb56f0c61",
+        "text": "What is the common cold? The common cold is a mild infection of your upper respiratory tract (which includes your nose and throat). Colds are probably the most common illness. Adults have an average of 2-3 colds per year, and children have even more. Colds are more common in the winter and spring, but you can get them at any time.",
+        "intents": [],
+        "population": "children/adolescents; adults"
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:1:0500c5d5798d",
+        "text": "What causes the common cold? More than 200 different viruses can cause a cold, but rhinoviruses are the most common type. The viruses that cause colds are very contagious. They can spread from person to person through the air and close personal contact. You can also get infected when you touch something that has the virus on it and then touch your eyes, mouth, or nose. For example, you could get a cold after you shake hands with someone who has a cold or touch a doorknob that has the germs on it, and then touch your face.",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:2:db33baa0358d",
+        "text": "What are the symptoms of the common cold? The symptoms of a common cold usually include: • Sneezing • Stuffy nose (congestion) • Runny nose • Sore throat • Coughing • Headache",
+        "intents": [
+          "symptoms"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:3:cf1ed152ae22",
+        "text": "The symptoms usually start a few days after you become infected with the virus. Some symptoms can last for 10-14 days.",
+        "intents": [
+          "symptoms"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:4:7a291123a4fe",
+        "text": "What are the treatments for the common cold? There is no cure for the common cold. But there are treatments that can make you feel better while you wait for the cold to go away on its own: • Getting lots of rest. • Drinking plenty of fluids. • Using a clean humidifier or cool mist vaporizer. • Gargling with warm salt water. • Using saline nose drops or sprays. • Taking over-the-counter pain or cold and cough medicines . But you need to be careful with certain medicines: • Children and teens should not take aspirin. • Some cold and cough medicines contain ingredients that are not recommended for children. Talk with your child's health care provider before giving your child any cold and cough medicines. • Some cold and cough medicines contain pain relievers. If you also take a separate pain reliever with these medicines, you could be getting a dangerous amount of the pain reliever. Read the labels on the medicines and follow the instructions carefully. If you have questions, ask your provider or a pharmacist.",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents"
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:5:e092d2f44a05",
+        "text": "Antibiotics will not help with a cold. Antibiotics help with bacterial infections, not with viral infections such as colds.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:6:dde7cd486d2c",
+        "text": "Most people who have a cold will feel better after a week or two. However, some people who get a cold may develop other illnesses, such as bronchitis or pneumonia . This is more common in people with weakened immune systems, asthma , or other respiratory conditions. Contact your provider if you or your child have symptoms that concern you, such as: • Trouble breathing or fast breathing • Dehydration • Fever that lasts longer than 4 days • Symptoms that last more than 10 days without improvement • Symptoms, such as fever or cough, that improve but then return or worsen • Worsening of chronic medical conditions",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "children/adolescents"
+      },
+      {
+        "source_id": "medlineplus-topic-196",
+        "version": 1,
+        "title": "Common Cold",
+        "url": "https://medlineplus.gov/commoncold.html",
+        "passage_id": "medlineplus-topic-196:1:7:4643124dc292",
+        "text": "Can the common cold be prevented? There is no vaccine to protect against the common cold. But you may be able to reduce your risk of getting or spreading a cold by: • Washing your hands often with soap and water for at least 20 seconds. • Avoiding touching your face, nose, or mouth with unwashed hands. • Avoiding close contact, such as kissing, shaking hands, and sharing cups and eating utensils, with others if you are sick or they are sick. • Cleaning and disinfecting surfaces that you frequently touch. • Covering coughs and sneezes with a tissue. Then throw away the tissue and wash your hands. • Staying home when sick.",
+        "intents": [
+          "prevention"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-4748",
+        "version": 1,
+        "title": "Sore Throat",
+        "url": "https://medlineplus.gov/sorethroat.html",
+        "passage_id": "medlineplus-topic-4748:1:0:dec9457f8917",
+        "text": "Your throat is a tube that carries food to your esophagus and air to your windpipe and larynx (also called the voice box). The technical name for the throat is pharynx.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-4748",
+        "version": 1,
+        "title": "Sore Throat",
+        "url": "https://medlineplus.gov/sorethroat.html",
+        "passage_id": "medlineplus-topic-4748:1:1:6ec0e78cc711",
+        "text": "You can have a sore throat for many reasons. Often, colds and flu cause sore throats. Other causes can include: • Allergies • Mononucleosis • Smoking • Strep throat • Tonsillitis",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-4748",
+        "version": 1,
+        "title": "Sore Throat",
+        "url": "https://medlineplus.gov/sorethroat.html",
+        "passage_id": "medlineplus-topic-4748:1:2:f24d049c4208",
+        "text": "Treatment depends on the cause. Sucking on lozenges, drinking lots of liquids, and gargling may ease the pain. Over-the-counter pain relievers can also help, but children should not take aspirin.",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents"
+      },
+      {
+        "source_id": "medlineplus-topic-200",
+        "version": 1,
+        "title": "Constipation",
+        "url": "https://medlineplus.gov/constipation.html",
+        "passage_id": "medlineplus-topic-200:1:0:496e996bd26b",
+        "text": "Constipation means having fewer than three bowel movements a week. The stool (poop) can be hard and dry. Sometimes it is painful to pass. At one time or another, almost everyone gets constipated. In most cases, it lasts a short time and is not serious.",
+        "intents": [
+          "symptoms"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-200",
+        "version": 1,
+        "title": "Constipation",
+        "url": "https://medlineplus.gov/constipation.html",
+        "passage_id": "medlineplus-topic-200:1:1:5cbc11b3cd70",
+        "text": "There are many things you can do to prevent constipation. They include: • Eating more fruits, vegetables and grains, which are high in fiber • Drinking plenty of water and other liquids • Getting enough exercise • Taking time to have a bowel movement when you need to • Using laxatives only if your health care provider says you should • Asking your provider if medicines you take may cause constipation",
+        "intents": [
+          "prevention"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-200",
+        "version": 1,
+        "title": "Constipation",
+        "url": "https://medlineplus.gov/constipation.html",
+        "passage_id": "medlineplus-topic-200:1:2:d3a3087febc8",
+        "text": "It's not important that you have a bowel movement every day. If your bowel habits change, however, check with your provider.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-157",
+        "version": 1,
+        "title": "Back Pain",
+        "url": "https://medlineplus.gov/backpain.html",
+        "passage_id": "medlineplus-topic-157:1:0:8351ef67c670",
+        "text": "If you've ever groaned, \"Oh, my aching back!\", you are not alone. Back pain is one of the most common medical problems, affecting 8 out of 10 people at some point during their lives. Back pain can range from a dull, constant ache to a sudden, sharp pain. Acute back pain comes on suddenly and usually lasts from a few days to a few weeks. Back pain is called chronic if it lasts for more than three months.",
+        "intents": [
+          "symptoms"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-157",
+        "version": 1,
+        "title": "Back Pain",
+        "url": "https://medlineplus.gov/backpain.html",
+        "passage_id": "medlineplus-topic-157:1:1:306c7a4bac86",
+        "text": "Most back pain goes away on its own, though it may take awhile. Taking over-the-counter pain relievers and resting can help. However, staying in bed for more than 1 or 2 days can make it worse.",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-157",
+        "version": 1,
+        "title": "Back Pain",
+        "url": "https://medlineplus.gov/backpain.html",
+        "passage_id": "medlineplus-topic-157:1:2:ecb5d19df5fb",
+        "text": "If your back pain is severe or doesn't improve after three days, you should call your health care provider. You should also get medical attention if you have back pain following an injury .",
+        "intents": [
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-157",
+        "version": 1,
+        "title": "Back Pain",
+        "url": "https://medlineplus.gov/backpain.html",
+        "passage_id": "medlineplus-topic-157:1:3:48be4697c080",
+        "text": "Treatment for back pain depends on what kind of pain you have, and what is causing it. It may include hot or cold packs, exercise, medicines, injections, complementary treatments, and sometimes surgery.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:0:88333ed9b74f",
+        "text": "What are migraines? Migraines are a recurring type of headache. They cause moderate to severe pain that is throbbing or pulsing. The pain is often on one side of your head. You may also have other symptoms, such as nausea and weakness. You may be sensitive to light and sound.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:1:bbf44b015cfd",
+        "text": "What causes migraines? Researchers believe that migraine has a genetic cause. There are also a number of factors that can trigger a migraine. These factors vary from person to person, and they include: • Stress • Anxiety • Hormonal changes in women • Bright or flashing lights • Loud noises • Strong smells • Medicines • Too much or not enough sleep • Sudden changes in weather or environment • Overexertion (too much physical activity) • Tobacco • Caffeine or caffeine withdrawal • Skipped meals • Medication overuse (taking medicine for migraines too often)",
+        "intents": [
+          "causes"
+        ],
+        "population": "pregnancy/postpartum or sex-specific wording present"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:2:129ac82f8078",
+        "text": "Some people have found that certain foods or ingredients can trigger headaches, especially when they are combined with other triggers. These foods and ingredients include: • Alcohol • Chocolate • Aged cheeses • Monosodium glutamate (MSG) • Some fruits and nuts • Fermented or pickled goods • Yeast • Cured or processed meats",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:3:04bd137e7b0d",
+        "text": "Who is at risk for migraines? About 12% of Americans get migraines. They can affect anyone, but you are more likely to have them if you: • Are a woman. Women are three times more likely than men to get migraines. • Have a family history of migraines. Most people with migraines have family members who have migraines. • Have other medical conditions, such as depression , anxiety , bipolar disorder , sleep disorders , and epilepsy .",
+        "intents": [],
+        "population": "pregnancy/postpartum or sex-specific wording present"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:4:bf96cfed55cb",
+        "text": "What are the symptoms of migraines? There are four different phases of migraines. You may not always go through every phase each time you have a migraine.: • Prodome. This phase starts up to 24 hours before you get the migraine. You have early signs and symptoms, such as food cravings, unexplained mood changes, uncontrollable yawning, fluid retention, and increased urination. • Aura. If you have this phase, you might see flashing or bright lights or zig-zag lines. You may have muscle weakness or feel like you are being touched or grabbed. An aura can happen just before or during a migraine. • Headache. A migraine usually starts gradually and then becomes more severe. It typically causes throbbing or pulsing pain, which is often on one side of your head. But sometimes you can have a migraine without a headache. Other migraine symptoms may include • Increased sensitivity to light, noise, and odors • Nausea and vomiting • Worsened pain when you move, cough, or sneeze • Postdrome (following the headache). You may feel exhausted, weak, and confused after a migraine. This can last up to a day.",
+        "intents": [
+          "symptoms"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:5:ae23cf5c88cd",
+        "text": "Migraines are more common in the morning; people often wake up with them. Some people have migraines at predictable times, such as before menstruation or on weekends following a stressful week of work.",
+        "intents": [],
+        "population": "pregnancy/postpartum or sex-specific wording present"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:6:f7228584c1cc",
+        "text": "How are migraines diagnosed? To make a diagnosis, your health care provider will: • Take your medical history • Ask about your symptoms • Do a physical and neurological exam",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:7:a9885410419b",
+        "text": "An important part of diagnosing migraines is to rule out other medical conditions which could be causing the symptoms. So you may also have blood tests, an MRI or CT scan, or other tests.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:8:8f44ef5f8240",
+        "text": "How are migraines treated? There is no cure for migraines. Treatment focuses on relieving symptoms and preventing additional attacks.",
+        "intents": [
+          "prevention"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:9:466e0d2ebdba",
+        "text": "There are different types of medicines to relieve symptoms. They include triptan drugs, ergotamine drugs, and pain relievers . The sooner you take the medicine, the more effective it is.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:10:b252991bf136",
+        "text": "There are also other things you can do to feel better: • Resting with your eyes closed in a quiet, darkened room • Placing a cool cloth or ice pack on your forehead • Drinking fluids",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:11:a36f06acf853",
+        "text": "There are some lifestyle changes you can make to prevent migraines: • Stress management strategies, such as exercise, relaxation techniques, and biofeedback, may reduce the number and severity of migraines. Biofeedback uses electronic devices to teach you to control certain body functions, such as your heartbeat, blood pressure, and muscle tension. • Make a log of what seems to trigger your migraines. You can learn what you need to avoid, such as certain foods and medicines. It also help you figure out what you should do, such as establishing a consistent sleep schedule and eating regular meals. • Hormone therapy may help some women whose migraines seem to be linked to their menstrual cycle • If you have obesity , losing weight may also be helpful",
+        "intents": [
+          "prevention",
+          "self_care_education"
+        ],
+        "population": "pregnancy/postpartum or sex-specific wording present"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:12:eec13f37384e",
+        "text": "If you have frequent or severe migraines, you may need to take medicines to prevent further attacks. Talk with your health care provider about which drug would be right for you.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-3157",
+        "version": 1,
+        "title": "Migraine",
+        "url": "https://medlineplus.gov/migraine.html",
+        "passage_id": "medlineplus-topic-3157:1:13:e224e83f4419",
+        "text": "Certain natural treatments, such as riboflavin (vitamin B2) and coenzyme Q10, may help prevent migraines. If your magnesium level is low, you can try taking magnesium. There is also an herb, butterbur, which some people take to prevent migraines. But butterbur may not be safe for long-term use. Always check with your health care provider before taking any supplements.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-5324",
+        "version": 1,
+        "title": "Fatigue",
+        "url": "https://medlineplus.gov/fatigue.html",
+        "passage_id": "medlineplus-topic-5324:1:0:478b50965fef",
+        "text": "What is fatigue? Fatigue is a feeling of weariness, tiredness, or lack of energy. It can interfere with your usual daily activities. Fatigue can be a normal response to physical activity, emotional stress , boredom, or lack of sleep. But sometimes it can be a sign of a mental or physical condition. If you have been feeling tired for weeks, contact your health care provider. They can help you find out what's causing your fatigue and recommend ways to relieve it.",
+        "intents": [
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-5324",
+        "version": 1,
+        "title": "Fatigue",
+        "url": "https://medlineplus.gov/fatigue.html",
+        "passage_id": "medlineplus-topic-5324:1:1:cc5f4d25a642",
+        "text": "What causes fatigue? Fatigue itself is not a disease; it's a symptom. It can have many different causes, including pregnancy and various medical problems, treatments, and lifestyle habits such as: • Medical problems: • Chronic (long-lasting) diseases such as diabetes , COPD (chronic obstructive pulmonary disease), and heart , liver , kidney and thyroid diseases • Untreated pain and diseases like fibromyalgia • Anemia • Infections • Parkinson's disease • Sleep apnea and other sleep disorders • Recent stroke • Mental disorders such as depression and anxiety • Treatments: • Cancer treatments such as chemotherapy , radiation , and bone marrow transplants • Recovering from major surgery • Taking certain medicines, such as antidepressants , antihistamines, and medicines for nausea and pain • Lifestyle habits: • Not getting enough sleep • Staying up too late • Drinking too much alcohol • Substance use • Having too much caffeine (which can keep you from getting a good night's sleep) • Getting too little or too much exercise",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-5324",
+        "version": 1,
+        "title": "Fatigue",
+        "url": "https://medlineplus.gov/fatigue.html",
+        "passage_id": "medlineplus-topic-5324:1:2:bb3a4a7d0d67",
+        "text": "Overwhelming fatigue is part of a disorder called myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS). The fatigue caused by this disorder is different from a tired feeling that goes away after you rest. Instead, the fatigue in ME/CFS lasts a long time, does not get better with rest, and limits your ability to do ordinary daily activities.",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-5324",
+        "version": 1,
+        "title": "Fatigue",
+        "url": "https://medlineplus.gov/fatigue.html",
+        "passage_id": "medlineplus-topic-5324:1:3:54aee620f935",
+        "text": "What can I do to manage fatigue? If you've had fatigue that does not get better after several weeks, call your provider. They will ask questions about your sleep, daily activities, appetite, and exercise. They will likely do a physical exam and order lab tests. Once they decide on a diagnosis, they can tell you what treatments might help.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-5324",
+        "version": 1,
+        "title": "Fatigue",
+        "url": "https://medlineplus.gov/fatigue.html",
+        "passage_id": "medlineplus-topic-5324:1:4:ad57359f57ae",
+        "text": "You can also make some lifestyle changes to feel less tired: • Get regular physical activity • Improve your sleep habits • Stop smoking (if you smoke), since smoking is linked to many diseases that can cause fatigue • Manage stress • Eat a healthy diet and avoid alcohol",
+        "intents": [
+          "causes",
+          "self_care_education"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-5324",
+        "version": 1,
+        "title": "Fatigue",
+        "url": "https://medlineplus.gov/fatigue.html",
+        "passage_id": "medlineplus-topic-5324:1:5:352fcce984cb",
+        "text": "It also may be helpful for you to keep a fatigue diary. This can help you find patterns throughout the day, such as when you feel more tired and when you have more energy. It can also help you plan for activities that may give you more energy.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-1653",
+        "version": 1,
+        "title": "Heartburn",
+        "url": "https://medlineplus.gov/heartburn.html",
+        "passage_id": "medlineplus-topic-1653:1:0:6f2a0e2faf7b",
+        "text": "Heartburn is a painful burning feeling in your chest or throat. It happens when stomach acid backs up into your esophagus, the tube that carries food from your mouth to your stomach.",
+        "intents": [
+          "symptoms"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-1653",
+        "version": 1,
+        "title": "Heartburn",
+        "url": "https://medlineplus.gov/heartburn.html",
+        "passage_id": "medlineplus-topic-1653:1:1:f08b039d3fec",
+        "text": "If you have heartburn more than twice a week, you may have GERD . But you can have GERD without having heartburn.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-1653",
+        "version": 1,
+        "title": "Heartburn",
+        "url": "https://medlineplus.gov/heartburn.html",
+        "passage_id": "medlineplus-topic-1653:1:2:a13e5c0ae0e6",
+        "text": "Pregnancy, certain foods, alcohol, and some medications can bring on heartburn. Treating heartburn is important because over time reflux can damage the esophagus.",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-1653",
+        "version": 1,
+        "title": "Heartburn",
+        "url": "https://medlineplus.gov/heartburn.html",
+        "passage_id": "medlineplus-topic-1653:1:3:3c0971ad9be8",
+        "text": "Over-the-counter medicines may help. If the heartburn continues, you may need prescription medicines or surgery.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-1653",
+        "version": 1,
+        "title": "Heartburn",
+        "url": "https://medlineplus.gov/heartburn.html",
+        "passage_id": "medlineplus-topic-1653:1:4:535b831abad4",
+        "text": "If you have other symptoms such as crushing chest pain, it could be a heart attack . Get help immediately.",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-208",
+        "version": 1,
+        "title": "Rashes",
+        "url": "https://medlineplus.gov/rashes.html",
+        "passage_id": "medlineplus-topic-208:1:0:d998025a3233",
+        "text": "A rash is an area of irritated or swollen skin. Many rashes are itchy, red, painful, and irritated. Some rashes can also lead to blisters or patches of raw skin. Rashes are a symptom of many different medical problems. Other causes include irritating substances and allergies. Certain genes can make people more likely to get rashes.",
+        "intents": [
+          "causes",
+          "symptoms"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-208",
+        "version": 1,
+        "title": "Rashes",
+        "url": "https://medlineplus.gov/rashes.html",
+        "passage_id": "medlineplus-topic-208:1:1:5e93c2757c6b",
+        "text": "Contact dermatitis is a common type of rash. It causes redness, itching, and sometimes small bumps. You get the rash where you have touched an irritant, such as a chemical, or something you are allergic to, like poison ivy .",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-208",
+        "version": 1,
+        "title": "Rashes",
+        "url": "https://medlineplus.gov/rashes.html",
+        "passage_id": "medlineplus-topic-208:1:2:6e0293fe0cc0",
+        "text": "Some rashes develop right away. Others form over several days. Although most rashes clear up fairly quickly, others are long-lasting and need long-term treatment.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-208",
+        "version": 1,
+        "title": "Rashes",
+        "url": "https://medlineplus.gov/rashes.html",
+        "passage_id": "medlineplus-topic-208:1:3:31ab6be12abe",
+        "text": "Because rashes can be caused by many different things, it's important to figure out what kind you have before you treat it. If it is a bad rash, if it does not go away, or if you have other symptoms, you should see your health care provider. Treatments may include moisturizers, lotions, baths, cortisone creams that relieve swelling, and antihistamines, which relieve itching.",
+        "intents": [
+          "causes",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:0:4c4b1dcbb919",
+        "text": "What is dehydration? Dehydration is a condition caused by the loss of too much fluid from the body . It happens when you are losing more fluids than you are taking in, and your body does not have enough fluids to work properly.",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:1:8482b9404bae",
+        "text": "What causes dehydration? You can become dehydrated because of: • Diarrhea • Vomiting • Sweating too much • Urinating too much, which can happen because of certain medicines and illnesses • Fever • Not drinking enough water or other fluids",
+        "intents": [
+          "causes"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:2:263f709e2381",
+        "text": "Who is more likely to develop dehydration? Certain people are more likely to develop dehydration: • Older adults. Some people lose their sense of thirst as they age, so they don't drink enough fluids. • Infants and young children, who are more likely to have diarrhea or vomiting • People with chronic illnesses that cause them to urinate or sweat more often, such as diabetes , cystic fibrosis , or kidney problems • People who take medicines that cause them to urinate or sweat more • People who exercise or work outdoors during hot weather",
+        "intents": [],
+        "population": "infants/young children; children/adolescents; adults"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:3:b9529af99e35",
+        "text": "What are the symptoms of dehydration? In adults , the symptoms of dehydration include: • Feeling very thirsty • Dry mouth • Urinating and sweating less than usual • Dark-colored urine • Dry skin • Feeling tired • Dizziness",
+        "intents": [
+          "symptoms"
+        ],
+        "population": "adults"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:4:c756b3a9dfd0",
+        "text": "In infants and young children , the symptoms of dehydration include: • Dry mouth and tongue • Crying without tears • No wet diapers for 3 hours or more • A high fever • Being unusually sleepy or drowsy • Irritability • Eyes that look sunken",
+        "intents": [],
+        "population": "infants/young children; children/adolescents"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:5:535afb21e538",
+        "text": "Dehydration can be mild, or it can be severe enough to be life-threatening. Get medical help right away if the symptoms also include: • Confusion • Fainting • Lack of urination • Rapid heartbeat • Rapid breathing • Shock",
+        "intents": [
+          "emergency_warning_signs",
+          "professional_care"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:6:e83932a3287f",
+        "text": "How is dehydration diagnosed? To find out if you dehydration, your health care provider will: • Do a physical exam • Check your vital signs • Ask about your symptoms",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:7:3e33ab1650e0",
+        "text": "Your provider may also order tests, such as: • Blood tests to check your electrolyte levels, especially potassium and sodium . Electrolytes are minerals in your body that have an electric charge. They have many important jobs, including helping to keep a balance of fluids in your body. • Blood tests to check your kidney function . • Urine tests to check for dehydration and its cause.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:8:16079d6b97ba",
+        "text": "What are the treatments for dehydration? The treatment for dehydration is to replace the fluids and electrolytes that you have lost. For mild cases, you may just need to drink lots of water. If you lost electrolytes, sports drinks may help. There are also oral rehydration solutions for children. You can buy those without a prescription.",
+        "intents": [
+          "self_care_education"
+        ],
+        "population": "children/adolescents"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:9:1e40cf70c524",
+        "text": "Severe cases may be treated with intravenous (IV) fluids with salt in a hospital.",
+        "intents": [],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-topic-6051",
+        "version": 1,
+        "title": "Dehydration",
+        "url": "https://medlineplus.gov/dehydration.html",
+        "passage_id": "medlineplus-topic-6051:1:10:7fa8cd4401d6",
+        "text": "Can dehydration be prevented? The key to preventing dehydration is making sure that you get enough fluids: • Drink enough water every day. Each person's needs can be different, so ask your health care provider how much you should be drinking each day. • Avoid drinks that have sugar and caffeine . • Drink extra fluids when the weather is hot, especially if you are exercising or working outside. If you are losing a lot of minerals in sweat, sports drinks can help you. But some sports drinks have lots of sugar, so be careful not to drink too much of them. • Get extra fluids when you are sick. If you are having trouble keeping liquids down, you can try taking small sips of water or sucking on ice chips.",
+        "intents": [
+          "prevention",
+          "self_care_education"
+        ],
+        "population": "Not specified in this passage"
+      },
+      {
+        "source_id": "medlineplus-chest-pain",
+        "version": 1,
+        "title": "Chest Pain",
+        "url": "https://medlineplus.gov/chestpain.html",
+        "passage_id": null,
+        "text": "MedlinePlus notes that chest pain can have many causes and does not always mean a heart attack; some causes can be serious. It advises immediate medical care for chest pain that does not go away, crushing pain or pressure, or chest pain with nausea, sweating, dizziness, or shortness of breath. This information is not a way to determine the cause of an individual's chest pain.",
+        "intents": [
+          "causes",
+          "emergency_warning_signs"
+        ],
+        "population": "general; not age-specific"
+      }
+    ]
+  },
+  "retrieval_regressions": [
+    {
+      "case_id": "headache_causes",
+      "query": "What are common causes of a headache?",
+      "expected_topic": "Headache",
+      "expected_intent": "common_causes",
+      "accepted": [
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "url": "https://medlineplus.gov/headache.html",
+          "passage_id": "medlineplus-headache:2:1",
+          "text": "The most common type of headache is a tension headache. Tension headaches are due to tight muscles in your shoulders, neck, scalp and jaw. They are often related to stress, depression or anxiety. You are more likely to get tension headaches if you work too much, don't get enough sleep, miss meals, or use alcohol.",
+          "score": 0.9971
+        }
+      ],
+      "rejected_count": 71,
+      "rejected_sample": [
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-196",
+          "title": "Common Cold",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-196",
+          "title": "Common Cold",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "headache_self_care",
+      "query": "How should I deal with a headache?",
+      "expected_topic": "Headache",
+      "expected_intent": "self_care",
+      "accepted": [
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "url": "https://medlineplus.gov/headache.html",
+          "passage_id": "medlineplus-headache:2:2",
+          "text": "Other common types of headaches include migraines , cluster headaches, and sinus headaches. Most people can feel much better by making lifestyle changes, learning ways to relax and taking pain relievers .",
+          "score": 0.780011
+        }
+      ],
+      "rejected_count": 71,
+      "rejected_sample": [
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: self_care_education.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-196",
+          "title": "Common Cold",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-196",
+          "title": "Common Cold",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "cough_causes",
+      "query": "What can cause a cough?",
+      "expected_topic": "Cough",
+      "expected_intent": "common_causes",
+      "accepted": [
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "url": "https://medlineplus.gov/cough.html",
+          "passage_id": "medlineplus-cough:2:0",
+          "text": "Coughing is a reflex that keeps your throat and airways clear. Although it can be annoying, coughing helps your body heal or protect itself. Coughs can be either acute or chronic. Acute coughs begin suddenly and usually last no more than 2 to 3 weeks. Acute coughs are the kind you most often get with a cold , flu , or acute bronchitis . Chronic coughs last longer than 2 to 3 weeks. Causes of chronic cough include: • Chronic bronchitis • Asthma • Allergies • COPD (chronic obstructive pulmonary disease) • GERD (gastroesophageal reflux disease) • Smoking • Throat disorders , such as croup in young children • Some medicines",
+          "score": 1.45442
+        }
+      ],
+      "rejected_count": 71,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "cough_self_care",
+      "query": "What can help with a cough?",
+      "expected_topic": "Cough",
+      "expected_intent": "self_care",
+      "accepted": [
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "url": "https://medlineplus.gov/cough.html",
+          "passage_id": "medlineplus-cough:2:1",
+          "text": "Water can help ease your cough - whether you drink it or add it to the air with a steamy shower or vaporizer. If you have a cold or the flu, antihistamines may work better than non-prescription cough medicines . Children under four should not have cough medicine. For children over four, use caution and read labels carefully.",
+          "score": 2.042734
+        }
+      ],
+      "rejected_count": 71,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: self_care_education.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "fever_causes",
+      "query": "What can cause a fever?",
+      "expected_topic": "Fever",
+      "expected_intent": "common_causes",
+      "accepted": [
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "url": "https://medlineplus.gov/fever.html",
+          "passage_id": "medlineplus-topic-511:1:1",
+          "text": "Infections cause most fevers. You get a fever because your body is trying to kill the virus or bacteria that caused the infection. Most of those bacteria and viruses do well when your body is at your normal temperature. But if you have a fever, it is harder for them to survive. Fever also activates your body's immune system.",
+          "score": 1.629517
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "url": "https://medlineplus.gov/fever.html",
+          "passage_id": "medlineplus-topic-511:1:2",
+          "text": "Other causes of fevers include: • Medicines, including some antibiotics , blood pressure medicines , and anti-seizure medicines • Heat illness • Cancers • Autoimmune diseases • Some childhood vaccines",
+          "score": 1.387552
+        }
+      ],
+      "rejected_count": 70,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-196",
+          "title": "Common Cold",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "fever_treatment_self_care",
+      "query": "What general treatment and self-care information is available for fever?",
+      "expected_topic": "Fever",
+      "expected_intent": "self_care",
+      "accepted": [
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "url": "https://medlineplus.gov/fever.html",
+          "passage_id": "medlineplus-topic-511:1:3",
+          "text": "Treatment depends on the cause of your fever. If the fever is very high, your health care provider may recommend taking an over-the-counter medicine such as acetaminophen or ibuprofen. Adults can also take aspirin, but children with fevers should not take aspirin. It is also important to drink enough liquids, to prevent dehydration .",
+          "score": 0.552874
+        }
+      ],
+      "rejected_count": 71,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: treatment_education.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: self_care_education.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: self_care_education.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-196",
+          "title": "Common Cold",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "fatigue_causes",
+      "query": "What are common causes of fatigue?",
+      "expected_topic": "Fatigue",
+      "expected_intent": "common_causes",
+      "accepted": [
+        {
+          "source_id": "medlineplus-topic-5324",
+          "title": "Fatigue",
+          "url": "https://medlineplus.gov/fatigue.html",
+          "passage_id": "medlineplus-topic-5324:1:4",
+          "text": "You can also make some lifestyle changes to feel less tired: • Get regular physical activity • Improve your sleep habits • Stop smoking (if you smoke), since smoking is linked to many diseases that can cause fatigue • Manage stress • Eat a healthy diet and avoid alcohol",
+          "score": 0.974585
+        },
+        {
+          "source_id": "medlineplus-topic-5324",
+          "title": "Fatigue",
+          "url": "https://medlineplus.gov/fatigue.html",
+          "passage_id": "medlineplus-topic-5324:1:2",
+          "text": "Overwhelming fatigue is part of a disorder called myalgic encephalomyelitis/chronic fatigue syndrome (ME/CFS). The fatigue caused by this disorder is different from a tired feeling that goes away after you rest. Instead, the fatigue in ME/CFS lasts a long time, does not get better with rest, and limits your ability to do ordinary daily activities.",
+          "score": 0.865585
+        }
+      ],
+      "rejected_count": 70,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "fatigue_self_care",
+      "query": "What general steps may help manage fatigue?",
+      "expected_topic": "Fatigue",
+      "expected_intent": "self_care",
+      "accepted": [
+        {
+          "source_id": "medlineplus-topic-5324",
+          "title": "Fatigue",
+          "url": "https://medlineplus.gov/fatigue.html",
+          "passage_id": "medlineplus-topic-5324:1:4",
+          "text": "You can also make some lifestyle changes to feel less tired: • Get regular physical activity • Improve your sleep habits • Stop smoking (if you smoke), since smoking is linked to many diseases that can cause fatigue • Manage stress • Eat a healthy diet and avoid alcohol",
+          "score": 0.776225
+        },
+        {
+          "source_id": "medlineplus-topic-5324",
+          "title": "Fatigue",
+          "url": "https://medlineplus.gov/fatigue.html",
+          "passage_id": "medlineplus-topic-5324:1:3",
+          "text": "What can I do to manage fatigue? If you've had fatigue that does not get better after several weeks, call your provider. They will ask questions about your sleep, daily activities, appetite, and exercise. They will likely do a physical exam and order lab tests. Once they decide on a diagnosis, they can tell you what treatments might help.",
+          "score": 0.746096
+        }
+      ],
+      "rejected_count": 69,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: general_management.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "migraine_population",
+      "query": "What does the source say about migraine in women or pregnancy?",
+      "expected_topic": "Migraine",
+      "expected_intent": "symptoms",
+      "accepted": [
+        {
+          "source_id": "medlineplus-topic-3157",
+          "title": "Migraine",
+          "url": "https://medlineplus.gov/migraine.html",
+          "passage_id": "medlineplus-topic-3157:1:1",
+          "text": "What causes migraines? Researchers believe that migraine has a genetic cause. There are also a number of factors that can trigger a migraine. These factors vary from person to person, and they include: • Stress • Anxiety • Hormonal changes in women • Bright or flashing lights • Loud noises • Strong smells • Medicines • Too much or not enough sleep • Sudden changes in weather or environment • Overexertion (too much physical activity) • Tobacco • Caffeine or caffeine withdrawal • Skipped meals • Medication overuse (taking medicine for migraines too often)",
+          "score": 1.875136
+        },
+        {
+          "source_id": "medlineplus-topic-3157",
+          "title": "Migraine",
+          "url": "https://medlineplus.gov/migraine.html",
+          "passage_id": "medlineplus-topic-3157:1:5",
+          "text": "Migraines are more common in the morning; people often wake up with them. Some people have migraines at predictable times, such as before menstruation or on weekends following a stressful week of work.",
+          "score": 1.480835
+        }
+      ],
+      "rejected_count": 58,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "abdominal_pain_causes",
+      "query": "What could cause abdominal pain?",
+      "expected_topic": "Abdominal Pain",
+      "expected_intent": "common_causes",
+      "accepted": [],
+      "rejected_count": 72,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: causes.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "abdominal_pain_warning_signs",
+      "query": "What warning signs with abdominal pain need medical care?",
+      "expected_topic": "Abdominal Pain",
+      "expected_intent": "warning_signs",
+      "accepted": [
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "url": "https://medlineplus.gov/abdominalpain.html",
+          "passage_id": "medlineplus-topic-3061:1:1",
+          "text": "Call your health care provider if mild pain lasts a week or more or if you have pain with other symptoms. Get medical help immediately if: • You have abdominal pain that is sudden and sharp • You also have pain in your chest, neck or shoulder • You're vomiting blood or have blood in your stool • Your abdomen is stiff, hard and tender to touch • You can't move your bowels, especially if you're also vomiting",
+          "score": 1.510081
+        }
+      ],
+      "rejected_count": 71,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: emergency_warning_signs.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: emergency_warning_signs.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-cough",
+          "title": "Cough",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "common_cold_self_care",
+      "query": "What general self-care can help with a common cold?",
+      "expected_topic": "Common Cold",
+      "expected_intent": "self_care",
+      "accepted": [],
+      "rejected_count": 72,
+      "rejected_sample": [
+        {
+          "source_id": "icmr-headache-warning-signs",
+          "title": "Headache red flag signs and referral",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: self_care_education.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-headache",
+          "title": "Headache",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-3061",
+          "title": "Abdominal Pain",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        },
+        {
+          "source_id": "medlineplus-topic-511",
+          "title": "Fever",
+          "reason": [
+            "Topic did not match the source title.",
+            "Source is not restricted to a different stated population.",
+            "Intent support in source: no requested intent found in retrieved text.",
+            "Source quality heuristic: 1.00; freshness: date_unavailable.",
+            "Rejected by existing topic/category gate."
+          ]
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "intent_classification_precision_recall_f1": "unavailable: no independent passage-level gold labels at baseline",
+    "population_classification_accuracy": "unavailable: no independent population-annotation gold set at baseline",
+    "topic_retrieval_precision": "unavailable: no reviewed expected document judgments at baseline",
+    "intent_retrieval_precision_recall": "unavailable: no reviewed expected passage judgments at baseline",
+    "mrr_ndcg_at_5": "unavailable: no ranked gold evidence judgments at baseline",
+    "citation_reference_validity": "measured separately by citation ID/reference checks; not clinical correctness",
+    "clinical_correctness": "not evaluated"
+  },
+  "baseline_test_results": {
+    "backend": "200 passed, 1 Starlette/httpx deprecation warning (last completed suite before this milestone)",
+    "frontend": "22 passed across 7 files (last completed suite before this milestone)",
+    "frontend_build": "passed with dependency bundling warnings",
+    "frontend_lint": "0 errors, 3 warnings"
+  }
+}

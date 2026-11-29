@@ -1,0 +1,12 @@
+{
+  "source_page": "https://medlineplus.gov/xml.html",
+  "source_url": "https://medlineplus.gov/xml/mplus_topics_compressed_2026-11-28.zip",
+  "dataset_date": "2026-11-28",
+  "retrieved_at": "2026-11-28T21:19:49.683756+00:00",
+  "file": "mplus_topics_compressed_2026-11-28.zip",
+  "bytes": 4784493,
+  "sha256": "305fc7fd2fdf361e874d0fb25f0dedaf465819a153513b4197d221834ac91061",
+  "format": "official MedlinePlus compressed Health Topic XML ZIP",
+  "publisher": "U.S. National Library of Medicine / MedlinePlus",
+  "reuse_basis": "MedlinePlus permits use of health-topic summaries with MedlinePlus attribution; third-party linked materials are excluded."
+}

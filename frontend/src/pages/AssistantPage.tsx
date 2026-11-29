@@ -45,7 +45,10 @@ function AssistantAnswerMessage({
       {response.sections?.length ? response.sections.map((section) => (
         <section className={`assistant-evidence-section${section.key === "warning_signs" ? " warning" : ""}`} key={section.key}>
           <h3>{section.title}</h3>
-          <ul>{section.statements.map((statement) => <li key={statement.id}>{statement.text}</li>)}</ul>
+          <ul>{section.statements.map((statement) => <li key={statement.id}>
+            {statement.text}
+            {!!statement.source_passage_ids?.length && <small className="passage-reference">Evidence passage: {statement.source_passage_ids.join(", ")}</small>}
+          </li>)}</ul>
           {section.statements.some((statement) => statement.validation_note) && <details><summary>Evidence and validation notes</summary><ul>{section.statements.map((statement) => <li key={`${statement.id}-note`}>{statement.validation_note}</li>)}</ul></details>}
         </section>
       )) : <>
@@ -60,14 +63,17 @@ function AssistantAnswerMessage({
           <strong><BookOpenText size={16} /> References used</strong>
           {response.sources.some((source) => source.provider === "MedlinePlus Web Service") && <small>Source material is attributed to MedlinePlus. HealthWise AI is not endorsed by MedlinePlus or the National Library of Medicine.</small>}
           {response.sources.map((source, index) => (
-            <a key={source.id} href={source.url} target="_blank" rel="noreferrer">
-              <span className="citation-number">{index + 1}</span>
-              <span><b>{source.title}</b><small>Source: {source.source}, {source.publisher || "publisher not specified"}{source.updated_date ? ` · Updated ${source.updated_date}` : ""}</small>{source.description && <small>{source.description}</small>}<small>{source.retrieved_at ? `Retrieved ${new Date(source.retrieved_at).toLocaleString()}` : "Retrieval date unavailable"}{source.from_cache ? " · Cached; not freshly retrieved" : ""}</small></span>
-            </a>
+            <div className="citation-item" key={source.id}>
+              <a href={source.url} target="_blank" rel="noreferrer">
+                <span className="citation-number">{index + 1}</span>
+                <span><b>{source.title}</b><small>Source: {source.source}, {source.publisher || "publisher not specified"}{source.updated_date ? ` · Updated ${source.updated_date}` : ""}</small>{source.description && <small>{source.description}</small>}<small>{source.retrieved_at ? `Retrieved ${new Date(source.retrieved_at).toLocaleString()}` : "Retrieval date unavailable"}{source.from_cache ? " · Cached; not freshly retrieved" : ""}</small></span>
+              </a>
+              {!!source.passages?.length && <div className="citation-passages">{source.passages.map((passage) => <details key={passage.id}><summary>Evidence passage {passage.id}</summary><p>{passage.excerpt}</p></details>)}</div>}
+            </div>
           ))}
         </div>
       )}
-      {response.retrieval_status === "no_relevant_source" && <p className="assistant-explanation">The local knowledge base does not contain a sufficiently relevant source for this topic. Try a more specific question or ask about cough, headache, or chest pain.</p>}
+      {response.retrieval_status === "no_relevant_source" && <p className="assistant-explanation">The available approved sources do not contain sufficiently relevant information for this question. You can search the Knowledge Center or contact a qualified healthcare professional for personal concerns.</p>}
       <div className="assistant-boundary-grid">
         {response.limitations && <div><strong>Limitations</strong><p>{response.limitations}</p></div>}
         {response.professional_care && <div><strong>When to seek care</strong><p>{response.professional_care}</p></div>}
@@ -85,6 +91,7 @@ function AssistantAnswerMessage({
 }
 
 export default function AssistantPage() {
+  const requestedConversationId = new URLSearchParams(window.location.search).get("conversation");
   const [question, setQuestion] = useState("");
   const [conversationId, setConversationId] = useState(() => localStorage.getItem(ACTIVE_CONVERSATION_KEY));
   const [messages, setMessages] = useState<AssistantChatMessage[]>([]);
@@ -107,7 +114,7 @@ export default function AssistantPage() {
 
   useEffect(() => {
     void loadHistory();
-    const savedId = localStorage.getItem(ACTIVE_CONVERSATION_KEY);
+    const savedId = requestedConversationId || localStorage.getItem(ACTIVE_CONVERSATION_KEY);
     if (savedId) {
       void assistantApi.getConversation(savedId).then((conversation) => {
         setConversationId(conversation.id);
@@ -117,7 +124,7 @@ export default function AssistantPage() {
         setConversationId(null);
       });
     }
-  }, [loadHistory]);
+  }, [loadHistory, requestedConversationId]);
 
   async function ask(event: FormEvent) {
     event.preventDefault();

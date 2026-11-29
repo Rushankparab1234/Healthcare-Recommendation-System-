@@ -10,12 +10,13 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
-import { api } from "../api";
+import { api, assistantApi } from "../api";
 import { ErrorAlert } from "../components/UiPrimitives";
 import type {
   DashboardData,
   InteractionRecord,
   PaginatedResponse,
+  AssistantConversation,
   UserPreferences,
 } from "../types";
 
@@ -27,6 +28,7 @@ export default function DashboardPage() {
   const [data, setData] = useState<DashboardData | null>(null);
   const [preferences, setPreferences] = useState<UserPreferences | null>(null);
   const [recentViews, setRecentViews] = useState<InteractionRecord[]>([]);
+  const [recentAssistantConversations, setRecentAssistantConversations] = useState<AssistantConversation[]>([]);
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
 
@@ -69,6 +71,12 @@ export default function DashboardPage() {
           }
           setRecentViews(unique);
         }
+      })
+      .catch(() => undefined);
+
+    assistantApi.history({ page_size: 5 })
+      .then((response) => {
+        if (active) setRecentAssistantConversations(response.items);
       })
       .catch(() => undefined);
 
@@ -318,6 +326,27 @@ export default function DashboardPage() {
               )}
             </section>
           </div>
+
+          <section className="panel">
+            <div className="panel-heading">
+              <h2>Recent assistant conversations</h2>
+              <Link to="/assistant">Open health assistant</Link>
+            </div>
+            {recentAssistantConversations.length ? (
+              <ul className="activity-list">
+                {recentAssistantConversations.map((conversation) => (
+                  <li key={conversation.id}>
+                    <Link to={`/assistant?conversation=${encodeURIComponent(conversation.id)}`}>
+                      <strong>{conversation.title || conversation.question}</strong>
+                    </Link>
+                    <span>{conversation.turn_count ?? 1} turns · {formatDate(conversation.updated_at ?? conversation.created_at)}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="muted">No assistant conversations yet. Ask a general health education question to start one.</p>
+            )}
+          </section>
 
           <section className="panel profile-progress">
             <div>

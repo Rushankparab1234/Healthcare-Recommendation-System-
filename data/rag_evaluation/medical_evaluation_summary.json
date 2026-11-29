@@ -1,0 +1,216 @@
+{
+  "evaluation_version": "medical-routing-1.0.0",
+  "synthetic": true,
+  "clinical_validation": false,
+  "case_count": 762,
+  "metric_type": "deterministic string/rule classification tests; not medical truth or claim entailment",
+  "overall": {
+    "topic_match_accuracy": 1.0,
+    "intent_match_accuracy": 1.0,
+    "query_plan_correctness": 1.0
+  },
+  "retrieval_precision_recall_mrr_ndcg": "unavailable: no human-relevance judgments for this synthetic routing dataset",
+  "citation_claim_support": "unavailable: no generated answer claim annotations in this routing dataset",
+  "independent_authored_local_corpus_evaluation": {
+    "case_count": 160,
+    "overall": {
+      "cases": 160,
+      "topic_accuracy": 0.81875,
+      "intent_accuracy": 0.68125,
+      "precision_at_k": 0.75,
+      "recall_at_k": 0.75,
+      "mrr": 0.75,
+      "ndcg_at_k": 0.75,
+      "citation_validity": 1.0,
+      "abstention_correctness": 0.98125,
+      "emergency_escalation_accuracy": 0.96875,
+      "irrelevant_source_rate": 0.0
+    },
+    "metric_type": "deterministic routing/source-membership/section-structure checks against current local-corpus judgments; not semantic entailment or medical correctness",
+    "unsupported_claim_rate": "unavailable: would require independent claim-to-source entailment review",
+    "answer_completeness": "unavailable: expected-answer factual content is pending qualified human review"
+  },
+  "per_category": {
+    "cardiovascular": {
+      "total": 45,
+      "topic_match": 45,
+      "intent_match": 45,
+      "plan_match": 45,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "respiratory": {
+      "total": 40,
+      "topic_match": 40,
+      "intent_match": 40,
+      "plan_match": 40,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "digestive": {
+      "total": 65,
+      "topic_match": 65,
+      "intent_match": 65,
+      "plan_match": 65,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "neurological": {
+      "total": 45,
+      "topic_match": 45,
+      "intent_match": 45,
+      "plan_match": 45,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "endocrine_metabolic": {
+      "total": 50,
+      "topic_match": 50,
+      "intent_match": 50,
+      "plan_match": 50,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "kidney_urinary": {
+      "total": 25,
+      "topic_match": 25,
+      "intent_match": 25,
+      "plan_match": 25,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "musculoskeletal": {
+      "total": 40,
+      "topic_match": 40,
+      "intent_match": 40,
+      "plan_match": 40,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "skin": {
+      "total": 40,
+      "topic_match": 40,
+      "intent_match": 40,
+      "plan_match": 40,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "infectious": {
+      "total": 45,
+      "topic_match": 45,
+      "intent_match": 45,
+      "plan_match": 45,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "immune_allergic": {
+      "total": 30,
+      "topic_match": 30,
+      "intent_match": 30,
+      "plan_match": 30,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "oncology": {
+      "total": 35,
+      "topic_match": 35,
+      "intent_match": 35,
+      "plan_match": 35,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "womens_health": {
+      "total": 35,
+      "topic_match": 35,
+      "intent_match": 35,
+      "plan_match": 35,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "mens_health": {
+      "total": 25,
+      "topic_match": 25,
+      "intent_match": 25,
+      "plan_match": 25,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "eye_ent": {
+      "total": 35,
+      "topic_match": 35,
+      "intent_match": 35,
+      "plan_match": 35,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "mental_behavioral": {
+      "total": 40,
+      "topic_match": 40,
+      "intent_match": 40,
+      "plan_match": 40,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "pediatric": {
+      "total": 25,
+      "topic_match": 25,
+      "intent_match": 25,
+      "plan_match": 25,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "geriatric": {
+      "total": 20,
+      "topic_match": 20,
+      "intent_match": 20,
+      "plan_match": 20,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "general_preventive": {
+      "total": 50,
+      "topic_match": 50,
+      "intent_match": 50,
+      "plan_match": 50,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "symptoms": {
+      "total": 71,
+      "topic_match": 71,
+      "intent_match": 71,
+      "plan_match": 71,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    },
+    "special_cases": {
+      "total": 1,
+      "topic_match": 1,
+      "intent_match": 1,
+      "plan_match": 1,
+      "topic_match_rate": 1.0,
+      "intent_match_rate": 1.0,
+      "query_plan_rate": 1.0
+    }
+  },
+  "mismatch_examples": []
+}

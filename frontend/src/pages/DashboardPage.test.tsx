@@ -1,14 +1,19 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { api } from "../api";
+import { api, assistantApi } from "../api";
 import DashboardPage from "./DashboardPage";
 
-vi.mock("../api", () => ({ api: vi.fn() }));
+vi.mock("../api", () => ({
+  api: vi.fn(),
+  assistantApi: { history: vi.fn() },
+}));
 const mockedApi = vi.mocked(api);
+const mockedAssistantHistory = vi.mocked(assistantApi.history);
 
 describe("DashboardPage", () => {
   beforeEach(() => {
+    mockedAssistantHistory.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 5, total_pages: 0 });
     mockedApi.mockResolvedValue({
       assessment_count: 2,
       recommendation_count: 1,
@@ -80,5 +85,22 @@ describe("DashboardPage", () => {
     expect(screen.getByText("#2 Riverheart Demo Clinic")).toBeInTheDocument();
     expect(screen.getByText(formattedDate)).toBeInTheDocument();
     expect(container).not.toHaveTextContent("[object Object]");
+  });
+
+  it("shows recent user-owned assistant conversations and links back to the thread", async () => {
+    mockedAssistantHistory.mockResolvedValue({
+      items: [{
+        id: "thread-7", title: "Headache self-care", question: "How can I manage a headache?",
+        answer: "Source-limited answer", explanation: "", limitations: "", professional_care: "",
+        sources: [], retrieval_status: "sources_retrieved", generation: "local_evidence_template",
+        conversation_id: "thread-7", caution: "Education only.", created_at: "2026-11-29T00:00:00Z",
+        updated_at: "2026-11-29T01:00:00Z", turn_count: 2,
+      }],
+      total: 1, page: 1, page_size: 5, total_pages: 1,
+    });
+    render(<MemoryRouter><DashboardPage /></MemoryRouter>);
+    const link = await screen.findByRole("link", { name: "Headache self-care" });
+    expect(link).toHaveAttribute("href", "/assistant?conversation=thread-7");
+    expect(screen.getByText(/2 turns/)).toBeInTheDocument();
   });
 });

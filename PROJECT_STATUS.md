@@ -2,67 +2,33 @@
 
 ## Current status
 
-Runnable educational healthcare-navigation prototype. The UI and APIs are integrated for account creation/login, patient assessments, provider discovery, saved providers, a patient dashboard, and a source-linked knowledge center. This is not a diagnostic, treatment, clinical-triage, booking, or production patient-data system.
+Integrated backend platform milestone implemented on top of the existing prototype. The FastAPI backend now provides a modular layered architecture (configuration, logging with PII/secret redaction, custom exception handling, rate limiting, SQLAlchemy 2.x repositories, business services, JWT authentication with logout revocation, RBAC, full provider management, structured user preferences, interaction tracking, and an adaptive production recommendation service). This remains an educational healthcare-navigation prototype using synthetic provider/interaction records—not a diagnostic, treatment, clinical-triage, booking, or production patient-data system.
 
 ## Implemented and verified
 
-- FastAPI versioned API, React/TypeScript/Vite client, SQLAlchemy persistence, JWT authentication, and Argon2 password hashing.
-- Registration uses HTTP 201, duplicate email uses HTTP 409, and frontend validation/loading/success/error states are present. CORS allows both `localhost:5173` and `127.0.0.1:5173`.
-- Authenticated dashboard counts, recent history, saved providers, profile completion, and recent activity are read from records scoped to the current user. Recommendations use typed response models and render provider, specialty, rank, date, and explanation fields.
-- Structured assessments store description, duration, severity, onset, associated symptoms, relevant history, and context. Symptom extraction records terms and negations; it does not infer a diagnosis or specialty.
-- Emergency keyword/severity overrides are separate from provider ranking. These are basic, unvalidated safety rules and are not a substitute for emergency services or clinical triage.
-- Provider search filters by name, specialty, location, and consultation type. Save/unsave state persists across reload and login; the API client correctly handles the empty HTTP 204 response for removal. Every currently seeded provider and availability signal is explicitly synthetic, unverified, and not bookable.
-- Research consent is opt-in, remains optional for normal use, and records/clears an explicit consent timestamp. Legacy consent decisions have no reconstructable historical timestamp.
-- Ranking requires a specialty selected by the user (for example, one already suggested by their clinician); it filters to exact specialty and scores location, consultation type, stated preference, and demo availability.
-- Knowledge center supports categories, search, article detail, source links, related articles, and loading/error states. Assistant answers are extractive passages from a small locally indexed MedlinePlus source collection, with citations and a no-relevant-source fallback. Retrieval is lexical, not semantic.
-- Offline evaluation computes Precision@5, Recall@5, NDCG@5, MAP@5, and catalog coverage for baseline and hybrid rankings. The labeled cases and provider catalogue are synthetic preference fixtures, not clinical relevance or outcome data.
-- Alembic revision `0002_consent_and_integrity` is applied to the canonical root SQLite database. SQLite foreign-key enforcement is enabled for application connections; the assessment reference is indexed and constrained.
+- **Modular backend architecture**: Separated into `core/` (`config.py`, `security.py`, `logging.py`, `exceptions.py`, `rate_limit.py`), `database/` (`session.py`), `repositories/` (`user_repository.py`, `profile_repository.py`, `provider_repository.py`, `interaction_repository.py`, `recommendation_repository.py`), `services/` (`auth_service.py`, `profile_service.py`, `provider_service.py`, `interaction_service.py`, `recommendation_service.py`, `knowledge.py`), `dependencies/auth.py`, `models.py`, `schemas.py`, and thin FastAPI routers (`api/v1/routes.py`, `main.py` with `lifespan`).
+- **Database & Alembic migrations**: Added complete baseline `0000_baseline_tables` (for clean greenfield upgrades) and `0003_backend_platform_expansion`, extending `users`, `patient_profiles`, `providers`, `recommendations`, and `feedback` and creating `user_preferences`, `provider_interactions`, and `revoked_tokens`. Verified `alembic upgrade head` on both the canonical root `healthwise.db` (from `0002` to `0003`) and a fresh SQLite database (`0000` to `0003`).
+- **Authentication & authorization**: Argon2id password hashing, JWT tokens with `jti` claims, `/api/v1/auth/logout` token revocation persisted in `revoked_tokens`, active-user validation, and role-based access control (`patient` vs `admin`).
+- **Provider management**: Search, multi-attribute filtering (`specialty`, `location`, `consultation_type`, `language`, `max_budget`, `min_experience`), sorting, pagination (`X-Total-Count` headers + optional `envelope=true`), and admin-only create, update, and soft-deactivation (`is_active=false`). Synthetic/unverified provider and availability disclosures are preserved.
+- **Preferences & interactions**: `/api/v1/users/me`, `/api/v1/users/me/preferences`, `/api/v1/interactions`, `/api/v1/providers/saved`, and `/api/v1/providers/{provider_id}/save`. Views are recorded neutrally and never treated as negative feedback.
+- **Production recommendation service**: Integrates `ContentBasedRecommender`, `CollaborativeFilteringRecommender`, `HybridRecommender`, and `diversity_metrics` (`intra_list_diversity`) behind an adaptive strategy selector configurable via environment settings:
+  - Cold-start users with 0 saves: uses onboarding/query preferences (`cold_start_content`) or transparent diversity/availability fallback (`cold_start_diverse_fallback`).
+  - Limited-history users: prioritizes content-based matching and blends collaborative signals only when evidence exists (`limited_history_hybrid` / `limited_history_content_priority`).
+  - Established users: uses Reciprocal Rank Fusion (`hybrid_rrf`) when collaborative candidate coverage meets `REC_MIN_CF_CANDIDATES`, or normalized weighted hybrid (`hybrid_weighted`) / content fallback (`content_fallback_no_cf`).
+  - New providers and missing CF scores: never penalized or discarded; new providers (`0` catalog saves) preserve full normalized content rank fairness.
+  - Explanations list matched specialty, location, consultation type, language, budget, availability, and experience without implying clinical suitability or verified quality.
+  - Recommendation history is persisted and queryable via `/api/v1/recommendations/history` and `/api/v1/recommendations/{recommendation_id}`.
 
 ## Verification results
 
-- Backend/API/security/database tests: **30 passed**, with three framework deprecation warnings.
-- Ruff: passed for `backend`, `ai_engine`, and `scripts`.
-- Frontend tests: **8 passed** across 5 test files; TypeScript check and production build passed.
-- `npm audit`: 0 vulnerabilities.
-- Browser smoke flow on local Vite + FastAPI: registered and logged in a development test account, submitted an assessment, generated a recommendation, and verified dashboard totals and typed recommendation details. Provider save survived reload and logout/login; unsave removed the saved state without a UI error.
-- Direct SQLite inspection and browser workflow confirmed persisted user/password hash, assessment, recommendation, and provider-save workflow. Backend tests verify provider removal and user isolation at the database/API level.
-- The cough-source retrieval regression is verified: the cough question returns only the cough source, and an unrelated question returns no citations with the explicit fallback.
-- PostgreSQL schema compilation tests passed, but no PostgreSQL server was available; PostgreSQL connection, migrations, and end-to-end persistence remain unverified.
-- Synthetic ranking evaluation was run and saved to `data/processed/recommendation_evaluation.json`. It reports baseline P@5 0.25, R@5 0.625, NDCG@5 0.452, MAP@5 0.3792; hybrid P@5 0.4, R@5 1.0, NDCG@5 1.0, MAP@5 1.0; coverage 0.625 for both. These scores only demonstrate matching against the script's synthetic location/consultation labels.
-
-## Audit and documentation
-
-- Detailed implementation, partial, demo, missing, bug, security, and integration findings: [docs/functionality_audit.md](docs/functionality_audit.md).
-- Ranking method and evaluation caveats: [docs/recommendation_engine.md](docs/recommendation_engine.md).
-- The original registration failure was a CORS-origin mismatch: the frontend used `127.0.0.1`, which was absent from the backend allowlist.
-- The dashboard object rendering came from a legacy recommendation payload with specialty objects. The API now normalizes historical records into typed display properties.
-- The provider removal UI error came from parsing the empty body of an HTTP 204 response as JSON. The API client now handles 204 explicitly.
-- Dashboard count discrepancies can occur when test records belong to other accounts; recommendations can also be requested without an assessment. Counts are intentionally per authenticated user, and the complete assessment-to-recommendation workflow is covered by tests.
-
-## Phase 2.5 files changed
-
-- Backend: `backend/app/api/v1/routes.py`, `backend/app/schemas.py`, `backend/app/models.py`, `backend/app/core/config.py`, `backend/app/core/security.py`, `backend/app/dependencies/auth.py`, `backend/app/database/session.py`, `backend/migrations/env.py`, `backend/migrations/versions/0002_consent_and_integrity.py`.
-- Backend tests: `backend/tests/conftest.py`, `backend/tests/test_api.py`, `backend/tests/test_security.py`.
-- Frontend: `frontend/src/pages/DashboardPage.tsx`, `frontend/src/types.ts`, `frontend/src/api.ts`, `frontend/src/api.test.ts`, `frontend/src/pages/ProfilePage.tsx`, `frontend/src/pages/ProfilePage.test.tsx`, `frontend/src/pages/ProviderDirectory.test.tsx`.
-- Configuration and documentation: `.env.example`, `docker-compose.yml`, `alembic.ini`, `README.md`, `PROJECT_STATUS.md`, `docs/functionality_audit.md`, `docs/database_design.md`.
+- **Backend pytest suite (`backend/tests`)**: **87 passed** (1 warning about `httpx` in Starlette TestClient) covering API integration, auth/logout revocation, RBAC, provider CRUD/filtering/pagination, preferences, interactions, database migrations (`0000`–`0003`), PostgreSQL DDL compilation, cold-start users, limited history, new providers, missing CF scores, safety/NLP, knowledge retrieval, and existing ML model tests.
+- **Ruff**: Passed (`All checks passed!`) on `backend/app`, `backend/migrations`, `backend/tests/test_platform_api.py`, `backend/tests/test_production_recommender.py`, and `backend/tests/test_database_migrations.py`.
+- **Alembic**: Applied `0003_backend_platform_expansion` cleanly to repository-root `healthwise.db` and verified clean greenfield `alembic upgrade head` in tests.
+- **PostgreSQL**: DDL compilation verified for all tables (including `user_preferences`, `provider_interactions`, and `revoked_tokens`); live PostgreSQL server connectivity and migrations remain unverified until run against a PostgreSQL instance.
 
 ## Known limitations and risks
 
-- Local verification uses the repository-root `healthwise.db`, not PostgreSQL. PostgreSQL connectivity and persistence were not tested.
-- Migration history is incomplete: `0002` covers consent/integrity changes, but a full baseline for all existing tables is still required; application startup also uses `Base.metadata.create_all`.
-- No embedding model, vector database, or LLM is implemented. The knowledge collection is small and the refresh/ingestion workflow is local/manual.
-- The ranking benchmark is synthetic and cannot establish clinical or production recommendation quality.
-- Safety rules and the knowledge summaries require ongoing clinical/editorial review; symptom matching can miss or misread context.
-- Development uses a random per-process JWT secret if none is configured. Production rejects missing/short secrets and non-HTTPS, wildcard, or malformed CORS origins; supply a securely managed secret and explicit HTTPS origins. Tokens must include expiration and subject claims.
-- Browser-stored bearer tokens use `localStorage`; production should consider an XSS-resistant session design and add standard deployment controls such as rate limiting, email verification, password recovery, privacy/data-retention controls, and security headers.
-- A secondary `backend\\healthwise.db` created by prior working-directory-dependent runs was left untouched. Select it explicitly through `DATABASE_URL` if its records are needed; it was not merged with the canonical database.
-- No real provider verification, qualifications validation, appointment availability, booking, email verification, password reset, or clinical workflow is implemented.
-- FastAPI's current startup hook emits a deprecation warning; migrate it to lifespan handlers in a future maintenance pass.
-
-## Recommended next phase
-
-1. Establish a complete Alembic baseline and add PostgreSQL-backed CI/integration testing; do not treat dialect compilation as database verification.
-2. Obtain clinical review for safety signals, patient-facing wording, and the explicit specialty-navigation UX.
-3. Expand sourced knowledge coverage and evaluate retrieval precision/abstention using reviewed queries; add embeddings only if a measured need justifies the dependency.
-4. Replace synthetic providers with a vetted, consented provider data source and truthful eligibility/availability workflows.
-5. Add production security, privacy, operational monitoring, backup, and data lifecycle controls before handling real patient information.
+- Local verification uses SQLite (`healthwise.db`); live PostgreSQL server connectivity, concurrency, and migrations have not been tested against a running PostgreSQL instance.
+- Rate limiting uses an in-memory sliding-window store per process; multi-worker production deployments should swap in a Redis-backed limiter.
+- All seeded providers (`demo-*` and `data/synthetic/providers_v2.csv`) and collaborative signals remain synthetic and unverified; no real credential verification, booking, email verification, or password recovery is implemented.
+- Emergency rules and symptom phrase extraction are deterministic baselines and are not clinically validated.
