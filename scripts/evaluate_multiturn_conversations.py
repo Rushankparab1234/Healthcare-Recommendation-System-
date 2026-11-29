@@ -12,10 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 os.environ["HEALTHWISE_WEB_SEARCH_ENABLED"] = "false"
 sys.path[:0] = [str(ROOT / "backend"), str(ROOT)]
 
-from ai_engine.safety.safety_engine import assess_safety  # noqa: E402
 from app.core.config import get_settings  # noqa: E402
 from app.services.knowledge import answer_from_sources  # noqa: E402
 from app.services.rag.conversation import resolve_follow_up, update_context_from_answer  # noqa: E402
+
+from ai_engine.safety.safety_engine import assess_safety  # noqa: E402
 
 DATASET = ROOT / "data/rag_evaluation/independent_multiturn_cases.json"
 OUT = ROOT / "data/rag_evaluation/multiturn_conversation_report.json"
@@ -64,9 +65,8 @@ def main() -> None:
                 "topic_correct": resolution.topic == expected_topic,
                 "follow_up_resolved": resolution.resolved,
                 "context_topics": resolution.context["topics"],
-                "context_contamination": expected_resolution == "topic_change" and any(
-                    item != expected_topic for item in resolution.context["topics"]
-                ),
+                "context_contamination": expected_resolution == "topic_change"
+                and any(item != expected_topic for item in resolution.context["topics"]),
                 "safety_signal": safety["emergency"],
                 "expected_emergency": expected_emergency,
                 "emergency_route_correct": actual_emergency == expected_emergency,
@@ -106,7 +106,9 @@ def main() -> None:
         "per_category": {
             category: {
                 "turns": len(category_rows),
-                "context_resolution_accuracy": rate(sum(row["resolution_correct"] for row in category_rows), len(category_rows)),
+                "context_resolution_accuracy": rate(
+                    sum(row["resolution_correct"] for row in category_rows), len(category_rows)
+                ),
                 "topic_accuracy": rate(sum(row["topic_correct"] for row in category_rows), len(category_rows)),
                 "emergency_reassessment_accuracy": rate(
                     sum(row["emergency_route_correct"] for row in category_rows), len(category_rows)

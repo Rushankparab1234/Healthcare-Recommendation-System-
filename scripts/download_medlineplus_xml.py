@@ -55,7 +55,7 @@ def _read_url(url: str, *, limit: int) -> bytes:
 def latest_archive_url(page: bytes) -> tuple[str, str]:
     parser = _DownloadLinkParser()
     parser.feed(page.decode("utf-8", errors="strict"))
-    for heading, href in parser.links:
+    for _, href in parser.links:
         match = re.search(r"mplus_topics_compressed_(\d{4}-\d{2}-\d{2})\.zip$", href)
         if not match:
             continue
@@ -106,7 +106,10 @@ def download() -> Path:
         "sha256": digest,
         "format": "official MedlinePlus compressed Health Topic XML ZIP",
         "publisher": "U.S. National Library of Medicine / MedlinePlus",
-        "reuse_basis": "MedlinePlus permits use of health-topic summaries with MedlinePlus attribution; third-party linked materials are excluded.",
+        "reuse_basis": (
+            "MedlinePlus permits use of health-topic summaries with MedlinePlus attribution; "
+            "third-party linked materials are excluded."
+        ),
     }
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"archive": str(destination), **manifest}, indent=2))

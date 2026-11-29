@@ -1,6 +1,3 @@
-
-from pathlib import Path
-
 import sys
 from pathlib import Path
 
@@ -15,16 +12,11 @@ from ai_engine.recommendation.content_based import (
     ContentBasedRecommender,
 )
 
-
 ROOT = Path(__file__).resolve().parents[1]
 
-providers = pd.read_csv(
-    ROOT / "data" / "synthetic" / "providers.csv"
-)
+providers = pd.read_csv(ROOT / "data" / "synthetic" / "providers.csv")
 
-interactions = pd.read_csv(
-    ROOT / "data" / "synthetic" / "interactions.csv"
-)
+interactions = pd.read_csv(ROOT / "data" / "synthetic" / "interactions.csv")
 
 model = ContentBasedRecommender()
 

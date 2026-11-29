@@ -1,12 +1,11 @@
-
 import pandas as pd
 import pytest
 
-from ai_engine.recommendation.content_based import (
-    ContentBasedRecommender,
-)
 from ai_engine.recommendation.collaborative import (
     CollaborativeFilteringRecommender,
+)
+from ai_engine.recommendation.content_based import (
+    ContentBasedRecommender,
 )
 from ai_engine.recommendation.hybrid_recommender import HybridRecommender
 
@@ -175,10 +174,7 @@ def test_specialty_filter_is_strict(setup_models):
         top_k=10,
     )
 
-    assert all(
-        item["provider"]["specialty"] == "cardiology"
-        for item in results
-    )
+    assert all(item["provider"]["specialty"] == "cardiology" for item in results)
 
 
 def test_collaborative_filtering_cannot_override_specialty(
@@ -193,9 +189,7 @@ def test_collaborative_filtering_cannot_override_specialty(
         top_k=10,
     )
 
-    recommended_ids = [
-        item["provider_id"] for item in results
-    ]
+    recommended_ids = [item["provider_id"] for item in results]
 
     assert "p3" not in recommended_ids
 
@@ -210,9 +204,7 @@ def test_saved_providers_are_excluded(setup_models):
         top_k=10,
     )
 
-    recommended_ids = [
-        item["provider_id"] for item in results
-    ]
+    recommended_ids = [item["provider_id"] for item in results]
 
     assert "p1" not in recommended_ids
 
@@ -245,10 +237,7 @@ def test_hybrid_score_contains_both_components(setup_models):
     assert results
 
     for item in results:
-        expected = (
-            0.60 * item["content_score"]
-            + 0.40 * item["collaborative_score"]
-        )
+        expected = 0.60 * item["content_score"] + 0.40 * item["collaborative_score"]
 
         assert item["hybrid_score"] == pytest.approx(
             expected,
@@ -325,11 +314,7 @@ def test_language_preference_is_supported(setup_models):
     )
 
     assert results
-    assert any(
-        "preferred language" in reason
-        for item in results
-        for reason in item["matched_attributes"]
-    )
+    assert any("preferred language" in reason for item in results for reason in item["matched_attributes"])
 
 
 def test_availability_preference_is_supported(setup_models):
@@ -344,11 +329,7 @@ def test_availability_preference_is_supported(setup_models):
     )
 
     assert results
-    assert any(
-        "availability preference" in reason
-        for item in results
-        for reason in item["matched_attributes"]
-    )
+    assert any("availability preference" in reason for item in results for reason in item["matched_attributes"])
 
 
 def test_minimum_experience_is_enforced_after_candidate_merge(
@@ -466,9 +447,7 @@ def test_collaborative_candidates_cannot_bypass_numeric_constraints(
         exclude_saved=True,
     )
 
-    collaborative_ids = {
-        item["provider_id"] for item in collaborative_results
-    }
+    collaborative_ids = {item["provider_id"] for item in collaborative_results}
 
     # Confirm that collaborative filtering actually proposes
     # providers that violate the requested constraints.

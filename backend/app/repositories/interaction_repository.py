@@ -23,9 +23,7 @@ class InteractionRepository:
 
     def list_saved_provider_ids(self, user_id: str) -> list[str]:
         return list(
-            self.db.execute(
-                select(SavedProvider.provider_id).where(SavedProvider.user_id == user_id)
-            ).scalars()
+            self.db.execute(select(SavedProvider.provider_id).where(SavedProvider.user_id == user_id)).scalars()
         )
 
     def add_saved(self, user_id: str, provider_id: str) -> SavedProvider:
@@ -93,9 +91,6 @@ class InteractionRepository:
         active 'save' interactions. Views are explicitly excluded.
         """
         saved_pairs = {
-            (row[0], row[1])
-            for row in self.db.execute(
-                select(SavedProvider.user_id, SavedProvider.provider_id)
-            ).all()
+            (row[0], row[1]) for row in self.db.execute(select(SavedProvider.user_id, SavedProvider.provider_id)).all()
         }
         return sorted(saved_pairs)

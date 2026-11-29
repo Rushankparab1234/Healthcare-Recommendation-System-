@@ -54,16 +54,18 @@ class RecommendationService:
             duration=payload.duration,
             severity=payload.severity,
             is_emergency=safety["emergency"],
-            result_json=json.dumps({
-                "safety": safety,
-                "symptom_processing": nlp,
-                "structured_context": {
-                    "onset": payload.onset,
-                    "associated_symptoms": payload.associated_symptoms,
-                    "relevant_medical_history": payload.relevant_medical_history,
-                    "additional_context": payload.additional_context,
-                },
-            }),
+            result_json=json.dumps(
+                {
+                    "safety": safety,
+                    "symptom_processing": nlp,
+                    "structured_context": {
+                        "onset": payload.onset,
+                        "associated_symptoms": payload.associated_symptoms,
+                        "relevant_medical_history": payload.relevant_medical_history,
+                        "additional_context": payload.additional_context,
+                    },
+                }
+            ),
         )
         self.recommendations.create_assessment(assessment)
         self.db.commit()
@@ -140,19 +142,21 @@ class RecommendationService:
     def _providers_dataframe(active_providers: list[Provider]) -> pd.DataFrame:
         rows = []
         for p in active_providers:
-            rows.append({
-                "provider_id": p.id,
-                "name": p.name,
-                "specialty": p.specialty,
-                "location": p.location,
-                "consultation_type": p.consultation_type,
-                "languages": p.languages or "",
-                "availability_pattern": p.availability_pattern or "",
-                "experience_years": p.experience_years,
-                "consultation_fee_inr": p.consultation_fee_inr,
-                "availability_score": p.availability_score,
-                "is_demo": p.is_demo,
-            })
+            rows.append(
+                {
+                    "provider_id": p.id,
+                    "name": p.name,
+                    "specialty": p.specialty,
+                    "location": p.location,
+                    "consultation_type": p.consultation_type,
+                    "languages": p.languages or "",
+                    "availability_pattern": p.availability_pattern or "",
+                    "experience_years": p.experience_years,
+                    "consultation_fee_inr": p.consultation_fee_inr,
+                    "availability_score": p.availability_score,
+                    "is_demo": p.is_demo,
+                }
+            )
         return pd.DataFrame(rows)
 
     @staticmethod
@@ -160,10 +164,7 @@ class RecommendationService:
         if not positive_saves:
             return pd.DataFrame(columns=["user_id", "provider_id", "interaction"])
         return pd.DataFrame(
-            [
-                {"user_id": uid, "provider_id": pid, "interaction": "save"}
-                for uid, pid in positive_saves
-            ]
+            [{"user_id": uid, "provider_id": pid, "interaction": "save"} for uid, pid in positive_saves]
         )
 
     @staticmethod
@@ -193,15 +194,15 @@ class RecommendationService:
         )
         consultation_type = payload.consultation_type or (pref_consults[0] if pref_consults else None)
         languages = payload.languages if payload.languages is not None else pref_languages
-        max_budget = payload.max_budget_inr if payload.max_budget_inr is not None else (
-            pref.max_budget_inr if pref else None
+        max_budget = (
+            payload.max_budget_inr if payload.max_budget_inr is not None else (pref.max_budget_inr if pref else None)
         )
-        min_experience = payload.min_experience_years if payload.min_experience_years is not None else (
-            pref.min_experience_years if pref else None
+        min_experience = (
+            payload.min_experience_years
+            if payload.min_experience_years is not None
+            else (pref.min_experience_years if pref else None)
         )
-        availability_pattern = payload.availability_pattern or (
-            pref.preferred_availability if pref else None
-        )
+        availability_pattern = payload.availability_pattern or (pref.preferred_availability if pref else None)
 
         return {
             "profile": profile,
@@ -236,12 +237,16 @@ class RecommendationService:
         else:
             description = (payload.description or "").strip()
             severity = payload.severity
-            safety = assess_safety(description, severity) if description or severity else {
-                "status": "review",
-                "emergency": False,
-                "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
-                "normal_ranking_allowed": True,
-            }
+            safety = (
+                assess_safety(description, severity)
+                if description or severity
+                else {
+                    "status": "review",
+                    "emergency": False,
+                    "guidance": "Use these suggestions as healthcare navigation, not a diagnosis.",
+                    "normal_ranking_allowed": True,
+                }
+            )
 
         resolved_prefs = self._resolve_preferences(user, payload)
 
@@ -347,9 +352,7 @@ class RecommendationService:
             else None
         )
         cb_max_fee = (
-            resolved_prefs["max_budget_inr"]
-            if "consultation_fee_inr" in content_model.active_numeric_fields
-            else None
+            resolved_prefs["max_budget_inr"] if "consultation_fee_inr" in content_model.active_numeric_fields else None
         )
 
         for specialty in specialties:
@@ -400,7 +403,8 @@ class RecommendationService:
                 if pid in set(eligible_ids):
                     cf_scores_raw[pid] = float(item["collaborative_score"])
                     cf_contributing_names[pid] = [
-                        attr for attr in item.get("matched_attributes", [])
+                        attr
+                        for attr in item.get("matched_attributes", [])
                         if attr.startswith("Related to saved provider:")
                     ]
 
@@ -451,38 +455,40 @@ class RecommendationService:
                 is_new_provider=is_new_provider,
             )
             base_payload = provider_response(provider)
-            result_items.append({
-                "rank": rank_idx,
-                "provider_id": pid,
-                "provider_name": provider.name,
-                "specialty": provider.specialty,
-                "location": provider.location,
-                "consultation_type": provider.consultation_type,
-                "languages": base_payload["languages"],
-                "experience_years": provider.experience_years,
-                "consultation_fee_inr": provider.consultation_fee_inr,
-                "availability_pattern": provider.availability_pattern,
-                "is_demo": provider.is_demo,
-                "verification_status": base_payload["verification_status"],
-                "qualification_information": base_payload["qualification_information"],
-                "availability": base_payload["availability"],
-                "ranking_score": round(entry["final_score"], 4),
-                "score_breakdown": {
-                    "content_score": round(entry["content_score"], 4),
-                    "collaborative_score": round(entry["collaborative_score"], 4),
-                    "final_score": round(entry["final_score"], 4),
-                    "cf_available": entry["cf_used"],
-                    "cf_fallback_applied": entry["cf_fallback_applied"],
-                    "is_new_provider": is_new_provider,
-                },
-                "matched_attributes": matched_attributes,
-                "explanation": explanation,
-                "data_completeness": (
-                    "Synthetic demo provider data; not clinically validated."
-                    if provider.is_demo
-                    else "Catalog provider attributes; not clinically validated."
-                ),
-            })
+            result_items.append(
+                {
+                    "rank": rank_idx,
+                    "provider_id": pid,
+                    "provider_name": provider.name,
+                    "specialty": provider.specialty,
+                    "location": provider.location,
+                    "consultation_type": provider.consultation_type,
+                    "languages": base_payload["languages"],
+                    "experience_years": provider.experience_years,
+                    "consultation_fee_inr": provider.consultation_fee_inr,
+                    "availability_pattern": provider.availability_pattern,
+                    "is_demo": provider.is_demo,
+                    "verification_status": base_payload["verification_status"],
+                    "qualification_information": base_payload["qualification_information"],
+                    "availability": base_payload["availability"],
+                    "ranking_score": round(entry["final_score"], 4),
+                    "score_breakdown": {
+                        "content_score": round(entry["content_score"], 4),
+                        "collaborative_score": round(entry["collaborative_score"], 4),
+                        "final_score": round(entry["final_score"], 4),
+                        "cf_available": entry["cf_used"],
+                        "cf_fallback_applied": entry["cf_fallback_applied"],
+                        "is_new_provider": is_new_provider,
+                    },
+                    "matched_attributes": matched_attributes,
+                    "explanation": explanation,
+                    "data_completeness": (
+                        "Synthetic demo provider data; not clinically validated."
+                        if provider.is_demo
+                        else "Catalog provider attributes; not clinically validated."
+                    ),
+                }
+            )
 
         result_json = {
             "specialties": specialties,
@@ -616,24 +622,14 @@ class RecommendationService:
 
             prov_langs = {lang.casefold() for lang in parse_languages_list(provider.languages)}
             if preferred_langs:
-                lang_sig = (
-                    len(preferred_langs & prov_langs) / len(preferred_langs)
-                    if prov_langs
-                    else 0.0
-                )
+                lang_sig = len(preferred_langs & prov_langs) / len(preferred_langs) if prov_langs else 0.0
             else:
                 lang_sig = 0.5
 
             avail_sig = max(0.0, min(1.0, float(provider.availability_score or 0.5)))
             text_bonus = 0.05 if pref_text and provider.consultation_type.casefold() in pref_text else 0.0
 
-            soft_score = (
-                0.35 * loc_sig
-                + 0.25 * ct_sig
-                + 0.25 * lang_sig
-                + 0.15 * avail_sig
-                + text_bonus
-            )
+            soft_score = 0.35 * loc_sig + 0.25 * ct_sig + 0.25 * lang_sig + 0.15 * avail_sig + text_bonus
             if cb_score > 0:
                 scores[pid] = round(min(1.0, 0.65 * cb_score + 0.35 * soft_score), 6)
             else:
@@ -778,15 +774,17 @@ class RecommendationService:
                     final_score = 0.95 * c_norm
                     cf_fallback_applied = True
 
-            entries.append({
-                "provider": provider,
-                "provider_id": pid,
-                "content_score": c_score,
-                "collaborative_score": cf_score,
-                "final_score": float(final_score),
-                "cf_used": cf_used,
-                "cf_fallback_applied": cf_fallback_applied,
-            })
+            entries.append(
+                {
+                    "provider": provider,
+                    "provider_id": pid,
+                    "content_score": c_score,
+                    "collaborative_score": cf_score,
+                    "final_score": float(final_score),
+                    "cf_used": cf_used,
+                    "cf_fallback_applied": cf_fallback_applied,
+                }
+            )
 
         # Deterministic base sort
         entries.sort(key=lambda item: (-item["final_score"], item["provider"].name, item["provider_id"]))
@@ -911,9 +909,7 @@ class RecommendationService:
             matched.append(f"Matches preferred consultation type: {provider.consultation_type}")
         elif hybrid_ct:
             pref_ct = resolved_prefs["consultation_type"]
-            matched.append(
-                f"Supports preferred {pref_ct} consultation via {provider.consultation_type}"
-            )
+            matched.append(f"Supports preferred {pref_ct} consultation via {provider.consultation_type}")
 
         if resolved_prefs["languages"]:
             pref_langs = {lang.casefold(): lang for lang in resolved_prefs["languages"]}

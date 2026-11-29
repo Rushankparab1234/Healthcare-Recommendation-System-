@@ -18,13 +18,18 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "cause_list",
             re.compile(
-                r"\b(?:common|other|main|most common|many(?: different)?)?\s*causes?(?:\s+of\s+[^.!?]{1,90})?\s*,?\s*(?:include|including|are|can include)\b"
+                r"\b(?:common|other|main|most common|many(?: different)?)?\s*"
+                r"causes?(?:\s+of\s+[^.!?]{1,90})?\s*,?\s*"
+                r"(?:include|including|are|can include)\b"
             ),
         ),
         (
             "causal_assertion",
             re.compile(
-                r"\b(?:\w+\s+)?(?:cause|causes)\s+(?:most|many|some|the|a|an)\b|\b(?:can|may) cause\b|\bhas a genetic cause\b"
+                (
+                    r"\b(?:\w+\s+)?(?:cause|causes)\s+(?:most|many|some|the|a|an)\b|\b(?:can|may) "
+                    r"cause\b|\bhas a genetic cause\b"
+                )
             ),
         ),
         (
@@ -39,7 +44,10 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "risk_group_heading",
             re.compile(
-                r"\bwho is at risk\b|\b(?:who is|people who are|those at) (?:more likely|at higher risk)\b|\bmore likely to develop\b"
+                (
+                    r"\bwho is at risk\b|\b(?:who is|people who are|those at) (?:more likely|at higher "
+                    r"risk)\b|\bmore likely to develop\b"
+                )
             ),
         ),
     ),
@@ -55,7 +63,11 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "direct_description",
             re.compile(
-                r"\b(?:is a feeling of|is an area of irritated|painful burning feeling|dull, constant ache|sudden, sharp pain|stool can be hard and dry|painful to pass|itchy, red, painful)\b"
+                (
+                    r"\b(?:is a feeling of|is an area of irritated|painful burning feeling|dull, constant "
+                    r"ache|sudden, sharp pain|stool can be hard and dry|painful to pass|itchy, red, "
+                    r"painful)\b"
+                )
             ),
         ),
         ("condition_definition", re.compile(r"\b(?:means having|symptom of many|symptoms usually)\b")),
@@ -64,19 +76,32 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "explicit_self_care",
             re.compile(
-                r"\b(?:self[- ]care|home care|at home|lifestyle changes|ways to relax|learning ways to relax|stress management strategies|keep a .{0,20} diary|make a log)\b"
+                (
+                    r"\b(?:self[- ]care|home care|at home|lifestyle changes|ways to relax|learning ways "
+                    r"to relax|stress management strategies|keep a .{0,20} diary|make a log)\b"
+                )
             ),
         ),
         (
             "non_medical_action",
             re.compile(
-                r"\b(?:drink(?:ing)? (?:enough |plenty of |lots of )?(?:water|fluids|liquids)|rest(?:ing)?|use a humidifier|using a humidifier|gargl(?:e|ing)|suck(?:ing)? on lozenges|suck(?:ing)? on ice|wash your hands|cover(?:ing)? coughs|stay(?:ing)? home|place a cool cloth|use saline|improve your sleep|eat a healthy diet|manage stress|stop smoking|avoid triggers|regular physical activity|getting enough exercise)\b"
+                (
+                    r"\b(?:drink(?:ing)? (?:enough |plenty of |lots of "
+                    r")?(?:water|fluids|liquids)|rest(?:ing)?|use a humidifier|using a "
+                    r"humidifier|gargl(?:e|ing)|suck(?:ing)? on lozenges|suck(?:ing)? on ice|wash your "
+                    r"hands|cover(?:ing)? coughs|stay(?:ing)? home|place a cool cloth|use saline|improve "
+                    r"your sleep|eat a healthy diet|manage stress|stop smoking|avoid triggers|regular "
+                    r"physical activity|getting enough exercise)\b"
+                )
             ),
         ),
         (
             "non_drug_relief",
             re.compile(
-                r"\b(?:can help ease|may ease|help relieve|may help you feel better|feel much better by|cool cloth or ice pack|warm compress)\b"
+                (
+                    r"\b(?:can help ease|may ease|help relieve|may help you feel better|feel much better "
+                    r"by|cool cloth or ice pack|warm compress)\b"
+                )
             ),
         ),
     ),
@@ -84,7 +109,11 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "explicit_prevention",
             re.compile(
-                r"\b(?:to prevent|prevention of|prevent(?:ing)? (?:the |a |an )?(?:risk|spread|attack|illness|infection|dehydration|constipation)|reduce the risk of|lower the risk of|avoid getting|can .{0,25} be prevented)\b"
+                (
+                    r"\b(?:to prevent|prevention of|prevent(?:ing)? (?:the |a |an "
+                    r")?(?:risk|spread|attack|illness|infection|dehydration|constipation)|reduce the risk "
+                    r"of|lower the risk of|avoid getting|can .{0,25} be prevented)\b"
+                )
             ),
         ),
     ),
@@ -92,13 +121,20 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "urgent_signal",
             re.compile(
-                r"\b(?:get medical help (?:immediately|right away)|seek emergency (?:care|help)|call emergency services|advis(?:e|es|ed) immediate medical care|life[- ]threatening|red flag signs?)\b"
+                (
+                    r"\b(?:get medical help (?:immediately|right away)|seek emergency (?:care|help)|call "
+                    r"emergency services|advis(?:e|es|ed) immediate medical care|life[- ]threatening|red "
+                    r"flag signs?)\b"
+                )
             ),
         ),
         (
             "conditional_urgent_sign",
             re.compile(
-                r"\b(?:if|when)\b.{0,90}\b(?:trouble breathing|fast breathing|confusion|fainting|loss of consciousness|sudden, severe|sudden and sharp|stiff neck|crushing chest pain)\b"
+                (
+                    r"\b(?:if|when)\b.{0,90}\b(?:trouble breathing|fast breathing|confusion|fainting|loss "
+                    r"of consciousness|sudden, severe|sudden and sharp|stiff neck|crushing chest pain)\b"
+                )
             ),
         ),
     ),
@@ -106,7 +142,11 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "provider_escalation",
             re.compile(
-                r"\b(?:call|contact|talk to|see) your (?:health care )?(?:provider|doctor)\b|\b(?:seek|needs|advis(?:e|es|ed) immediate) medical (?:care|attention)\b|\bget medical help\b"
+                (
+                    r"\b(?:call|contact|talk to|see) your (?:health care "
+                    r")?(?:provider|doctor)\b|\b(?:seek|needs|advis(?:e|es|ed) immediate) medical "
+                    r"(?:care|attention)\b|\bget medical help\b"
+                )
             ),
         ),
     ),
@@ -114,7 +154,10 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "diagnosis_process",
             re.compile(
-                r"\b(?:to diagnose|diagnosed by|diagnostic tests?|physical exam|blood tests? to check|imaging to identify|how is .{1,50} diagnosed)\b"
+                (
+                    r"\b(?:to diagnose|diagnosed by|diagnostic tests?|physical exam|blood tests? to "
+                    r"check|imaging to identify|how is .{1,50} diagnosed)\b"
+                )
             ),
         ),
     ),
@@ -122,7 +165,11 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "treatment_description",
             re.compile(
-                r"\b(?:treatment depends|treatment focuses|treatment is to|treatments? (?:include|can include|may include|that can)|may be treated|there is no cure|treatment for .{1,70} is)\b"
+                (
+                    r"\b(?:treatment depends|treatment focuses|treatment is to|treatments? (?:include|can "
+                    r"include|may include|that can)|may be treated|there is no cure|treatment for .{1,70} "
+                    r"is)\b"
+                )
             ),
         ),
     ),
@@ -130,7 +177,11 @@ INTENT_PATTERNS: dict[str, tuple[tuple[str, re.Pattern[str]], ...]] = {
         (
             "medication_information",
             re.compile(
-                r"\b(?:medicines? (?:may|can) help|medicines? to (?:relieve|treat|prevent)|over[- ]the[- ]counter (?:medicines?|drugs?)|types of medicines?|dosage|dose|pain relievers?|aspirin|acetaminophen|ibuprofen|supplements?)\b"
+                (
+                    r"\b(?:medicines? (?:may|can) help|medicines? to (?:relieve|treat|prevent)|over[- "
+                    r"]the[- ]counter (?:medicines?|drugs?)|types of medicines?|dosage|dose|pain "
+                    r"relievers?|aspirin|acetaminophen|ibuprofen|supplements?)\b"
+                )
             ),
         ),
     ),
@@ -146,7 +197,10 @@ POPULATION_TERMS: dict[str, tuple[str, ...]] = {
     "sex_specific": ("woman", "women", "menstrual", "menstruation", "hormonal changes in women"),
 }
 CAUTION = re.compile(
-    r"\b(?:should not|shouldn't|must not|not recommended|use caution|be careful|ask your provider before|check with your provider before)\b",
+    (
+        r"\b(?:should not|shouldn't|must not|not recommended|use caution|be careful|ask your "
+        r"provider before|check with your provider before)\b"
+    ),
     re.I,
 )
 
@@ -168,7 +222,10 @@ def classify_passage_evidence(text: str, topic_title: str = "") -> dict[str, Any
     for statement in statements:
         folded = statement.casefold()
         heading = re.match(
-            r"^what (causes|are the symptoms|are symptoms|is the treatment|are the treatments|can i do|is the diagnosis|are the warning signs|can .{1,50} be prevented)\b",
+            (
+                r"^what (causes|are the symptoms|are symptoms|is the treatment|are the treatments|can "
+                r"i do|is the diagnosis|are the warning signs|can .{1,50} be prevented)\b"
+            ),
             folded,
         )
         if heading:
@@ -237,11 +294,15 @@ def classify_passage_evidence(text: str, topic_title: str = "") -> dict[str, Any
             evidence["prevention"].remove(item)
     evidence = {intent: values for intent, values in evidence.items() if values}
     advice_lead = re.compile(
-        r"^\s*(?:you can (?:try|drink|use|do|manage|help)|you should|try to|drink|rest|use|apply|gargle|suck|wash|cover|stay|stop|avoid|improve|manage|make|keep|place|taking a break)\b",
+        r"^\s*(?:you can (?:try|drink|use|do|manage|help)|you should|try to|drink|rest|use|apply|gargle|"
+        r"suck|wash|cover|stay|stop|avoid|improve|manage|make|keep|place|taking a break)\b",
         re.I,
     )
     advice_context = re.compile(
-        r"\b(?:can help|may help|should|important to|to help|to relieve|to ease|ways to|lifestyle changes|self[- ]care)\b",
+        (
+            r"\b(?:can help|may help|should|important to|to help|to relieve|to ease|ways "
+            r"to|lifestyle changes|self[- ]care)\b"
+        ),
         re.I,
     )
     if "self_care_education" in evidence:
@@ -250,7 +311,10 @@ def classify_passage_evidence(text: str, topic_title: str = "") -> dict[str, Any
             for item in evidence["self_care_education"]
             if not (
                 re.search(
-                    r"\b(?:not|without|too little|too much|lack of)\s+(?:drinking|sleep|rest|exercise|physical activity)\b",
+                    (
+                        r"\b(?:not|without|too little|too much|lack "
+                        r"of)\s+(?:drinking|sleep|rest|exercise|physical activity)\b"
+                    ),
                     item["text"],
                     re.I,
                 )
@@ -271,7 +335,11 @@ def classify_passage_evidence(text: str, topic_title: str = "") -> dict[str, Any
     # not standalone medication-use education. Separate guidance/cautions remain.
     causes_text = {item["text"] for item in evidence.get("causes", [])}
     medication_guidance_cues = re.compile(
-        r"\b(?:should not|shouldn't|side effect|interact|dosage|dose|how to take|may recommend|ask your provider|medicines? to (?:relieve|treat|prevent)|over[- ]the[- ]counter|types of medicines?|pain relievers?)\b",
+        (
+            r"\b(?:should not|shouldn't|side effect|interact|dosage|dose|how to take|may "
+            r"recommend|ask your provider|medicines? to (?:relieve|treat|prevent)|over[- ]the[- "
+            r"]counter|types of medicines?|pain relievers?)\b"
+        ),
         re.I,
     )
     if "medication_education" in evidence:
@@ -334,7 +402,10 @@ def classify_population_metadata(text: str) -> dict[str, Any]:
                     explicitly_sectioned.add(population)
     risk_section = bool(
         re.search(
-            r"\bwho is at risk\b|\b(?:who is|people who are|those at) (?:more likely|at higher risk)\b|\bmore likely to develop\b",
+            (
+                r"\bwho is at risk\b|\b(?:who is|people who are|those at) (?:more likely|at higher "
+                r"risk)\b|\bmore likely to develop\b"
+            ),
             folded,
         )
     )
@@ -393,7 +464,10 @@ def classify_population_metadata(text: str) -> dict[str, Any]:
         applies = ["general"]
         confidence = "medium"
         status = "auto_classified"
-        reason = "Population mention is not treated as an applicability restriction; pregnancy is never inferred from sex-specific wording."
+        reason = (
+            "Population mention is not treated as an applicability restriction; pregnancy is "
+            "never inferred from sex-specific wording."
+        )
     elif mentions == ["sex_specific"]:
         applies = ["sex_specific"]
         confidence = "medium"

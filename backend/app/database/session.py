@@ -17,6 +17,7 @@ if settings.database_url in {"sqlite://", "sqlite:///:memory:"}:
     engine_options["poolclass"] = StaticPool
 engine = create_engine(settings.database_url, **engine_options)
 if settings.database_url.startswith("sqlite"):
+
     @event.listens_for(engine, "connect")
     def enable_sqlite_foreign_keys(connection, _record) -> None:
         cursor = connection.cursor()

@@ -20,6 +20,7 @@ Important methodology:
 - No timestamps are available, so this is not a chronological evaluation.
 - Data are synthetic; this is not clinical validation.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -31,7 +32,6 @@ import numpy as np
 import pandas as pd
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROVIDERS = ROOT / "data" / "synthetic" / "providers_v2.csv"
@@ -74,31 +74,20 @@ def load_data(provider_path: Path, interaction_path: Path):
 def build_content_matrix(providers: pd.DataFrame):
     """Build provider features; specialty is deliberately excluded (hard filter)."""
     categorical = [
-        c for c in ["location", "consultation_type", "languages", "availability_pattern"]
-        if c in providers.columns
+        c for c in ["location", "consultation_type", "languages", "availability_pattern"] if c in providers.columns
     ]
-    numeric = [
-        c for c in ["experience_years", "consultation_fee_inr"]
-        if c in providers.columns
-    ]
+    numeric = [c for c in ["experience_years", "consultation_fee_inr"] if c in providers.columns]
 
-    numeric_values = {
-        col: pd.to_numeric(providers[col], errors="coerce")
-        for col in numeric
-    }
+    numeric_values = {col: pd.to_numeric(providers[col], errors="coerce") for col in numeric}
     records = []
-    for row_idx, (_, row) in enumerate(providers.iterrows()):
+    for _, (_, row) in enumerate(providers.iterrows()):
         features = {}
         for col in categorical:
             value = row[col]
             if pd.isna(value):
                 continue
             if col == "languages":
-                tokens = [
-                    token.strip().lower()
-                    for token in str(value).replace("|", ",").split(",")
-                    if token.strip()
-                ]
+                tokens = [token.strip().lower() for token in str(value).replace("|", ",").split(",") if token.strip()]
                 for token in tokens:
                     features[f"{col}={token}"] = 1.0
             else:
@@ -109,9 +98,7 @@ def build_content_matrix(providers: pd.DataFrame):
             value = pd.to_numeric(row[col], errors="coerce")
             if pd.notna(value) and values.notna().any():
                 low, high = values.min(), values.max()
-                features[f"{col}__scaled"] = (
-                    0.0 if high == low else float((value - low) / (high - low))
-                )
+                features[f"{col}__scaled"] = 0.0 if high == low else float((value - low) / (high - low))
         records.append(features)
 
     vectorizer = DictVectorizer(sparse=True)
@@ -126,10 +113,14 @@ def build_item_cf(training_interactions: pd.DataFrame, provider_ids: list[str]):
             (len(provider_ids), len(provider_ids)), dtype=float
         )
 
-    user_item = pd.crosstab(
-        training_interactions["user_id"],
-        training_interactions["provider_id"],
-    ).reindex(columns=provider_ids, fill_value=0).clip(upper=1)
+    user_item = (
+        pd.crosstab(
+            training_interactions["user_id"],
+            training_interactions["provider_id"],
+        )
+        .reindex(columns=provider_ids, fill_value=0)
+        .clip(upper=1)
+    )
     similarities = cosine_similarity(user_item.T)
     return {pid: i for i, pid in enumerate(provider_ids)}, similarities
 
@@ -149,7 +140,7 @@ def content_scores_for_profile(
     profile_vector = np.asarray(profile_matrix.mean(axis=0)).reshape(1, -1)
     candidate_matrix = content_matrix[[id_to_idx[pid] for pid in candidate_ids]]
     scores = cosine_similarity(profile_vector, candidate_matrix).ravel()
-    return {pid: float(score) for pid, score in zip(candidate_ids, scores)}
+    return {pid: float(score) for pid, score in zip(candidate_ids, scores, strict=True)}
 
 
 def collaborative_scores_for_profile(
@@ -165,10 +156,7 @@ def collaborative_scores_for_profile(
     profile_indices = [cf_index[pid] for pid in profile_ids]
     for pid in candidate_ids:
         candidate_idx = cf_index[pid]
-        scores[pid] = float(np.mean([
-            cf_similarity[profile_idx, candidate_idx]
-            for profile_idx in profile_indices
-        ]))
+        scores[pid] = float(np.mean([cf_similarity[profile_idx, candidate_idx] for profile_idx in profile_indices]))
     return scores
 
 
@@ -227,13 +215,8 @@ def metric_values(ranking: list[str], target_id: str, candidate_count: int):
     }
 
 
-def training_without_target(
-    interactions: pd.DataFrame, user_id: str, target_id: str
-):
-    mask = ~(
-        interactions["user_id"].eq(user_id)
-        & interactions["provider_id"].eq(target_id)
-    )
+def training_without_target(interactions: pd.DataFrame, user_id: str, target_id: str):
+    mask = ~(interactions["user_id"].eq(user_id) & interactions["provider_id"].eq(target_id))
     return interactions.loc[mask].copy()
 
 
@@ -252,20 +235,13 @@ def evaluate_case(
     target_specialty = specialty_by_id[target_id]
 
     # Specialty is treated as an explicit user query constraint.
-    candidates = [
-        pid for pid in provider_ids
-        if specialty_by_id[pid] == target_specialty and pid not in profile_ids
-    ]
+    candidates = [pid for pid in provider_ids if specialty_by_id[pid] == target_specialty and pid not in profile_ids]
     if target_id not in candidates:
         raise RuntimeError(f"Held-out target {target_id} missing from candidate pool.")
 
     cf_index, cf_similarity = build_item_cf(training_interactions, provider_ids)
-    cf_scores = collaborative_scores_for_profile(
-        cf_index, cf_similarity, profile_ids, candidates
-    )
-    content_scores = content_scores_for_profile(
-        content_matrix, id_to_idx, profile_ids, candidates
-    )
+    cf_scores = collaborative_scores_for_profile(cf_index, cf_similarity, profile_ids, candidates)
+    content_scores = content_scores_for_profile(content_matrix, id_to_idx, profile_ids, candidates)
 
     cf_rank = positive_cf_ranking(cf_scores)
     content_rank = sort_by_score(content_scores, candidates)
@@ -291,46 +267,51 @@ def evaluate_case(
     for cf_weight in [0, 20, 40, 60, 80, 100]:
         content_weight = 100 - cf_weight
         strategies[f"rrf_cf_{cf_weight}_content_{content_weight}"] = weighted_rrf(
-            cf_rank, content_rank, candidates,
-            cf_weight / 100.0, content_weight / 100.0,
+            cf_rank,
+            content_rank,
+            candidates,
+            cf_weight / 100.0,
+            content_weight / 100.0,
         )
 
     metric_rows = []
     recommendation_rows = []
     for strategy, ranking in strategies.items():
         values = metric_values(ranking, target_id, len(candidates))
-        metric_rows.append({
-            "case_id": case_id,
-            "user_id": user_id,
-            "target_provider_id": target_id,
-            "target_specialty": target_specialty,
-            "profile_save_count": len(profile_ids),
-            "strategy": strategy,
-            "cf_target_positive": int(cf_scores.get(target_id, 0.0) > 0),
-            "cf_target_score": cf_scores.get(target_id, 0.0),
-            "content_target_score": content_scores.get(target_id, 0.0),
-            **values,
-        })
-        for rank, pid in enumerate(ranking, start=1):
-            recommendation_rows.append({
+        metric_rows.append(
+            {
                 "case_id": case_id,
                 "user_id": user_id,
+                "target_provider_id": target_id,
+                "target_specialty": target_specialty,
+                "profile_save_count": len(profile_ids),
                 "strategy": strategy,
-                "rank": rank,
-                "provider_id": pid,
-                "is_target": int(pid == target_id),
-                "cf_score": cf_scores.get(pid, 0.0),
-                "content_score": content_scores.get(pid, 0.0),
-                "popularity_training_count": popularity_scores.get(pid, 0.0),
-                "is_cf_positive": int(cf_scores.get(pid, 0.0) > 0),
-            })
+                "cf_target_positive": int(cf_scores.get(target_id, 0.0) > 0),
+                "cf_target_score": cf_scores.get(target_id, 0.0),
+                "content_target_score": content_scores.get(target_id, 0.0),
+                **values,
+            }
+        )
+        for rank, pid in enumerate(ranking, start=1):
+            recommendation_rows.append(
+                {
+                    "case_id": case_id,
+                    "user_id": user_id,
+                    "strategy": strategy,
+                    "rank": rank,
+                    "provider_id": pid,
+                    "is_target": int(pid == target_id),
+                    "cf_score": cf_scores.get(pid, 0.0),
+                    "content_score": content_scores.get(pid, 0.0),
+                    "popularity_training_count": popularity_scores.get(pid, 0.0),
+                    "is_cf_positive": int(cf_scores.get(pid, 0.0) > 0),
+                }
+            )
 
     return metric_rows, recommendation_rows, len(candidates)
 
 
-def make_main_cases(
-    providers, interactions, content_matrix, repeats: int, seed: int
-):
+def make_main_cases(providers, interactions, content_matrix, repeats: int, seed: int):
     rng = np.random.default_rng(seed)
     provider_ids = providers["provider_id"].tolist()
     id_to_idx = {pid: i for i, pid in enumerate(provider_ids)}
@@ -352,18 +333,28 @@ def make_main_cases(
 
             case_id = f"{user_id}::{target_id}::split_{repeat_idx + 1}"
             case_metrics, case_recs, candidate_count = evaluate_case(
-                case_id, user_id, target_id, profile_ids, training,
-                providers, content_matrix, id_to_idx, specialty_by_id,
+                case_id,
+                user_id,
+                target_id,
+                profile_ids,
+                training,
+                providers,
+                content_matrix,
+                id_to_idx,
+                specialty_by_id,
             )
             metric_rows.extend(case_metrics)
             recommendation_rows.extend(case_recs)
-            case_metadata.append({
-                "case_id": case_id, "user_id": user_id,
-                "target_provider_id": target_id,
-                "profile_save_count": len(profile_ids),
-                "candidate_count": candidate_count,
-                "split": repeat_idx + 1,
-            })
+            case_metadata.append(
+                {
+                    "case_id": case_id,
+                    "user_id": user_id,
+                    "target_provider_id": target_id,
+                    "profile_save_count": len(profile_ids),
+                    "candidate_count": candidate_count,
+                    "split": repeat_idx + 1,
+                }
+            )
 
     return (
         pd.DataFrame(metric_rows),
@@ -385,9 +376,7 @@ def user_cluster_bootstrap(
 
     for strategy_a, strategy_b in comparisons:
         for metric in metrics_to_compare:
-            subset = metrics_df[
-                metrics_df["strategy"].isin([strategy_a, strategy_b])
-            ]
+            subset = metrics_df[metrics_df["strategy"].isin([strategy_a, strategy_b])]
             wide = subset.pivot_table(
                 index=["user_id", "case_id"],
                 columns="strategy",
@@ -400,31 +389,27 @@ def user_cluster_bootstrap(
             if paired.empty:
                 continue
 
-            user_deltas = (
-                (paired[strategy_a] - paired[strategy_b])
-                .groupby(level="user_id")
-                .mean()
-            )
+            user_deltas = (paired[strategy_a] - paired[strategy_b]).groupby(level="user_id").mean()
             values = user_deltas.to_numpy()
             draws = rng.choice(values, size=(iterations, len(values)), replace=True).mean(axis=1)
-            rows.append({
-                "strategy_a": strategy_a,
-                "strategy_b": strategy_b,
-                "metric": metric,
-                "delta_a_minus_b": float(values.mean()),
-                "ci_2_5": float(np.quantile(draws, 0.025)),
-                "ci_97_5": float(np.quantile(draws, 0.975)),
-                "probability_delta_positive": float(np.mean(draws > 0)),
-                "users": int(len(values)),
-                "paired_cases": int(len(paired)),
-                "bootstrap_iterations": int(iterations),
-            })
+            rows.append(
+                {
+                    "strategy_a": strategy_a,
+                    "strategy_b": strategy_b,
+                    "metric": metric,
+                    "delta_a_minus_b": float(values.mean()),
+                    "ci_2_5": float(np.quantile(draws, 0.025)),
+                    "ci_97_5": float(np.quantile(draws, 0.975)),
+                    "probability_delta_positive": float(np.mean(draws > 0)),
+                    "users": int(len(values)),
+                    "paired_cases": int(len(paired)),
+                    "bootstrap_iterations": int(iterations),
+                }
+            )
     return pd.DataFrame(rows)
 
 
-def cold_start_experiments(
-    providers, interactions, content_matrix, max_profile_size: int, seed: int
-):
+def cold_start_experiments(providers, interactions, content_matrix, max_profile_size: int, seed: int):
     rng = np.random.default_rng(seed)
     provider_ids = providers["provider_id"].tolist()
     id_to_idx = {pid: i for i, pid in enumerate(provider_ids)}
@@ -444,28 +429,18 @@ def cold_start_experiments(
                 if profile_size == 0:
                     profile_ids = []
                 else:
-                    profile_ids = sorted(rng.choice(
-                        available_profile, size=profile_size, replace=False
-                    ).tolist())
+                    profile_ids = sorted(rng.choice(available_profile, size=profile_size, replace=False).tolist())
 
                 # Remove every target-user save not explicitly in the simulated profile.
-                keep_mask = (
-                    ~interactions["user_id"].eq(user_id)
-                    | interactions["provider_id"].isin(profile_ids)
-                )
+                keep_mask = ~interactions["user_id"].eq(user_id) | interactions["provider_id"].isin(profile_ids)
                 training = interactions.loc[keep_mask].copy()
                 # The held-out target must never be part of training.
-                training = training.loc[
-                    ~(
-                        training["user_id"].eq(user_id)
-                        & training["provider_id"].eq(target_id)
-                    )
-                ]
+                training = training.loc[~(training["user_id"].eq(user_id) & training["provider_id"].eq(target_id))]
 
                 candidates = [
-                    pid for pid in provider_ids
-                    if specialty_by_id[pid] == specialty_by_id[target_id]
-                    and pid not in profile_ids
+                    pid
+                    for pid in provider_ids
+                    if specialty_by_id[pid] == specialty_by_id[target_id] and pid not in profile_ids
                 ]
                 if target_id not in candidates:
                     continue
@@ -478,37 +453,31 @@ def cold_start_experiments(
                     strategies = {"zero_history_popularity": pop_rank}
                 else:
                     cf_index, cf_similarity = build_item_cf(training, provider_ids)
-                    cf_scores = collaborative_scores_for_profile(
-                        cf_index, cf_similarity, profile_ids, candidates
-                    )
-                    content_scores = content_scores_for_profile(
-                        content_matrix, id_to_idx, profile_ids, candidates
-                    )
+                    cf_scores = collaborative_scores_for_profile(cf_index, cf_similarity, profile_ids, candidates)
+                    content_scores = content_scores_for_profile(content_matrix, id_to_idx, profile_ids, candidates)
                     cf_rank = positive_cf_ranking(cf_scores)
                     content_rank = sort_by_score(content_scores, candidates)
                     strategies = {
                         "collaborative_only": cf_rank,
-                        "cf_first_content_fallback": (
-                            cf_rank + [pid for pid in content_rank if pid not in cf_rank]
-                        ),
+                        "cf_first_content_fallback": (cf_rank + [pid for pid in content_rank if pid not in cf_rank]),
                         "content_only": content_rank,
                     }
 
                 for strategy, ranking in strategies.items():
-                    rows.append({
-                        "user_id": user_id,
-                        "target_provider_id": target_id,
-                        "profile_save_count": profile_size,
-                        "strategy": strategy,
-                        **metric_values(ranking, target_id, len(candidates)),
-                    })
+                    rows.append(
+                        {
+                            "user_id": user_id,
+                            "target_provider_id": target_id,
+                            "profile_save_count": profile_size,
+                            "strategy": strategy,
+                            **metric_values(ranking, target_id, len(candidates)),
+                        }
+                    )
 
     return pd.DataFrame(rows)
 
 
-def catalog_stress_experiment(
-    providers, interactions, content_matrix, repeats: int, seed: int
-):
+def catalog_stress_experiment(providers, interactions, content_matrix, repeats: int, seed: int):
     """Use a fixed set of target cases and nested candidate subsets per pool size."""
     rng = np.random.default_rng(seed)
     provider_ids = providers["provider_id"].tolist()
@@ -524,30 +493,30 @@ def catalog_stress_experiment(
             target_id = saved[int(rng.integers(0, len(saved)))]
             profile_ids = [pid for pid in saved if pid != target_id]
             all_candidates = [
-                pid for pid in provider_ids
-                if specialty_by_id[pid] == specialty_by_id[target_id]
-                and pid not in profile_ids
+                pid
+                for pid in provider_ids
+                if specialty_by_id[pid] == specialty_by_id[target_id] and pid not in profile_ids
             ]
             if target_id not in all_candidates:
                 continue
 
-            scores = content_scores_for_profile(
-                content_matrix, id_to_idx, profile_ids, all_candidates
-            )
+            scores = content_scores_for_profile(content_matrix, id_to_idx, profile_ids, all_candidates)
             distractors = [pid for pid in all_candidates if pid != target_id]
             rng.shuffle(distractors)
             max_size = min(5, len(all_candidates))
 
             for pool_size in range(2, max_size + 1):
-                selected = [target_id] + distractors[:pool_size - 1]
+                selected = [target_id] + distractors[: pool_size - 1]
                 ranking = sort_by_score(scores, selected)
-                rows.append({
-                    "case_id": f"{user_id}::{target_id}::split_{split + 1}",
-                    "user_id": user_id,
-                    "target_provider_id": target_id,
-                    "candidate_pool_size": pool_size,
-                    **metric_values(ranking, target_id, len(selected)),
-                })
+                rows.append(
+                    {
+                        "case_id": f"{user_id}::{target_id}::split_{split + 1}",
+                        "user_id": user_id,
+                        "target_provider_id": target_id,
+                        "candidate_pool_size": pool_size,
+                        **metric_values(ranking, target_id, len(selected)),
+                    }
+                )
     return pd.DataFrame(rows)
 
 
@@ -565,21 +534,24 @@ def diversity_metrics(recommendations: pd.DataFrame):
                 continue
             shares = counts / counts.sum()
             values = counts.to_numpy(dtype=float)
-            gini = float(
-                np.abs(np.subtract.outer(values, values)).sum()
-                / (2 * len(values) * values.sum())
-            ) if values.sum() else 0.0
-            rows.append({
-                "strategy": strategy,
-                "cutoff": cutoff,
-                "unique_providers": int(counts.size),
-                "catalog_coverage": float(counts.size / catalog_size) if catalog_size else 0.0,
-                "exposures": int(counts.sum()),
-                "gini": gini,
-                "hhi": float((shares ** 2).sum()),
-                "top_5_provider_exposure_share": float(shares.head(5).sum()),
-                "mean_recommendations_per_case": float(top.groupby("case_id").size().mean()),
-            })
+            gini = (
+                float(np.abs(np.subtract.outer(values, values)).sum() / (2 * len(values) * values.sum()))
+                if values.sum()
+                else 0.0
+            )
+            rows.append(
+                {
+                    "strategy": strategy,
+                    "cutoff": cutoff,
+                    "unique_providers": int(counts.size),
+                    "catalog_coverage": float(counts.size / catalog_size) if catalog_size else 0.0,
+                    "exposures": int(counts.sum()),
+                    "gini": gini,
+                    "hhi": float((shares**2).sum()),
+                    "top_5_provider_exposure_share": float(shares.head(5).sum()),
+                    "mean_recommendations_per_case": float(top.groupby("case_id").size().mean()),
+                }
+            )
     return pd.DataFrame(rows)
 
 
@@ -609,18 +581,22 @@ def main():
     recommendations.to_csv(args.output / "strategy_recommendations.csv", index=False)
     cases.to_csv(args.output / "evaluation_cases.csv", index=False)
 
-    summary = main_metrics.groupby("strategy").agg(
-        cases=("case_id", "nunique"),
-        users=("user_id", "nunique"),
-        mean_ndcg=("ndcg", "mean"),
-        mean_map=("map", "mean"),
-        mean_mrr=("mrr", "mean"),
-        hit_at_1=("hit_at_1", "mean"),
-        hit_at_3=("hit_at_3", "mean"),
-        mean_target_rank=("target_rank", "mean"),
-        mean_candidate_count=("candidate_count", "mean"),
-        positive_cf_target_coverage=("cf_target_positive", "mean"),
-    ).reset_index()
+    summary = (
+        main_metrics.groupby("strategy")
+        .agg(
+            cases=("case_id", "nunique"),
+            users=("user_id", "nunique"),
+            mean_ndcg=("ndcg", "mean"),
+            mean_map=("map", "mean"),
+            mean_mrr=("mrr", "mean"),
+            hit_at_1=("hit_at_1", "mean"),
+            hit_at_3=("hit_at_3", "mean"),
+            mean_target_rank=("target_rank", "mean"),
+            mean_candidate_count=("candidate_count", "mean"),
+            positive_cf_target_coverage=("cf_target_positive", "mean"),
+        )
+        .reset_index()
+    )
     summary.to_csv(args.output / "overall_strategy_summary.csv", index=False)
 
     comparisons = [
@@ -631,54 +607,60 @@ def main():
         ("rrf_50_50", "content_only"),
         ("popularity_training_only", "content_only"),
     ]
-    bootstrap = user_cluster_bootstrap(
-        main_metrics, comparisons, args.bootstrap, args.seed + 1
-    )
+    bootstrap = user_cluster_bootstrap(main_metrics, comparisons, args.bootstrap, args.seed + 1)
     bootstrap.to_csv(args.output / "paired_user_bootstrap.csv", index=False)
 
-    specialty = main_metrics.groupby(["strategy", "target_specialty"]).agg(
-        cases=("case_id", "nunique"),
-        mean_ndcg=("ndcg", "mean"),
-        mean_map=("map", "mean"),
-        mean_mrr=("mrr", "mean"),
-        hit_at_1=("hit_at_1", "mean"),
-        hit_at_3=("hit_at_3", "mean"),
-        mean_target_rank=("target_rank", "mean"),
-    ).reset_index()
+    specialty = (
+        main_metrics.groupby(["strategy", "target_specialty"])
+        .agg(
+            cases=("case_id", "nunique"),
+            mean_ndcg=("ndcg", "mean"),
+            mean_map=("map", "mean"),
+            mean_mrr=("mrr", "mean"),
+            hit_at_1=("hit_at_1", "mean"),
+            hit_at_3=("hit_at_3", "mean"),
+            mean_target_rank=("target_rank", "mean"),
+        )
+        .reset_index()
+    )
     specialty.to_csv(args.output / "by_specialty_summary.csv", index=False)
 
     diversity = diversity_metrics(recommendations)
     diversity.to_csv(args.output / "exposure_diversity_summary.csv", index=False)
 
-    cold = cold_start_experiments(
-        providers, interactions, content_matrix, args.max_profile_size, args.seed + 2
-    )
+    cold = cold_start_experiments(providers, interactions, content_matrix, args.max_profile_size, args.seed + 2)
     cold.to_csv(args.output / "cold_start_profile_size_cases.csv", index=False)
-    cold_summary = cold.groupby(["profile_save_count", "strategy"]).agg(
-        cases=("target_provider_id", "size"),
-        users=("user_id", "nunique"),
-        mean_ndcg=("ndcg", "mean"),
-        mean_map=("map", "mean"),
-        mean_mrr=("mrr", "mean"),
-        hit_at_1=("hit_at_1", "mean"),
-        hit_at_3=("hit_at_3", "mean"),
-        mean_target_rank=("target_rank", "mean"),
-    ).reset_index()
+    cold_summary = (
+        cold.groupby(["profile_save_count", "strategy"])
+        .agg(
+            cases=("target_provider_id", "size"),
+            users=("user_id", "nunique"),
+            mean_ndcg=("ndcg", "mean"),
+            mean_map=("map", "mean"),
+            mean_mrr=("mrr", "mean"),
+            hit_at_1=("hit_at_1", "mean"),
+            hit_at_3=("hit_at_3", "mean"),
+            mean_target_rank=("target_rank", "mean"),
+        )
+        .reset_index()
+    )
     cold_summary.to_csv(args.output / "cold_start_profile_size_summary.csv", index=False)
 
-    catalog = catalog_stress_experiment(
-        providers, interactions, content_matrix, args.repeats, args.seed + 3
-    )
+    catalog = catalog_stress_experiment(providers, interactions, content_matrix, args.repeats, args.seed + 3)
     catalog.to_csv(args.output / "catalog_size_stress_cases.csv", index=False)
-    catalog_summary = catalog.groupby("candidate_pool_size").agg(
-        cases=("case_id", "nunique"),
-        mean_ndcg=("ndcg", "mean"),
-        mean_map=("map", "mean"),
-        mean_mrr=("mrr", "mean"),
-        hit_at_1=("hit_at_1", "mean"),
-        hit_at_3=("hit_at_3", "mean"),
-        mean_target_rank=("target_rank", "mean"),
-    ).reset_index()
+    catalog_summary = (
+        catalog.groupby("candidate_pool_size")
+        .agg(
+            cases=("case_id", "nunique"),
+            mean_ndcg=("ndcg", "mean"),
+            mean_map=("map", "mean"),
+            mean_mrr=("mrr", "mean"),
+            hit_at_1=("hit_at_1", "mean"),
+            hit_at_3=("hit_at_3", "mean"),
+            mean_target_rank=("target_rank", "mean"),
+        )
+        .reset_index()
+    )
     catalog_summary.to_csv(args.output / "catalog_size_stress_summary.csv", index=False)
 
     metadata = {
@@ -706,9 +688,7 @@ def main():
         ],
         "seed": int(args.seed),
     }
-    (args.output / "run_metadata.json").write_text(
-        json.dumps(metadata, indent=2), encoding="utf-8"
-    )
+    (args.output / "run_metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
 
     print("\nLeakage-free experiments completed.")
     print(f"Output folder: {args.output}")

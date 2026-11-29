@@ -55,11 +55,7 @@ DEEPER_SUMMARY_QUERIES = ("headache", "abdominal pain", "healthy living")
 
 
 def contains_self_care_evidence(text: str) -> bool:
-    return any(
-        _is_self_care(sentence.strip())
-        for sentence in re.split(r"(?<=[.!?])\s+|\n", text)
-        if sentence.strip()
-    )
+    return any(_is_self_care(sentence.strip()) for sentence in re.split(r"(?<=[.!?])\s+|\n", text) if sentence.strip())
 
 
 def run() -> dict:
@@ -158,11 +154,7 @@ def run() -> dict:
                     *body["warning_signs"],
                     body["professional_care"],
                 ]
-                citation_numbers = {
-                    int(number)
-                    for field in cited_fields
-                    for number in re.findall(r"\[(\d+)\]", field)
-                }
+                citation_numbers = {int(number) for field in cited_fields for number in re.findall(r"\[(\d+)\]", field)}
                 citation_sources = body["sources"]
                 citations_reference_returned_sources = bool(citation_numbers) and citation_numbers.issubset(
                     set(range(1, len(citation_sources) + 1))
@@ -171,8 +163,7 @@ def run() -> dict:
                     source["url"].startswith("https://medlineplus.gov/") for source in citation_sources
                 )
                 citations_use_retrieved_web_or_local_source = bool(citation_sources) and all(
-                    source["url"] in selected_urls
-                    or source["provider"] == "local knowledge base"
+                    source["url"] in selected_urls or source["provider"] == "local knowledge base"
                     for source in citation_sources
                 )
                 cases.append(

@@ -102,7 +102,8 @@ def _known_topic_aliases(topic: str | None) -> set[str]:
 
 def _population(question: str, title: str, text: str, metadata: dict[str, Any]) -> tuple[bool, str, str]:
     query_populations = {
-        name for name, terms in POPULATION_TERMS.items()
+        name
+        for name, terms in POPULATION_TERMS.items()
         if any(re.search(rf"\b{re.escape(term)}\b", question.casefold()) for term in terms)
     }
     applies = set(metadata.get("applies_to", []))
@@ -120,7 +121,8 @@ def _population(question: str, title: str, text: str, metadata: dict[str, Any]) 
             confidence = "medium"
         else:
             title_groups = {
-                name for name, terms in POPULATION_TERMS.items()
+                name
+                for name, terms in POPULATION_TERMS.items()
                 if any(re.search(rf"\b{re.escape(term)}\b", title.casefold()) for term in terms)
             }
             applies = title_groups or {"general"}
@@ -129,9 +131,18 @@ def _population(question: str, title: str, text: str, metadata: dict[str, Any]) 
         return False, "population_uncertain", "Passage population applicability is unresolved; excluded pending review."
     specific_applies = applies - {"general"}
     if not query_populations and specific_applies:
-        return False, "unspecified_general_population", f"Passage is scoped to {sorted(specific_applies)} and the query did not specify that population."
+        return (
+            False,
+            "unspecified_general_population",
+            f"Passage is scoped to {sorted(specific_applies)} and the query did not specify that population.",
+        )
     if query_populations and specific_applies and not (query_populations & specific_applies):
-        return False, "population_mismatch", f"Query population {sorted(query_populations)} does not match passage applicability {sorted(specific_applies)}."
+        return (
+            False,
+            "population_mismatch",
+            f"Query population {sorted(query_populations)} does not match passage "
+            f"applicability {sorted(specific_applies)}.",
+        )
     # A population-specific question needs wording that actually addresses that
     # population. Generic advice can still be used, but cannot stand in for
     # pregnancy or sex-specific evidence.
@@ -139,8 +150,16 @@ def _population(question: str, title: str, text: str, metadata: dict[str, Any]) 
     addressed = mentions | caveats | specific_applies
     missing_specialized = specialized_query - addressed
     if missing_specialized:
-        return False, "population_not_addressed", f"Passage does not address requested population detail {sorted(missing_specialized)}."
-    return True, "matched_population_or_general", "Passage applicability matches; mentions and caveats remain separately recorded."
+        return (
+            False,
+            "population_not_addressed",
+            f"Passage does not address requested population detail {sorted(missing_specialized)}.",
+        )
+    return (
+        True,
+        "matched_population_or_general",
+        "Passage applicability matches; mentions and caveats remain separately recorded.",
+    )
 
 
 @dataclass(frozen=True)
@@ -175,9 +194,7 @@ def assess_source_relevance(
     body = f"{title} {text}".casefold()
     query_norm = " ".join(re.findall(r"[a-z0-9]+", question.casefold()))
     normalized_title = " ".join(re.findall(r"[a-z0-9]+", title_norm))
-    exact_title_in_query = bool(
-        normalized_title and re.search(rf"\b{re.escape(normalized_title)}\b", query_norm)
-    )
+    exact_title_in_query = bool(normalized_title and re.search(rf"\b{re.escape(normalized_title)}\b", query_norm))
     aliases = _known_topic_aliases(analysis.topic)
     alias_match = sorted(alias for alias in aliases if alias and alias in title_norm)
     related_aliases = (
@@ -271,7 +288,8 @@ def assess_source_relevance(
     )
     reasons = []
     topic_reason = (
-        f"matched title via {', '.join(alias_match or related_match) if alias_match or related_match else 'exact source title in query'}"
+        f"matched title via "
+        f"{', '.join(alias_match or related_match) if alias_match or related_match else 'exact source title in query'}"
         if topic_match
         else "did not match the source title"
     )

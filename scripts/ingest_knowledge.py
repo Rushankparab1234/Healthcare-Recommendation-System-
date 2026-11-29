@@ -13,9 +13,7 @@ from app.services.knowledge import (
     ingest_local_sources,
 )
 
-parser = argparse.ArgumentParser(
-    description="Index curated source text or refresh from its linked source pages."
-)
+parser = argparse.ArgumentParser(description="Index curated source text or refresh from its linked source pages.")
 parser.add_argument(
     "--refresh",
     action="store_true",

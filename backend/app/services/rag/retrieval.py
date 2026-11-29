@@ -297,7 +297,17 @@ def has_migraine_context(query: str) -> bool:
 def classify_query(query: str) -> str:
     normalized = " ".join(query.casefold().replace("’", "'").split())
     # Most specific symptom and condition intents win over broad wellness terms.
-    for intent in ("abdominal_pain", "common_cold", "dehydration", "cough", "headache", "chest_pain", "fever", "sore_throat", "back_pain"):
+    for intent in (
+        "abdominal_pain",
+        "common_cold",
+        "dehydration",
+        "cough",
+        "headache",
+        "chest_pain",
+        "fever",
+        "sore_throat",
+        "back_pain",
+    ):
         if any(term in normalized for term in INTENT_TERMS[intent]):
             return intent
     condition = classify_condition_context(query).condition
@@ -380,9 +390,19 @@ def _supports_question_intent(
         # A bare occurrence of "cause" (e.g. "treatment depends on the cause")
         # is not evidence explaining causes. Require a causal assertion/list cue.
         "common_causes": (
-            "causes include", "cause include", "cause most", "causes most",
-            "caused by", "due to", "result from", "because of", "can cause", "may cause",
-            "risk factors include", "common causes", "other causes",
+            "causes include",
+            "cause include",
+            "cause most",
+            "causes most",
+            "caused by",
+            "due to",
+            "result from",
+            "because of",
+            "can cause",
+            "may cause",
+            "risk factors include",
+            "common causes",
+            "other causes",
         ),
         "self_care": (
             "self-care",
@@ -438,10 +458,7 @@ def _supports_question_intent(
         for intent in query_intents
         if evidence_cues.get(intent) is None
         or any(cue in text for cue in evidence_cues[intent])
-        or (
-            intent == "common_causes"
-            and re.search(r"\bcauses? of [^.!?]{1,80}\binclude\b", text)
-        )
+        or (intent == "common_causes" and re.search(r"\bcauses? of [^.!?]{1,80}\binclude\b", text))
     ]
     if matched_intents:
         return True
@@ -519,19 +536,39 @@ def _chunks() -> list[dict[str, Any]]:
         chunks = document.get("chunks") or chunk_text(document.get("content", ""))
         passage_records = document.get("passages") or []
         for index, text in enumerate(chunks):
-            passage = passage_records[index] if index < len(passage_records) and passage_records[index].get("text") == text else {}
+            passage = (
+                passage_records[index]
+                if index < len(passage_records) and passage_records[index].get("text") == text
+                else {}
+            )
             passage_evidence = (
-                {key: passage.get(key) for key in (
-                    "supported_intents", "intent_evidence", "classification_status", "classification_note",
-                ) if key in passage}
+                {
+                    key: passage.get(key)
+                    for key in (
+                        "supported_intents",
+                        "intent_evidence",
+                        "classification_status",
+                        "classification_note",
+                    )
+                    if key in passage
+                }
                 if passage
                 else classify_passage_evidence(text, document.get("title", ""))
             )
             passage_population = (
-                {key: passage[key] for key in (
-                    "applies_to", "population_mentions", "caveats_for", "population_scope_confidence",
-                    "population_review_status", "population_classification_reason", "population_override",
-                ) if key in passage}
+                {
+                    key: passage[key]
+                    for key in (
+                        "applies_to",
+                        "population_mentions",
+                        "caveats_for",
+                        "population_scope_confidence",
+                        "population_review_status",
+                        "population_classification_reason",
+                        "population_override",
+                    )
+                    if key in passage
+                }
                 if passage and "applies_to" in passage
                 else classify_population_metadata(text)
             )
@@ -674,7 +711,9 @@ def retrieve_chunks(
         ranking = {
             "topic_relevance": float(bool(dimensions.get("topic_match"))),
             "intent_relevance": round(intent_score, 4),
-            "population_relevance": float(dimensions.get("population", {}).get("status") == "matched_population_or_general"),
+            "population_relevance": float(
+                dimensions.get("population", {}).get("status") == "matched_population_or_general"
+            ),
             "evidence_quality": quality_score,
             "freshness": freshness_score,
         }

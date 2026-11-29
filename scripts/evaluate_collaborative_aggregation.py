@@ -110,6 +110,7 @@ def rank_candidates(
     Rounding only the sorting key prevents floating-point noise from breaking
     ties. Original scores are retained in the output CSV.
     """
+
     def ranking_score(score: float) -> float:
         # Sum is exactly a positive scalar multiple of mean for a fixed case.
         # Normalize it back to mean scale before sorting to guarantee the same
@@ -126,14 +127,9 @@ def rank_candidates(
 
 def main() -> None:
     if not PROVIDERS_PATH.exists():
-        raise FileNotFoundError(
-            f"Provider file not found: {PROVIDERS_PATH}\n"
-            "Expected data/synthetic/providers_v2.csv."
-        )
+        raise FileNotFoundError(f"Provider file not found: {PROVIDERS_PATH}\nExpected data/synthetic/providers_v2.csv.")
     if not INTERACTIONS_PATH.exists():
-        raise FileNotFoundError(
-            f"Interaction file not found: {INTERACTIONS_PATH}"
-        )
+        raise FileNotFoundError(f"Interaction file not found: {INTERACTIONS_PATH}")
 
     providers = pd.read_csv(PROVIDERS_PATH)
     interactions = pd.read_csv(INTERACTIONS_PATH)
@@ -145,13 +141,9 @@ def main() -> None:
     missing_interaction_columns = required_interaction_columns - set(interactions.columns)
 
     if missing_provider_columns:
-        raise ValueError(
-            f"providers_v2.csv missing columns: {sorted(missing_provider_columns)}"
-        )
+        raise ValueError(f"providers_v2.csv missing columns: {sorted(missing_provider_columns)}")
     if missing_interaction_columns:
-        raise ValueError(
-            f"interactions.csv missing columns: {sorted(missing_interaction_columns)}"
-        )
+        raise ValueError(f"interactions.csv missing columns: {sorted(missing_interaction_columns)}")
 
     providers = providers.copy()
     interactions = interactions.copy()
@@ -159,9 +151,7 @@ def main() -> None:
     providers["provider_id"] = providers["provider_id"].astype(str).str.strip()
     interactions["provider_id"] = interactions["provider_id"].astype(str).str.strip()
     interactions["user_id"] = interactions["user_id"].astype(str).str.strip()
-    interactions["interaction"] = (
-        interactions["interaction"].fillna("").astype(str).str.strip().str.casefold()
-    )
+    interactions["interaction"] = interactions["interaction"].fillna("").astype(str).str.strip().str.casefold()
 
     if providers["provider_id"].duplicated().any():
         raise ValueError("Provider IDs must be unique.")
@@ -201,9 +191,7 @@ def main() -> None:
                     f"{target_provider_id}. This case should not be eligible."
                 )
 
-            similarity_to_saved = model.item_similarity.loc[
-                :, saved_provider_ids
-            ]
+            similarity_to_saved = model.item_similarity.loc[:, saved_provider_ids]
 
             # Exclude providers already saved by this user.
             candidate_ids = [
@@ -241,46 +229,55 @@ def main() -> None:
                     k=TOP_K,
                 )
 
-                case_metrics.append({
-                    "case_id": evaluation_case_number,
-                    "user_id": user_id,
-                    "target_provider_id": target_provider_id,
-                    "strategy": strategy,
-                    "saved_provider_count": len(saved_provider_ids),
-                    "candidate_count_before_top_k": len(ranked_ids),
-                    "recommended_count": min(len(ranked_ids), TOP_K),
-                    "target_score": (
-                        next(
-                            (score for provider_id, score in scored_candidates
-                             if provider_id == target_provider_id),
-                            0.0,
-                        )
-                    ),
-                    "target_found": bool(metric_values["target_found"]),
-                    **metric_values,
-                })
+                case_metrics.append(
+                    {
+                        "case_id": evaluation_case_number,
+                        "user_id": user_id,
+                        "target_provider_id": target_provider_id,
+                        "strategy": strategy,
+                        "saved_provider_count": len(saved_provider_ids),
+                        "candidate_count_before_top_k": len(ranked_ids),
+                        "recommended_count": min(len(ranked_ids), TOP_K),
+                        "target_score": (
+                            next(
+                                (
+                                    score
+                                    for provider_id, score in scored_candidates
+                                    if provider_id == target_provider_id
+                                ),
+                                0.0,
+                            )
+                        ),
+                        "target_found": bool(metric_values["target_found"]),
+                        **metric_values,
+                    }
+                )
 
                 for rank, (provider_id, score) in enumerate(scored_candidates, start=1):
-                    score_rows.append({
-                        "case_id": evaluation_case_number,
-                        "user_id": user_id,
-                        "target_provider_id": target_provider_id,
-                        "strategy": strategy,
-                        "provider_id": provider_id,
-                        "score": score,
-                        "rank": rank,
-                        "is_target": provider_id == target_provider_id,
-                    })
+                    score_rows.append(
+                        {
+                            "case_id": evaluation_case_number,
+                            "user_id": user_id,
+                            "target_provider_id": target_provider_id,
+                            "strategy": strategy,
+                            "provider_id": provider_id,
+                            "score": score,
+                            "rank": rank,
+                            "is_target": provider_id == target_provider_id,
+                        }
+                    )
 
                 for rank, provider_id in enumerate(ranked_ids[:TOP_K], start=1):
-                    ranking_rows.append({
-                        "case_id": evaluation_case_number,
-                        "user_id": user_id,
-                        "target_provider_id": target_provider_id,
-                        "strategy": strategy,
-                        "rank": rank,
-                        "provider_id": provider_id,
-                    })
+                    ranking_rows.append(
+                        {
+                            "case_id": evaluation_case_number,
+                            "user_id": user_id,
+                            "target_provider_id": target_provider_id,
+                            "strategy": strategy,
+                            "rank": rank,
+                            "provider_id": provider_id,
+                        }
+                    )
 
             # The sum and mean rankings should be identical for a fixed user case.
             if case_strategy_rankings["mean"] != case_strategy_rankings["sum"]:
@@ -295,9 +292,7 @@ def main() -> None:
     rankings = pd.DataFrame(ranking_rows)
 
     if cases.empty:
-        raise RuntimeError(
-            "No evaluation cases generated. Check that users have at least two saves."
-        )
+        raise RuntimeError("No evaluation cases generated. Check that users have at least two saves.")
 
     summary = (
         cases.groupby("strategy")
@@ -318,14 +313,14 @@ def main() -> None:
     catalog_size = providers["provider_id"].nunique()
     coverage_rows = []
     for strategy in STRATEGIES:
-        strategy_ids = rankings.loc[
-            rankings["strategy"] == strategy, "provider_id"
-        ].nunique()
-        coverage_rows.append({
-            "strategy": strategy,
-            "catalog_coverage_at_5": strategy_ids / catalog_size if catalog_size else 0.0,
-            "unique_providers_recommended": strategy_ids,
-        })
+        strategy_ids = rankings.loc[rankings["strategy"] == strategy, "provider_id"].nunique()
+        coverage_rows.append(
+            {
+                "strategy": strategy,
+                "catalog_coverage_at_5": strategy_ids / catalog_size if catalog_size else 0.0,
+                "unique_providers_recommended": strategy_ids,
+            }
+        )
     coverage = pd.DataFrame(coverage_rows)
     summary = summary.merge(coverage, on="strategy", how="left")
 
@@ -334,9 +329,7 @@ def main() -> None:
         columns="strategy",
         values="target_rank_full",
     )
-    mean_sum_rank_identical = bool(
-        pivot["mean"].fillna(-1).equals(pivot["sum"].fillna(-1))
-    )
+    mean_sum_rank_identical = bool(pivot["mean"].fillna(-1).equals(pivot["sum"].fillna(-1)))
 
     target_scores = cases.pivot(
         index="case_id",
@@ -348,38 +341,39 @@ def main() -> None:
             target_scores["sum"].to_numpy(),
             target_scores["mean"].to_numpy()
             * cases.drop_duplicates("case_id")
-                  .set_index("case_id")
-                  .loc[target_scores.index, "saved_provider_count"].to_numpy(),
+            .set_index("case_id")
+            .loc[target_scores.index, "saved_provider_count"]
+            .to_numpy(),
             rtol=1e-9,
             atol=1e-12,
         )
     )
 
-    diagnostics = pd.DataFrame([
-        {"diagnostic": "evaluation_cases", "value": cases["case_id"].nunique()},
-        {"diagnostic": "eligible_users", "value": len(eligible_users)},
-        {"diagnostic": "provider_catalog_size", "value": catalog_size},
-        {"diagnostic": "positive_save_interactions", "value": len(saves)},
-        {"diagnostic": "mean_sum_rankings_identical", "value": mean_sum_rank_identical},
-        {"diagnostic": "sum_equals_mean_times_saved_count", "value": mean_sum_target_scores_scaled},
-        {
-            "diagnostic": "mean_max_top5_order_identical_cases",
-            "value": int(
-                sum(
-                    1
-                    for case_id in cases["case_id"].unique()
-                    if rankings[
-                        (rankings["case_id"] == case_id)
-                        & (rankings["strategy"] == "mean")
-                    ]["provider_id"].tolist()
-                    == rankings[
-                        (rankings["case_id"] == case_id)
-                        & (rankings["strategy"] == "max")
-                    ]["provider_id"].tolist()
-                )
-            ),
-        },
-    ])
+    diagnostics = pd.DataFrame(
+        [
+            {"diagnostic": "evaluation_cases", "value": cases["case_id"].nunique()},
+            {"diagnostic": "eligible_users", "value": len(eligible_users)},
+            {"diagnostic": "provider_catalog_size", "value": catalog_size},
+            {"diagnostic": "positive_save_interactions", "value": len(saves)},
+            {"diagnostic": "mean_sum_rankings_identical", "value": mean_sum_rank_identical},
+            {"diagnostic": "sum_equals_mean_times_saved_count", "value": mean_sum_target_scores_scaled},
+            {
+                "diagnostic": "mean_max_top5_order_identical_cases",
+                "value": int(
+                    sum(
+                        1
+                        for case_id in cases["case_id"].unique()
+                        if rankings[(rankings["case_id"] == case_id) & (rankings["strategy"] == "mean")][
+                            "provider_id"
+                        ].tolist()
+                        == rankings[(rankings["case_id"] == case_id) & (rankings["strategy"] == "max")][
+                            "provider_id"
+                        ].tolist()
+                    )
+                ),
+            },
+        ]
+    )
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     summary_path = OUTPUT_DIR / "collaborative_aggregation_summary.csv"

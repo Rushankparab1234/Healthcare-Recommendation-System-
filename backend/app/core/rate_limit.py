@@ -50,11 +50,7 @@ def rate_limit(scope: str):
         settings = get_settings()
         if not settings.rate_limit_enabled:
             return
-        limit = (
-            settings.rate_limit_auth_per_minute
-            if scope == "auth"
-            else settings.rate_limit_api_per_minute
-        )
+        limit = settings.rate_limit_auth_per_minute if scope == "auth" else settings.rate_limit_api_per_minute
         key = f"{scope}:{_client_identifier(request)}"
         rate_limiter.check(key=key, max_requests=limit, window_seconds=60)
 

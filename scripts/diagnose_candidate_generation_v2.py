@@ -22,9 +22,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from ai_engine.recommendation.content_based import ContentBasedRecommender
 from ai_engine.recommendation.collaborative import CollaborativeFilteringRecommender
-
+from ai_engine.recommendation.content_based import ContentBasedRecommender
 
 PROVIDERS_PATH = PROJECT_ROOT / "data" / "synthetic" / "providers_v2.csv"
 INTERACTIONS_PATH = PROJECT_ROOT / "data" / "synthetic" / "interactions.csv"
@@ -134,11 +133,13 @@ def main() -> None:
             )
 
             content_results = [
-                item for item in content_results
+                item
+                for item in content_results
                 if normalize_text(get_provider_dict(item).get("specialty")) == normalize_text(specialty)
             ]
             collaborative_results = [
-                item for item in collaborative_results
+                item
+                for item in collaborative_results
                 if normalize_text(get_provider_dict(item).get("specialty")) == normalize_text(specialty)
             ]
 
@@ -160,87 +161,97 @@ def main() -> None:
             )
             user_saved_ids = set(
                 train_interactions.loc[
-                    (train_interactions["user_id"] == user_id)
-                    & (train_interactions["interaction"] == "save"),
+                    (train_interactions["user_id"] == user_id) & (train_interactions["interaction"] == "save"),
                     "provider_id",
                 ].astype(str)
             )
             eligible_specialty_ids = specialty_catalog_ids - user_saved_ids
 
-            target_rank_content = (
-                next((i for i, item in enumerate(content_results, 1)
-                      if get_provider_id(item) == target_provider_id), np.nan)
+            target_rank_content = next(
+                (i for i, item in enumerate(content_results, 1) if get_provider_id(item) == target_provider_id), np.nan
             )
-            target_rank_collab = (
-                next((i for i, item in enumerate(collaborative_results, 1)
-                      if get_provider_id(item) == target_provider_id), np.nan)
+            target_rank_collab = next(
+                (i for i, item in enumerate(collaborative_results, 1) if get_provider_id(item) == target_provider_id),
+                np.nan,
             )
 
-            case_rows.append({
-                "user_id": user_id,
-                "target_provider_id": target_provider_id,
-                "specialty": specialty,
-                "specialty_catalog_size": len(specialty_catalog_ids),
-                "user_saved_count_in_specialty": len(specialty_catalog_ids & user_saved_ids),
-                "eligible_unsaved_specialty_count": len(eligible_specialty_ids),
-                "content_candidate_count": len(content_ids),
-                "collaborative_candidate_count": len(collab_ids),
-                "shared_candidate_count": len(intersection_ids),
-                "content_only_candidate_count": len(content_only_ids),
-                "collaborative_only_candidate_count": len(collab_only_ids),
-                "content_candidate_recall_of_eligible": (
-                    len(content_ids & eligible_specialty_ids) / len(eligible_specialty_ids)
-                    if eligible_specialty_ids else np.nan
-                ),
-                "collaborative_candidate_recall_of_eligible": (
-                    len(collab_ids & eligible_specialty_ids) / len(eligible_specialty_ids)
-                    if eligible_specialty_ids else np.nan
-                ),
-                "collaborative_coverage_of_content": (
-                    len(intersection_ids) / len(content_ids) if content_ids else np.nan
-                ),
-                "candidate_jaccard": (
-                    len(intersection_ids) / len(union_ids) if union_ids else np.nan
-                ),
-                "target_rank_content": target_rank_content,
-                "target_rank_collaborative": target_rank_collab,
-                "target_found_content": target_provider_id in content_ids,
-                "target_found_collaborative": target_provider_id in collab_ids,
-                "content_candidate_ids": "|".join(sorted(content_ids)),
-                "collaborative_candidate_ids": "|".join(sorted(collab_ids)),
-                "content_only_candidate_ids": "|".join(sorted(content_only_ids)),
-                "collaborative_only_candidate_ids": "|".join(sorted(collab_only_ids)),
-            })
+            case_rows.append(
+                {
+                    "user_id": user_id,
+                    "target_provider_id": target_provider_id,
+                    "specialty": specialty,
+                    "specialty_catalog_size": len(specialty_catalog_ids),
+                    "user_saved_count_in_specialty": len(specialty_catalog_ids & user_saved_ids),
+                    "eligible_unsaved_specialty_count": len(eligible_specialty_ids),
+                    "content_candidate_count": len(content_ids),
+                    "collaborative_candidate_count": len(collab_ids),
+                    "shared_candidate_count": len(intersection_ids),
+                    "content_only_candidate_count": len(content_only_ids),
+                    "collaborative_only_candidate_count": len(collab_only_ids),
+                    "content_candidate_recall_of_eligible": (
+                        len(content_ids & eligible_specialty_ids) / len(eligible_specialty_ids)
+                        if eligible_specialty_ids
+                        else np.nan
+                    ),
+                    "collaborative_candidate_recall_of_eligible": (
+                        len(collab_ids & eligible_specialty_ids) / len(eligible_specialty_ids)
+                        if eligible_specialty_ids
+                        else np.nan
+                    ),
+                    "collaborative_coverage_of_content": (
+                        len(intersection_ids) / len(content_ids) if content_ids else np.nan
+                    ),
+                    "candidate_jaccard": (len(intersection_ids) / len(union_ids) if union_ids else np.nan),
+                    "target_rank_content": target_rank_content,
+                    "target_rank_collaborative": target_rank_collab,
+                    "target_found_content": target_provider_id in content_ids,
+                    "target_found_collaborative": target_provider_id in collab_ids,
+                    "content_candidate_ids": "|".join(sorted(content_ids)),
+                    "collaborative_candidate_ids": "|".join(sorted(collab_ids)),
+                    "content_only_candidate_ids": "|".join(sorted(content_only_ids)),
+                    "collaborative_only_candidate_ids": "|".join(sorted(collab_only_ids)),
+                }
+            )
 
             for provider_id in sorted(union_ids):
                 content_item = content_map.get(provider_id, {})
                 collab_item = collab_map.get(provider_id, {})
                 provider_row = providers[providers["provider_id"] == provider_id]
-                provider_name = (
-                    str(provider_row.iloc[0]["name"]) if not provider_row.empty else ""
+                provider_name = str(provider_row.iloc[0]["name"]) if not provider_row.empty else ""
+                membership_rows.append(
+                    {
+                        "user_id": user_id,
+                        "target_provider_id": target_provider_id,
+                        "specialty": specialty,
+                        "provider_id": provider_id,
+                        "provider_name": provider_name,
+                        "in_content_candidates": provider_id in content_ids,
+                        "in_collaborative_candidates": provider_id in collab_ids,
+                        "content_score": get_score(content_item, ("content_score", "score")),
+                        "collaborative_score": get_score(collab_item, ("collaborative_score", "score")),
+                        "content_rank": (
+                            next(
+                                (
+                                    i
+                                    for i, item in enumerate(content_results, 1)
+                                    if get_provider_id(item) == provider_id
+                                ),
+                                np.nan,
+                            )
+                        ),
+                        "collaborative_rank": (
+                            next(
+                                (
+                                    i
+                                    for i, item in enumerate(collaborative_results, 1)
+                                    if get_provider_id(item) == provider_id
+                                ),
+                                np.nan,
+                            )
+                        ),
+                        "is_heldout_target": provider_id == target_provider_id,
+                    }
                 )
-                membership_rows.append({
-                    "user_id": user_id,
-                    "target_provider_id": target_provider_id,
-                    "specialty": specialty,
-                    "provider_id": provider_id,
-                    "provider_name": provider_name,
-                    "in_content_candidates": provider_id in content_ids,
-                    "in_collaborative_candidates": provider_id in collab_ids,
-                    "content_score": get_score(content_item, ("content_score", "score")),
-                    "collaborative_score": get_score(
-                        collab_item, ("collaborative_score", "score")
-                    ),
-                    "content_rank": (
-                        next((i for i, item in enumerate(content_results, 1)
-                              if get_provider_id(item) == provider_id), np.nan)
-                    ),
-                    "collaborative_rank": (
-                        next((i for i, item in enumerate(collaborative_results, 1)
-                              if get_provider_id(item) == provider_id), np.nan)
-                    ),
-                    "is_heldout_target": provider_id == target_provider_id,
-                })
 
     cases = pd.DataFrame(case_rows)
     membership = pd.DataFrame(membership_rows)
@@ -269,18 +280,27 @@ def main() -> None:
     summary_rows = []
     for col in numeric_cols:
         summary_rows.append({"diagnostic": col, "value": cases[col].mean()})
-    summary_rows.extend([
-        {"diagnostic": "cases_with_collaborative_only_candidates",
-         "value": int((cases["collaborative_only_candidate_count"] > 0).sum())},
-        {"diagnostic": "cases_with_identical_candidate_sets",
-         "value": int((cases["candidate_jaccard"] == 1.0).sum())},
-        {"diagnostic": "cases_target_found_by_content",
-         "value": int(cases["target_found_content"].sum())},
-        {"diagnostic": "cases_target_found_by_collaborative",
-         "value": int(cases["target_found_collaborative"].sum())},
-        {"diagnostic": "cases_target_missing_from_collaborative",
-         "value": int((~cases["target_found_collaborative"]).sum())},
-    ])
+    summary_rows.extend(
+        [
+            {
+                "diagnostic": "cases_with_collaborative_only_candidates",
+                "value": int((cases["collaborative_only_candidate_count"] > 0).sum()),
+            },
+            {
+                "diagnostic": "cases_with_identical_candidate_sets",
+                "value": int((cases["candidate_jaccard"] == 1.0).sum()),
+            },
+            {"diagnostic": "cases_target_found_by_content", "value": int(cases["target_found_content"].sum())},
+            {
+                "diagnostic": "cases_target_found_by_collaborative",
+                "value": int(cases["target_found_collaborative"].sum()),
+            },
+            {
+                "diagnostic": "cases_target_missing_from_collaborative",
+                "value": int((~cases["target_found_collaborative"]).sum()),
+            },
+        ]
+    )
     summary = pd.DataFrame(summary_rows)
 
     specialty_summary = (

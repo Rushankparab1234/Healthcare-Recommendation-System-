@@ -108,9 +108,7 @@ def main() -> None:
 
     interactions["provider_id"] = interactions["provider_id"].astype(str).str.strip()
     interactions["user_id"] = interactions["user_id"].astype(str).str.strip()
-    interactions["interaction"] = (
-        interactions["interaction"].fillna("").astype(str).str.strip().str.casefold()
-    )
+    interactions["interaction"] = interactions["interaction"].fillna("").astype(str).str.strip().str.casefold()
 
     if providers["provider_id"].duplicated().any():
         raise ValueError("Provider IDs must be unique.")
@@ -146,15 +144,11 @@ def main() -> None:
 
             saved_ids = model._get_saved_provider_ids(user_id)
             if not saved_ids:
-                raise RuntimeError(
-                    f"User {user_id} has no saved providers after holding out {target_id}."
-                )
+                raise RuntimeError(f"User {user_id} has no saved providers after holding out {target_id}.")
 
             saved_id_set = set(saved_ids)
 
-            specialty_catalog = providers[
-                providers["specialty_normalized"] == target_specialty_normalized
-            ]
+            specialty_catalog = providers[providers["specialty_normalized"] == target_specialty_normalized]
             specialty_catalog_ids = set(specialty_catalog["provider_id"].astype(str))
 
             eligible_ids = sorted(specialty_catalog_ids - saved_id_set)
@@ -184,51 +178,57 @@ def main() -> None:
                     0.0,
                 )
 
-                case_rows.append({
-                    "case_id": case_number,
-                    "user_id": user_id,
-                    "target_provider_id": target_id,
-                    "target_specialty": target_specialty,
-                    "saved_provider_count": len(saved_ids),
-                    "specialty_catalog_size": len(specialty_catalog_ids),
-                    "eligible_same_specialty_count": len(eligible_ids),
-                    "positive_score_candidate_count": len(scored),
-                    "strategy": strategy,
-                    "target_score": target_score,
-                    "target_found": metrics["target_found"],
-                    "target_rank_at_5": metrics["target_rank_at_5"],
-                    "target_rank_full": metrics["target_rank_full"],
-                    "precision_at_5": metrics["precision_at_5"],
-                    "recall_at_5": metrics["recall_at_5"],
-                    "ndcg_at_5": metrics["ndcg_at_5"],
-                    "map_at_5": metrics["map_at_5"],
-                })
+                case_rows.append(
+                    {
+                        "case_id": case_number,
+                        "user_id": user_id,
+                        "target_provider_id": target_id,
+                        "target_specialty": target_specialty,
+                        "saved_provider_count": len(saved_ids),
+                        "specialty_catalog_size": len(specialty_catalog_ids),
+                        "eligible_same_specialty_count": len(eligible_ids),
+                        "positive_score_candidate_count": len(scored),
+                        "strategy": strategy,
+                        "target_score": target_score,
+                        "target_found": metrics["target_found"],
+                        "target_rank_at_5": metrics["target_rank_at_5"],
+                        "target_rank_full": metrics["target_rank_full"],
+                        "precision_at_5": metrics["precision_at_5"],
+                        "recall_at_5": metrics["recall_at_5"],
+                        "ndcg_at_5": metrics["ndcg_at_5"],
+                        "map_at_5": metrics["map_at_5"],
+                    }
+                )
 
                 for rank, (provider_id, score) in enumerate(scored, start=1):
                     provider_row = provider_lookup.loc[provider_id]
-                    score_rows.append({
-                        "case_id": case_number,
-                        "user_id": user_id,
-                        "target_provider_id": target_id,
-                        "target_specialty": target_specialty,
-                        "strategy": strategy,
-                        "provider_id": provider_id,
-                        "provider_name": provider_row["name"],
-                        "score": score,
-                        "rank": rank,
-                        "is_target": provider_id == target_id,
-                    })
+                    score_rows.append(
+                        {
+                            "case_id": case_number,
+                            "user_id": user_id,
+                            "target_provider_id": target_id,
+                            "target_specialty": target_specialty,
+                            "strategy": strategy,
+                            "provider_id": provider_id,
+                            "provider_name": provider_row["name"],
+                            "score": score,
+                            "rank": rank,
+                            "is_target": provider_id == target_id,
+                        }
+                    )
 
                 for rank, provider_id in enumerate(ranked_ids[:TOP_K], start=1):
-                    ranking_rows.append({
-                        "case_id": case_number,
-                        "user_id": user_id,
-                        "target_provider_id": target_id,
-                        "target_specialty": target_specialty,
-                        "strategy": strategy,
-                        "rank": rank,
-                        "provider_id": provider_id,
-                    })
+                    ranking_rows.append(
+                        {
+                            "case_id": case_number,
+                            "user_id": user_id,
+                            "target_provider_id": target_id,
+                            "target_specialty": target_specialty,
+                            "strategy": strategy,
+                            "rank": rank,
+                            "provider_id": provider_id,
+                        }
+                    )
 
             if case_rankings["mean"] == case_rankings["max"]:
                 pass
@@ -258,52 +258,56 @@ def main() -> None:
 
     catalog_size = providers["provider_id"].nunique()
     coverage = (
-        rankings.groupby("strategy")["provider_id"]
-        .nunique()
-        .rename("unique_providers_recommended")
-        .reset_index()
+        rankings.groupby("strategy")["provider_id"].nunique().rename("unique_providers_recommended").reset_index()
     )
-    coverage["catalog_coverage_at_5"] = (
-        coverage["unique_providers_recommended"] / catalog_size
-    )
+    coverage["catalog_coverage_at_5"] = coverage["unique_providers_recommended"] / catalog_size
     summary = summary.merge(coverage, on="strategy", how="left")
 
     case_pivot = cases.pivot(index="case_id", columns="strategy", values="target_rank_full")
-    target_found_by_strategy = cases.pivot(
-        index="case_id", columns="strategy", values="target_found"
-    )
+    target_found_by_strategy = cases.pivot(index="case_id", columns="strategy", values="target_found")
 
-    comparison = pd.DataFrame([{
-        "evaluation_cases": cases["case_id"].nunique(),
-        "mean_max_order_identical_cases": int(
-            sum(
-                1
-                for case_id in cases["case_id"].unique()
-                if rankings[
-                    (rankings["case_id"] == case_id)
-                    & (rankings["strategy"] == "mean")
-                ]["provider_id"].tolist()
-                == rankings[
-                    (rankings["case_id"] == case_id)
-                    & (rankings["strategy"] == "max")
-                ]["provider_id"].tolist()
-            )
-        ),
-        "mean_target_rank_better_cases": int(
-            ((case_pivot["mean"] < case_pivot["max"]) &
-             case_pivot["mean"].notna() & case_pivot["max"].notna()).sum()
-        ),
-        "max_target_rank_better_cases": int(
-            ((case_pivot["max"] < case_pivot["mean"]) &
-             case_pivot["mean"].notna() & case_pivot["max"].notna()).sum()
-        ),
-        "same_target_rank_cases": int(
-            ((case_pivot["mean"] == case_pivot["max"]) &
-             case_pivot["mean"].notna() & case_pivot["max"].notna()).sum()
-        ),
-        "mean_found_targets": int(target_found_by_strategy["mean"].sum()),
-        "max_found_targets": int(target_found_by_strategy["max"].sum()),
-    }])
+    comparison = pd.DataFrame(
+        [
+            {
+                "evaluation_cases": cases["case_id"].nunique(),
+                "mean_max_order_identical_cases": int(
+                    sum(
+                        1
+                        for case_id in cases["case_id"].unique()
+                        if rankings[(rankings["case_id"] == case_id) & (rankings["strategy"] == "mean")][
+                            "provider_id"
+                        ].tolist()
+                        == rankings[(rankings["case_id"] == case_id) & (rankings["strategy"] == "max")][
+                            "provider_id"
+                        ].tolist()
+                    )
+                ),
+                "mean_target_rank_better_cases": int(
+                    (
+                        (case_pivot["mean"] < case_pivot["max"])
+                        & case_pivot["mean"].notna()
+                        & case_pivot["max"].notna()
+                    ).sum()
+                ),
+                "max_target_rank_better_cases": int(
+                    (
+                        (case_pivot["max"] < case_pivot["mean"])
+                        & case_pivot["mean"].notna()
+                        & case_pivot["max"].notna()
+                    ).sum()
+                ),
+                "same_target_rank_cases": int(
+                    (
+                        (case_pivot["mean"] == case_pivot["max"])
+                        & case_pivot["mean"].notna()
+                        & case_pivot["max"].notna()
+                    ).sum()
+                ),
+                "mean_found_targets": int(target_found_by_strategy["mean"].sum()),
+                "max_found_targets": int(target_found_by_strategy["max"].sum()),
+            }
+        ]
+    )
 
     specialty_summary = (
         cases.groupby(["target_specialty", "strategy"])

@@ -22,10 +22,7 @@ def ndcg_at_k(recommended: Iterable[str], relevant: set[str], k: int) -> float:
     if k <= 0:
         raise ValueError("k must be positive")
     top_k = list(recommended)[:k]
-    dcg = sum(
-        (1.0 if item in relevant else 0.0) / math.log2(rank + 2)
-        for rank, item in enumerate(top_k)
-    )
+    dcg = sum((1.0 if item in relevant else 0.0) / math.log2(rank + 2) for rank, item in enumerate(top_k))
     ideal_count = min(len(relevant), k)
     ideal_dcg = sum(1.0 / math.log2(rank + 2) for rank in range(ideal_count))
     return dcg / ideal_dcg if ideal_dcg else 0.0

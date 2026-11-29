@@ -62,9 +62,7 @@ class ProfileService:
             "preferences": profile.preferences,
             "consent_research": profile.consent_research,
             "consent_research_at": (
-                utc_datetime(profile.consent_research_at).isoformat()
-                if profile.consent_research_at
-                else None
+                utc_datetime(profile.consent_research_at).isoformat() if profile.consent_research_at else None
             ),
         }
 
@@ -107,9 +105,7 @@ class ProfileService:
                 **updates,
                 "consent_research": profile.consent_research,
                 "consent_research_at": (
-                    utc_datetime(profile.consent_research_at).isoformat()
-                    if profile.consent_research_at
-                    else None
+                    utc_datetime(profile.consent_research_at).isoformat() if profile.consent_research_at else None
                 ),
             },
         }
@@ -149,9 +145,7 @@ class ProfileService:
         if "preferred_locations" in updates and updates["preferred_locations"] is not None:
             pref.preferred_locations_json = self.profiles.encode_list(updates["preferred_locations"])
         if "preferred_consultation_types" in updates and updates["preferred_consultation_types"] is not None:
-            pref.preferred_consultation_types_json = self.profiles.encode_list(
-                updates["preferred_consultation_types"]
-            )
+            pref.preferred_consultation_types_json = self.profiles.encode_list(updates["preferred_consultation_types"])
         if "preferred_languages" in updates and updates["preferred_languages"] is not None:
             pref.preferred_languages_json = self.profiles.encode_list(updates["preferred_languages"])
         if "max_budget_inr" in updates:
@@ -161,8 +155,7 @@ class ProfileService:
         if "preferred_availability" in updates:
             pref.preferred_availability = (
                 updates["preferred_availability"].strip()
-                if isinstance(updates["preferred_availability"], str)
-                and updates["preferred_availability"].strip()
+                if isinstance(updates["preferred_availability"], str) and updates["preferred_availability"].strip()
                 else None
             )
 
@@ -189,10 +182,7 @@ class ProfileService:
         saved = self.interactions.list_saved_providers(user.id, limit=20)
 
         profile_fields = ("age", "sex", "location", "medical_history", "allergies", "preferences")
-        completed_fields = sum(
-            1 for field in profile_fields
-            if profile and getattr(profile, field) not in (None, "")
-        )
+        completed_fields = sum(1 for field in profile_fields if profile and getattr(profile, field) not in (None, ""))
         recent_assessments = [
             {
                 "id": item.id,
@@ -223,22 +213,25 @@ class ProfileService:
                 if not isinstance(explanation, str) or not explanation:
                     explanation = "No ranking explanation was recorded."
                 provider_id = result_item.get("provider_id")
-                result_items.append({
-                    "provider_id": provider_id if isinstance(provider_id, str) else None,
-                    "provider_name": provider_name,
-                    "specialty": specialty,
-                    "rank": rank,
-                    "explanation": explanation,
-                })
-            recent_recommendations.append({
-                "id": item.id,
-                "created_at": utc_datetime(item.created_at).isoformat(),
-                "items": result_items,
-            })
+                result_items.append(
+                    {
+                        "provider_id": provider_id if isinstance(provider_id, str) else None,
+                        "provider_name": provider_name,
+                        "specialty": specialty,
+                        "rank": rank,
+                        "explanation": explanation,
+                    }
+                )
+            recent_recommendations.append(
+                {
+                    "id": item.id,
+                    "created_at": utc_datetime(item.created_at).isoformat(),
+                    "items": result_items,
+                }
+            )
 
         activity = [
-            {"type": "assessment", "id": item["id"], "created_at": item["created_at"]}
-            for item in recent_assessments
+            {"type": "assessment", "id": item["id"], "created_at": item["created_at"]} for item in recent_assessments
         ] + [
             {"type": "recommendation", "id": item["id"], "created_at": item["created_at"]}
             for item in recent_recommendations

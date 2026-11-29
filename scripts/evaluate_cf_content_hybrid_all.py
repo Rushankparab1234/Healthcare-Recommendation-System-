@@ -39,15 +39,14 @@ This is an offline ranking experiment on synthetic data, not clinical
 validation or evidence of provider quality.
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.feature_extraction import DictVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.preprocessing import normalize
-
 
 ROOT = Path(__file__).resolve().parents[1]
 PROVIDERS_PATH = ROOT / "data" / "synthetic" / "providers_v2.csv"
@@ -150,9 +149,7 @@ def build_content_matrix(providers: pd.DataFrame):
             scale = numeric_scales[field]
             for index, center in enumerate(centers):
                 distance = (value - center) / scale
-                features[f"{field}_bin_{index}"] = float(
-                    FIELD_WEIGHTS[field] * np.exp(-0.5 * distance ** 2)
-                )
+                features[f"{field}_bin_{index}"] = float(FIELD_WEIGHTS[field] * np.exp(-0.5 * distance**2))
         return features
 
     records = data.to_dict(orient="records")
@@ -233,8 +230,7 @@ def main():
     provider_ids = providers["provider_id"].tolist()
     provider_index = {provider_id: i for i, provider_id in enumerate(provider_ids)}
     specialty_by_id = providers.set_index("provider_id")["specialty"].to_dict()
-    saves = interactions.loc[interactions["interaction"] == "save",
-                             ["user_id", "provider_id"]].drop_duplicates()
+    saves = interactions.loc[interactions["interaction"] == "save", ["user_id", "provider_id"]].drop_duplicates()
     users = sorted(saves["user_id"].unique().tolist())
     save_counts = saves.groupby("user_id")["provider_id"].nunique()
     eligible_users = save_counts[save_counts >= 2].index.tolist()
@@ -252,19 +248,15 @@ def main():
 
         for target_id in user_saved:
             case_no += 1
-            train_saves = saves.loc[
-                ~((saves["user_id"] == user_id) & (saves["provider_id"] == target_id))
-            ].copy()
-            saved_ids = train_saves.loc[
-                train_saves["user_id"] == user_id, "provider_id"
-            ].tolist()
+            train_saves = saves.loc[~((saves["user_id"] == user_id) & (saves["provider_id"] == target_id))].copy()
+            saved_ids = train_saves.loc[train_saves["user_id"] == user_id, "provider_id"].tolist()
 
             target_specialty = specialty_by_id[target_id]
             saved_set = set(saved_ids)
             candidates = [
-                provider_id for provider_id in provider_ids
-                if specialty_by_id[provider_id] == target_specialty
-                and provider_id not in saved_set
+                provider_id
+                for provider_id in provider_ids
+                if specialty_by_id[provider_id] == target_specialty and provider_id not in saved_set
             ]
             if target_id not in candidates:
                 raise RuntimeError(f"Held-out target {target_id} missing from candidate set.")
@@ -276,34 +268,23 @@ def main():
             denom = np.sqrt(np.outer(counts, counts))
             cosine = np.divide(overlap, denom, out=np.zeros_like(overlap), where=denom > 0)
 
-            user_row = user_index[user_id]
             user_saved_indices = [p_index[provider_id] for provider_id in saved_ids]
             cf_scores_array = (
-                cosine[user_saved_indices].mean(axis=0)
-                if user_saved_indices else np.zeros(len(provider_ids))
+                cosine[user_saved_indices].mean(axis=0) if user_saved_indices else np.zeros(len(provider_ids))
             )
-            cf_scores = {
-                provider_id: float(cf_scores_array[p_index[provider_id]])
-                for provider_id in candidates
-            }
+            cf_scores = {provider_id: float(cf_scores_array[p_index[provider_id]]) for provider_id in candidates}
 
             # Content profile is the mean of train-only saved provider vectors.
             if saved_ids:
-                content_profile = normalize(
-                    np.asarray(content_matrix[user_saved_indices].mean(axis=0))
-                )
-                content_scores_array = cosine_similarity(
-                    content_matrix, content_profile
-                ).ravel()
+                content_profile = normalize(np.asarray(content_matrix[user_saved_indices].mean(axis=0)))
+                content_scores_array = cosine_similarity(content_matrix, content_profile).ravel()
             else:
                 content_scores_array = np.zeros(len(provider_ids))
 
             content_scores = {
-                provider_id: float(content_scores_array[p_index[provider_id]])
-                for provider_id in candidates
+                provider_id: float(content_scores_array[p_index[provider_id]]) for provider_id in candidates
             }
 
-            cf_full_rank = make_rank(cf_scores, candidates, positive_only=False)
             cf_positive_rank = make_rank(cf_scores, candidates, positive_only=True)
             content_rank = make_rank(content_scores, candidates, positive_only=False)
 
@@ -314,30 +295,22 @@ def main():
                 key=lambda provider_id: (
                     0 if cf_scores[provider_id] > EPSILON else 1,
                     -round(cf_scores[provider_id], 12)
-                    if cf_scores[provider_id] > EPSILON else -round(content_scores[provider_id], 12),
+                    if cf_scores[provider_id] > EPSILON
+                    else -round(content_scores[provider_id], 12),
                     -round(content_scores[provider_id], 12),
                     provider_id,
                 ),
             )
 
             # Rank fusion: reciprocal-rank fusion across complete candidate lists.
-            cf_positive_positions = {
-                provider_id: rank
-                for rank, provider_id in enumerate(cf_positive_rank, 1)
-            }
-            content_positions = {
-                provider_id: rank
-                for rank, provider_id in enumerate(content_rank, 1)
-            }
+            cf_positive_positions = {provider_id: rank for rank, provider_id in enumerate(cf_positive_rank, 1)}
+            content_positions = {provider_id: rank for rank, provider_id in enumerate(content_rank, 1)}
             # Candidates without positive CF evidence receive the same
             # conservative missing-rank penalty, not arbitrary provider-ID ranks.
             missing_cf_rank = len(candidates) + 1
             rrf_scores = {
                 provider_id: (
-                    1.0 / (
-                        RRF_CONSTANT
-                        + cf_positive_positions.get(provider_id, missing_cf_rank)
-                    )
+                    1.0 / (RRF_CONSTANT + cf_positive_positions.get(provider_id, missing_cf_rank))
                     + 1.0 / (RRF_CONSTANT + content_positions[provider_id])
                 )
                 for provider_id in candidates
@@ -372,52 +345,55 @@ def main():
                     score_type = "rank_fusion"
 
                 top_recs = ranked[:TOP_K]
-                case_rows.append({
-                    "case_id": f"case_{case_no:03d}",
-                    "user_id": user_id,
-                    "target_provider_id": target_id,
-                    "target_specialty": target_specialty,
-                    "strategy": method,
-                    "saved_provider_count": len(saved_ids),
-                    "candidate_count": len(candidates),
-                    "target_cf_score": cf_scores[target_id],
-                    "target_content_score": content_scores[target_id],
-                    "target_cf_positive": int(target_cf_positive),
-                    "target_content_positive": int(target_content_positive),
-                    "target_positive_under_strategy": int(target_score_positive),
-                    "target_score_source": score_type,
-                    "positive_cf_candidate_count": sum(
-                        cf_scores[provider_id] > EPSILON for provider_id in candidates
-                    ),
-                    **metrics,
-                })
-
-                for position, provider_id in enumerate(top_recs, 1):
-                    recommendation_rows.append({
+                case_rows.append(
+                    {
                         "case_id": f"case_{case_no:03d}",
                         "user_id": user_id,
                         "target_provider_id": target_id,
                         "target_specialty": target_specialty,
                         "strategy": method,
-                        "rank": position,
-                        "provider_id": provider_id,
-                        "is_heldout_target": int(provider_id == target_id),
-                        "cf_score": cf_scores[provider_id],
-                        "content_score": content_scores[provider_id],
-                        "cf_positive": int(cf_scores[provider_id] > EPSILON),
-                        "recommendation_source": (
-                            "collaborative"
-                            if method == "collaborative_only_cosine"
-                            else "content"
-                            if method == "content_only"
-                            else "collaborative"
-                            if method == "collaborative_with_content_fallback"
-                            and cf_scores[provider_id] > EPSILON
-                            else "content_fallback"
-                            if method == "collaborative_with_content_fallback"
-                            else "rank_fusion"
+                        "saved_provider_count": len(saved_ids),
+                        "candidate_count": len(candidates),
+                        "target_cf_score": cf_scores[target_id],
+                        "target_content_score": content_scores[target_id],
+                        "target_cf_positive": int(target_cf_positive),
+                        "target_content_positive": int(target_content_positive),
+                        "target_positive_under_strategy": int(target_score_positive),
+                        "target_score_source": score_type,
+                        "positive_cf_candidate_count": sum(
+                            cf_scores[provider_id] > EPSILON for provider_id in candidates
                         ),
-                    })
+                        **metrics,
+                    }
+                )
+
+                for position, provider_id in enumerate(top_recs, 1):
+                    recommendation_rows.append(
+                        {
+                            "case_id": f"case_{case_no:03d}",
+                            "user_id": user_id,
+                            "target_provider_id": target_id,
+                            "target_specialty": target_specialty,
+                            "strategy": method,
+                            "rank": position,
+                            "provider_id": provider_id,
+                            "is_heldout_target": int(provider_id == target_id),
+                            "cf_score": cf_scores[provider_id],
+                            "content_score": content_scores[provider_id],
+                            "cf_positive": int(cf_scores[provider_id] > EPSILON),
+                            "recommendation_source": (
+                                "collaborative"
+                                if method == "collaborative_only_cosine"
+                                else "content"
+                                if method == "content_only"
+                                else "collaborative"
+                                if method == "collaborative_with_content_fallback" and cf_scores[provider_id] > EPSILON
+                                else "content_fallback"
+                                if method == "collaborative_with_content_fallback"
+                                else "rank_fusion"
+                            ),
+                        }
+                    )
 
     cases = pd.DataFrame(case_rows)
     recs = pd.DataFrame(recommendation_rows)
@@ -451,34 +427,31 @@ def main():
         for _, group in method_recs.groupby("case_id"):
             ids = group.sort_values("rank")["provider_id"].tolist()
             list_sizes.append(len(ids))
-            list_diversities.append(
-                intra_list_diversity(ids, content_matrix, provider_index)
-            )
+            list_diversities.append(intra_list_diversity(ids, content_matrix, provider_index))
         valid_diversity = [value for value in list_diversities if pd.notna(value)]
         total_exposures = int(exposure.sum())
         probabilities = (
-            exposure[exposure > 0].to_numpy(dtype=float) / total_exposures
-            if total_exposures else np.array([])
+            exposure[exposure > 0].to_numpy(dtype=float) / total_exposures if total_exposures else np.array([])
         )
-        hhi = float(np.sum(probabilities ** 2)) if len(probabilities) else 0.0
-        diversity_rows.append({
-            "strategy": method,
-            "unique_providers_recommended": int((exposure > 0).sum()),
-            "catalog_coverage": float((exposure > 0).sum() / len(provider_ids)),
-            "total_recommendation_exposures": total_exposures,
-            "exposure_gini": gini(exposure.to_numpy()),
-            "exposure_hhi": hhi,
-            "top_5_provider_exposure_share": float(
-                exposure.sort_values(ascending=False).head(5).sum() / total_exposures
-            ) if total_exposures else 0.0,
-            "mean_intra_list_diversity": float(np.mean(valid_diversity))
-            if valid_diversity else np.nan,
-            "mean_recommendation_list_size": float(np.mean(list_sizes))
-            if list_sizes else 0.0,
-            "content_fallback_exposures": int(
-                (method_recs["recommendation_source"] == "content_fallback").sum()
-            ),
-        })
+        hhi = float(np.sum(probabilities**2)) if len(probabilities) else 0.0
+        diversity_rows.append(
+            {
+                "strategy": method,
+                "unique_providers_recommended": int((exposure > 0).sum()),
+                "catalog_coverage": float((exposure > 0).sum() / len(provider_ids)),
+                "total_recommendation_exposures": total_exposures,
+                "exposure_gini": gini(exposure.to_numpy()),
+                "exposure_hhi": hhi,
+                "top_5_provider_exposure_share": float(
+                    exposure.sort_values(ascending=False).head(5).sum() / total_exposures
+                )
+                if total_exposures
+                else 0.0,
+                "mean_intra_list_diversity": float(np.mean(valid_diversity)) if valid_diversity else np.nan,
+                "mean_recommendation_list_size": float(np.mean(list_sizes)) if list_sizes else 0.0,
+                "content_fallback_exposures": int((method_recs["recommendation_source"] == "content_fallback").sum()),
+            }
+        )
     diversity = pd.DataFrame(diversity_rows)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

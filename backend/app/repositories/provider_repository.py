@@ -23,9 +23,7 @@ class ProviderRepository:
 
     def list_active(self) -> list[Provider]:
         return list(
-            self.db.execute(
-                select(Provider).where(Provider.is_active.is_(True)).order_by(Provider.name)
-            ).scalars()
+            self.db.execute(select(Provider).where(Provider.is_active.is_(True)).order_by(Provider.name)).scalars()
         )
 
     def search(
@@ -85,28 +83,21 @@ class ProviderRepository:
                 Provider.experience_years >= min_experience,
             )
 
-        total = int(
-            self.db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one()
-        )
+        total = int(self.db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one())
 
         sort_column = self.SORT_COLUMNS.get(sort_by, Provider.name)
         order_expr = sort_column.desc() if sort_order.casefold() == "desc" else sort_column.asc()
         offset = (page - 1) * page_size
         items = list(
             self.db.execute(
-                stmt.order_by(order_expr, Provider.name.asc(), Provider.id.asc())
-                .offset(offset)
-                .limit(page_size)
+                stmt.order_by(order_expr, Provider.name.asc(), Provider.id.asc()).offset(offset).limit(page_size)
             ).scalars()
         )
         return items, total
 
     def list_specialties(self) -> list[str]:
         rows = self.db.execute(
-            select(Provider.specialty)
-            .where(Provider.is_active.is_(True))
-            .distinct()
-            .order_by(Provider.specialty)
+            select(Provider.specialty).where(Provider.is_active.is_(True)).distinct().order_by(Provider.specialty)
         ).scalars()
         return list(rows)
 

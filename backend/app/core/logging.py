@@ -29,15 +29,9 @@ class SensitiveDataFilter(logging.Filter):
             record.msg = redact_sensitive_text(record.msg)
         if record.args:
             if isinstance(record.args, tuple):
-                record.args = tuple(
-                    redact_sensitive_text(arg) if isinstance(arg, str) else arg
-                    for arg in record.args
-                )
+                record.args = tuple(redact_sensitive_text(arg) if isinstance(arg, str) else arg for arg in record.args)
             elif isinstance(record.args, dict):
-                record.args = {
-                    k: redact_sensitive_text(v) if isinstance(v, str) else v
-                    for k, v in record.args.items()
-                }
+                record.args = {k: redact_sensitive_text(v) if isinstance(v, str) else v for k, v in record.args.items()}
         return True
 
 
@@ -47,9 +41,7 @@ def configure_logging(level_name: str = "INFO") -> logging.Logger:
     logger.setLevel(level)
     if not logger.handlers:
         handler = logging.StreamHandler()
-        handler.setFormatter(
-            logging.Formatter("%(asctime)s %(levelname)s [%(name)s] %(message)s")
-        )
+        handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s [%(name)s] %(message)s"))
         handler.addFilter(SensitiveDataFilter())
         logger.addHandler(handler)
     else:

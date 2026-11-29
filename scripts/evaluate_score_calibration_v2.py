@@ -11,15 +11,15 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from ai_engine.recommendation.content_based import ContentBasedRecommender
-from ai_engine.recommendation.collaborative import CollaborativeFilteringRecommender
 from ai_engine.evaluation.ranking_metrics import (
+    coverage_at_k,
+    map_at_k,
+    ndcg_at_k,
     precision_at_k,
     recall_at_k,
-    ndcg_at_k,
-    map_at_k,
-    coverage_at_k,
 )
+from ai_engine.recommendation.collaborative import CollaborativeFilteringRecommender
+from ai_engine.recommendation.content_based import ContentBasedRecommender
 
 PROVIDERS_PATH = PROJECT_ROOT / "data" / "synthetic" / "providers_v2.csv"
 INTERACTIONS_PATH = PROJECT_ROOT / "data" / "synthetic" / "interactions.csv"
@@ -53,11 +53,7 @@ def _rank_items(items: list[dict[str, Any]], score_key: str) -> list[dict[str, A
 
 def _minmax_scores(items: list[dict[str, Any]], score_key: str) -> dict[str, float]:
     """Normalize scores among items returned by one model; absent items remain 0."""
-    values = {
-        _provider_id(item): _score(item, score_key)
-        for item in items
-        if _provider_id(item)
-    }
+    values = {_provider_id(item): _score(item, score_key) for item in items if _provider_id(item)}
     if not values:
         return {}
 
@@ -66,19 +62,12 @@ def _minmax_scores(items: list[dict[str, Any]], score_key: str) -> dict[str, flo
     if np.isclose(high, low):
         return {provider_id: 1.0 for provider_id in values}
 
-    return {
-        provider_id: (value - low) / (high - low)
-        for provider_id, value in values.items()
-    }
+    return {provider_id: (value - low) / (high - low) for provider_id, value in values.items()}
 
 
 def _rank_map(items: list[dict[str, Any]], score_key: str) -> dict[str, int]:
     ordered = _rank_items(items, score_key)
-    return {
-        _provider_id(item): rank
-        for rank, item in enumerate(ordered, start=1)
-        if _provider_id(item)
-    }
+    return {_provider_id(item): rank for rank, item in enumerate(ordered, start=1) if _provider_id(item)}
 
 
 def _target_rank(ranked_ids: list[str], target_id: str) -> float:
@@ -97,7 +86,7 @@ def _evaluate_rankings(
     precisions, recalls, ndcgs, maps, target_ranks = [], [], [], [], []
     hits = []
 
-    for ranked_ids, target_id in zip(rankings, targets):
+    for ranked_ids, target_id in zip(rankings, targets, strict=True):
         relevant = {target_id}
         precisions.append(precision_at_k(ranked_ids, relevant, TOP_K))
         recalls.append(recall_at_k(ranked_ids, relevant, TOP_K))
@@ -116,9 +105,7 @@ def _evaluate_rankings(
         "map_at_5": float(np.mean(maps)),
         "target_found_rate": float(np.mean(np.isfinite(target_ranks))),
         "hit_rate_at_5": float(np.mean(hits)),
-        "mean_target_rank_when_found": (
-            float(np.mean(found_ranks)) if found_ranks else np.nan
-        ),
+        "mean_target_rank_when_found": (float(np.mean(found_ranks)) if found_ranks else np.nan),
         "catalog_coverage_at_5": coverage_at_k(rankings, catalog_size, TOP_K),
         "average_result_count": float(np.mean([len(r) for r in rankings])),
     }
@@ -145,9 +132,7 @@ def _make_model_recommendations(
         elif "description" in collaborative_providers.columns:
             collaborative_providers["name"] = collaborative_providers["description"]
         else:
-            collaborative_providers["name"] = (
-                collaborative_providers["provider_id"].astype(str)
-            )
+            collaborative_providers["name"] = collaborative_providers["provider_id"].astype(str)
 
     # fit() expects providers first and interactions second.
     collaborative_model.fit(collaborative_providers, train_interactions)
@@ -168,16 +153,14 @@ def _make_model_recommendations(
     # Both recommenders store provider attributes inside item["provider"].
     # Filtering on item["specialty"] would silently remove every candidate.
     content_results = [
-        item for item in content_results
-        if str(
-            item.get("provider", {}).get("specialty", "")
-        ).strip().casefold() == specialty.strip().casefold()
+        item
+        for item in content_results
+        if str(item.get("provider", {}).get("specialty", "")).strip().casefold() == specialty.strip().casefold()
     ]
     collaborative_results = [
-        item for item in collaborative_results
-        if str(
-            item.get("provider", {}).get("specialty", "")
-        ).strip().casefold() == specialty.strip().casefold()
+        item
+        for item in collaborative_results
+        if str(item.get("provider", {}).get("specialty", "")).strip().casefold() == specialty.strip().casefold()
     ]
     return content_results, collaborative_results
 
@@ -196,9 +179,7 @@ def main() -> None:
     if not required_provider_columns.issubset(providers.columns):
         raise ValueError(f"providers_v2.csv must contain {required_provider_columns}")
     if not required_interaction_columns.issubset(interactions.columns):
-        raise ValueError(
-            f"interactions.csv must contain {required_interaction_columns}"
-        )
+        raise ValueError(f"interactions.csv must contain {required_interaction_columns}")
 
     positive = interactions[
         (interactions["interaction"].astype(str).str.casefold() == "save")
@@ -230,9 +211,7 @@ def main() -> None:
             )
             train_interactions = interactions.loc[mask].copy()
 
-            target_rows = providers[
-                providers["provider_id"].astype(str) == str(held_out_provider_id)
-            ]
+            target_rows = providers[providers["provider_id"].astype(str) == str(held_out_provider_id)]
             if target_rows.empty:
                 continue
             specialty = str(target_rows.iloc[0]["specialty"])
@@ -245,63 +224,41 @@ def main() -> None:
             )
 
             content_results = _rank_items(content_results, "content_score")
-            collaborative_results = _rank_items(
-                collaborative_results, "collaborative_score"
-            )
+            collaborative_results = _rank_items(collaborative_results, "collaborative_score")
 
-            content_by_id = {
-                _provider_id(item): item
-                for item in content_results
-                if _provider_id(item)
-            }
-            collaborative_by_id = {
-                _provider_id(item): item
-                for item in collaborative_results
-                if _provider_id(item)
-            }
+            content_by_id = {_provider_id(item): item for item in content_results if _provider_id(item)}
+            collaborative_by_id = {_provider_id(item): item for item in collaborative_results if _provider_id(item)}
 
             candidate_ids = sorted(set(content_by_id) | set(collaborative_by_id))
             content_norm = _minmax_scores(content_results, "content_score")
-            collaborative_norm = _minmax_scores(
-                collaborative_results, "collaborative_score"
-            )
+            collaborative_norm = _minmax_scores(collaborative_results, "collaborative_score")
             content_ranks = _rank_map(content_results, "content_score")
-            collaborative_ranks = _rank_map(
-                collaborative_results, "collaborative_score"
-            )
+            collaborative_ranks = _rank_map(collaborative_results, "collaborative_score")
 
             raw_scores: dict[str, float] = {}
             minmax_scores: dict[str, float] = {}
             rrf_scores: dict[str, float] = {}
 
             for provider_id in candidate_ids:
-                content_score = _score(
-                    content_by_id.get(provider_id, {}), "content_score"
-                )
+                content_score = _score(content_by_id.get(provider_id, {}), "content_score")
                 collaborative_score = _score(
                     collaborative_by_id.get(provider_id, {}),
                     "collaborative_score",
                 )
 
-                raw_scores[provider_id] = (
-                    CONTENT_WEIGHT * content_score
-                    + COLLABORATIVE_WEIGHT * collaborative_score
-                )
-                minmax_scores[provider_id] = (
-                    CONTENT_WEIGHT * content_norm.get(provider_id, 0.0)
-                    + COLLABORATIVE_WEIGHT
-                    * collaborative_norm.get(provider_id, 0.0)
-                )
+                raw_scores[provider_id] = CONTENT_WEIGHT * content_score + COLLABORATIVE_WEIGHT * collaborative_score
+                minmax_scores[provider_id] = CONTENT_WEIGHT * content_norm.get(
+                    provider_id, 0.0
+                ) + COLLABORATIVE_WEIGHT * collaborative_norm.get(provider_id, 0.0)
 
                 content_rank = content_ranks.get(provider_id)
                 collaborative_rank = collaborative_ranks.get(provider_id)
                 rrf_scores[provider_id] = (
-                    CONTENT_WEIGHT / (RRF_CONSTANT + content_rank)
-                    if content_rank is not None else 0.0
+                    CONTENT_WEIGHT / (RRF_CONSTANT + content_rank) if content_rank is not None else 0.0
                 ) + (
-                    COLLABORATIVE_WEIGHT
-                    / (RRF_CONSTANT + collaborative_rank)
-                    if collaborative_rank is not None else 0.0
+                    COLLABORATIVE_WEIGHT / (RRF_CONSTANT + collaborative_rank)
+                    if collaborative_rank is not None
+                    else 0.0
                 )
 
             raw_order = sorted(
@@ -316,26 +273,14 @@ def main() -> None:
                 candidate_ids,
                 key=lambda pid: (-rrf_scores[pid], pid),
             )
-            content_order = [
-                _provider_id(item) for item in content_results
-                if _provider_id(item)
-            ]
-            collaborative_order = [
-                _provider_id(item) for item in collaborative_results
-                if _provider_id(item)
-            ]
+            content_order = [_provider_id(item) for item in content_results if _provider_id(item)]
+            collaborative_order = [_provider_id(item) for item in collaborative_results if _provider_id(item)]
 
             method_rankings["Content baseline"].append(content_order[:TOP_K])
-            method_rankings["Collaborative baseline"].append(
-                collaborative_order[:TOP_K]
-            )
+            method_rankings["Collaborative baseline"].append(collaborative_order[:TOP_K])
             method_rankings["Raw weighted fusion 20/80"].append(raw_order[:TOP_K])
-            method_rankings["Min-max weighted fusion 20/80"].append(
-                minmax_order[:TOP_K]
-            )
-            method_rankings["Weighted reciprocal-rank fusion 20/80"].append(
-                rrf_order[:TOP_K]
-            )
+            method_rankings["Min-max weighted fusion 20/80"].append(minmax_order[:TOP_K])
+            method_rankings["Weighted reciprocal-rank fusion 20/80"].append(rrf_order[:TOP_K])
             targets.append(str(held_out_provider_id))
 
             case_id = f"{user_id}__{held_out_provider_id}"
@@ -347,9 +292,7 @@ def main() -> None:
                 "content_candidate_count": len(content_by_id),
                 "collaborative_candidate_count": len(collaborative_by_id),
                 "union_candidate_count": len(candidate_ids),
-                "collaborative_only_candidate_count": len(
-                    set(collaborative_by_id) - set(content_by_id)
-                ),
+                "collaborative_only_candidate_count": len(set(collaborative_by_id) - set(content_by_id)),
             }
 
             orders = {
@@ -360,31 +303,24 @@ def main() -> None:
                 "weighted_rrf": rrf_order,
             }
             for name, order in orders.items():
-                case_record[f"{name}_target_rank"] = _target_rank(
-                    order, str(held_out_provider_id)
-                )
+                case_record[f"{name}_target_rank"] = _target_rank(order, str(held_out_provider_id))
                 case_record[f"{name}_top5"] = "|".join(order[:TOP_K])
 
             cases.append(case_record)
 
-            candidate_diagnostics.append({
-                "case_id": case_id,
-                "content_candidate_count": len(content_by_id),
-                "collaborative_candidate_count": len(collaborative_by_id),
-                "union_candidate_count": len(candidate_ids),
-                "collaborative_only_candidate_count": len(
-                    set(collaborative_by_id) - set(content_by_id)
-                ),
-                "content_only_candidate_count": len(
-                    set(content_by_id) - set(collaborative_by_id)
-                ),
-            })
+            candidate_diagnostics.append(
+                {
+                    "case_id": case_id,
+                    "content_candidate_count": len(content_by_id),
+                    "collaborative_candidate_count": len(collaborative_by_id),
+                    "union_candidate_count": len(candidate_ids),
+                    "collaborative_only_candidate_count": len(set(collaborative_by_id) - set(content_by_id)),
+                    "content_only_candidate_count": len(set(content_by_id) - set(collaborative_by_id)),
+                }
+            )
 
     if not targets:
-        raise RuntimeError(
-            "No evaluation cases were generated. Check the save interactions "
-            "and provider IDs."
-        )
+        raise RuntimeError("No evaluation cases were generated. Check the save interactions and provider IDs.")
 
     summary_rows = [
         _evaluate_rankings(
@@ -443,7 +379,9 @@ def main() -> None:
                 "union_candidate_count",
                 "collaborative_only_candidate_count",
             ]
-        ].mean().to_string()
+        ]
+        .mean()
+        .to_string()
     )
 
     print("\nSaved outputs:")

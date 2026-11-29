@@ -270,10 +270,7 @@ class ProviderService:
         return provider_response(provider)
 
     def list_specialties(self) -> list[dict[str, str]]:
-        return [
-            {"name": name, "source": "demo provider catalogue"}
-            for name in self.providers.list_specialties()
-        ]
+        return [{"name": name, "source": "demo provider catalogue"} for name in self.providers.list_specialties()]
 
     def create_provider(self, payload: ProviderCreateRequest, admin_id: str) -> dict[str, Any]:
         provider_id = payload.id.strip() if payload.id else str(uuid.uuid4())
@@ -289,9 +286,7 @@ class ProviderService:
             languages=", ".join(payload.languages) if payload.languages else None,
             experience_years=payload.experience_years,
             consultation_fee_inr=payload.consultation_fee_inr,
-            availability_pattern=(
-                payload.availability_pattern.strip() if payload.availability_pattern else None
-            ),
+            availability_pattern=(payload.availability_pattern.strip() if payload.availability_pattern else None),
             availability_score=payload.availability_score,
             description=payload.description.strip() if payload.description else None,
             is_demo=payload.is_demo,

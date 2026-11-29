@@ -63,9 +63,9 @@ def evaluate() -> dict:
         candidates = [provider for provider in providers if provider.specialty == case["specialty"]]
         # This synthetic preference label is not clinical relevance or treatment effectiveness.
         relevant = {
-            provider.id for provider in candidates
-            if provider.location == case["location"]
-            and provider.consultation_type == case["consultation_type"]
+            provider.id
+            for provider in candidates
+            if provider.location == case["location"] and provider.consultation_type == case["consultation_type"]
         }
         baseline = sorted(candidates, key=lambda provider: provider.name)
         hybrid = rank_providers(
@@ -78,12 +78,14 @@ def evaluate() -> dict:
         hybrid_ids = [item["provider"].id for item in hybrid]
         baseline_rankings.append(baseline_ids)
         hybrid_rankings.append(hybrid_ids)
-        case_metrics.append({
-            "case": case,
-            "relevant_count": len(relevant),
-            "baseline": _metrics(baseline_ids, relevant),
-            "hybrid": _metrics(hybrid_ids, relevant),
-        })
+        case_metrics.append(
+            {
+                "case": case,
+                "relevant_count": len(relevant),
+                "baseline": _metrics(baseline_ids, relevant),
+                "hybrid": _metrics(hybrid_ids, relevant),
+            }
+        )
     return {
         "methodology": "Synthetic provider-preference matching only; not clinical relevance or health outcomes.",
         "k": 5,
@@ -111,10 +113,7 @@ def _metrics(ranking: list[str], relevant: set[str]) -> dict[str, float]:
 
 def _aggregate(cases_data: list[dict], method: str) -> dict[str, float]:
     keys = ("precision_at_5", "recall_at_5", "ndcg_at_5", "map_at_5")
-    return {
-        key: round(sum(case[method][key] for case in cases_data) / len(cases_data), 4)
-        for key in keys
-    }
+    return {key: round(sum(case[method][key] for case in cases_data) / len(cases_data), 4) for key in keys}
 
 
 if __name__ == "__main__":

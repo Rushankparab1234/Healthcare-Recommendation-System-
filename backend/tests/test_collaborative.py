@@ -1,4 +1,3 @@
-
 import pandas as pd
 import pytest
 
@@ -56,11 +55,7 @@ def test_views_are_not_positive_interactions(sample_data):
 def test_saved_interactions_are_binary(sample_data):
     providers, interactions = sample_data
 
-    duplicate_save = pd.DataFrame(
-        [
-            {"user_id": "u1", "provider_id": "p1", "interaction": "save"}
-        ]
-    )
+    duplicate_save = pd.DataFrame([{"user_id": "u1", "provider_id": "p1", "interaction": "save"}])
 
     interactions = pd.concat(
         [interactions, duplicate_save],

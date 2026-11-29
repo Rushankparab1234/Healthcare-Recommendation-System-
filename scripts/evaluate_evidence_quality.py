@@ -155,12 +155,18 @@ def build_snapshot(*, test_results: dict | None = None) -> dict:
         },
         "retrieval_regressions": retrieval_results,
         "metrics": {
-            "intent_classification_precision_recall_f1": "unavailable: no independent passage-level gold labels at baseline",
-            "population_classification_accuracy": "unavailable: no independent population-annotation gold set at baseline",
+            "intent_classification_precision_recall_f1": (
+                "unavailable: no independent passage-level gold labels at baseline"
+            ),
+            "population_classification_accuracy": (
+                "unavailable: no independent population-annotation gold set at baseline"
+            ),
             "topic_retrieval_precision": "unavailable: no reviewed expected document judgments at baseline",
             "intent_retrieval_precision_recall": "unavailable: no reviewed expected passage judgments at baseline",
             "mrr_ndcg_at_5": "unavailable: no ranked gold evidence judgments at baseline",
-            "citation_reference_validity": "measured separately by citation ID/reference checks; not clinical correctness",
+            "citation_reference_validity": (
+                "measured separately by citation ID/reference checks; not clinical correctness"
+            ),
             "clinical_correctness": "not evaluated",
         },
         "baseline_test_results": test_results
@@ -293,8 +299,10 @@ def evaluate_after() -> dict:
             citation_refs_valid += bool(
                 item.source_url and item.source_id and (item.metadata.get("passage_id") or item.chunk_id)
             )
+
     def avg(values: list[float]) -> float | None:
         return round(sum(values) / len(values), 4) if values else None
+
     report = {
         "report_version": 1,
         "mode": "after_evidence_quality_changes",
@@ -315,10 +323,15 @@ def evaluate_after() -> dict:
             if citation_refs_total
             else 1.0,
             "citation_reference_count": citation_refs_total,
-            "answer_faithfulness_and_clinical_correctness": "not automatically scored; requires independent expert review",
+            "answer_faithfulness_and_clinical_correctness": (
+                "not automatically scored; requires independent expert review"
+            ),
         },
         "before_after_comparison": {
-            "comparison_method": "Exact-query subset from immutable pre-change snapshot; legacy passages matched by normalized source text to current stable passage IDs.",
+            "comparison_method": (
+                "Exact-query subset from immutable pre-change snapshot; legacy passages matched "
+                "by normalized source text to current stable passage IDs."
+            ),
             "comparable_case_count": len(before_precisions),
             "before": {
                 "mean_precision_at_5": avg(before_precisions),
@@ -332,7 +345,10 @@ def evaluate_after() -> dict:
                 "mrr_at_5": avg(comparable_after_ranks),
                 "mean_ndcg_at_5": avg(comparable_after_ndcgs),
             },
-            "note": "Engineering retrieval judgments only; expected evidence set is not independently clinically validated. No baseline classifier gold labels were available.",
+            "note": (
+                "Engineering retrieval judgments only; expected evidence set is not independently "
+                "clinically validated. No baseline classifier gold labels were available."
+            ),
         },
         "cases": case_results,
     }

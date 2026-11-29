@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -12,7 +11,6 @@ if str(ROOT) not in sys.path:
 from ai_engine.recommendation.collaborative import (
     CollaborativeFilteringRecommender,
 )
-
 
 DATA_DIR = ROOT / "data" / "synthetic"
 

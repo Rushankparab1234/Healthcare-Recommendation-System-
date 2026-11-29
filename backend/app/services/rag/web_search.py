@@ -297,8 +297,7 @@ def _parse_response(payload: bytes, max_results: int) -> list[WebDocument]:
                 updated_date=None,
                 rank=rank,
                 rights_basis=(
-                    "MedlinePlus health-topic summaries are public domain; "
-                    "linked third-party material is excluded."
+                    "MedlinePlus health-topic summaries are public domain; linked third-party material is excluded."
                 ),
                 attribution="Source: MedlinePlus, National Library of Medicine",
                 extraction_method="MedlinePlus Web Service XML fullsummary/snippet",

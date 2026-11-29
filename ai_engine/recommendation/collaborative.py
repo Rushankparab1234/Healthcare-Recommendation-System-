@@ -1,9 +1,7 @@
-
 from __future__ import annotations
 
 from typing import Any
 
-import numpy as np
 import pandas as pd
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -46,24 +44,15 @@ class CollaborativeFilteringRecommender:
         interactions: pd.DataFrame,
     ) -> "CollaborativeFilteringRecommender":
 
-        missing_provider_columns = (
-            self.REQUIRED_PROVIDER_COLUMNS - set(providers.columns)
-        )
+        missing_provider_columns = self.REQUIRED_PROVIDER_COLUMNS - set(providers.columns)
 
-        missing_interaction_columns = (
-            self.REQUIRED_INTERACTION_COLUMNS - set(interactions.columns)
-        )
+        missing_interaction_columns = self.REQUIRED_INTERACTION_COLUMNS - set(interactions.columns)
 
         if missing_provider_columns:
-            raise ValueError(
-                f"Missing provider columns: {sorted(missing_provider_columns)}"
-            )
+            raise ValueError(f"Missing provider columns: {sorted(missing_provider_columns)}")
 
         if missing_interaction_columns:
-            raise ValueError(
-                f"Missing interaction columns: "
-                f"{sorted(missing_interaction_columns)}"
-            )
+            raise ValueError(f"Missing interaction columns: {sorted(missing_interaction_columns)}")
 
         if providers.empty:
             raise ValueError("Provider dataset cannot be empty.")
@@ -74,24 +63,14 @@ class CollaborativeFilteringRecommender:
         provider_data = providers.copy()
         interaction_data = interactions.copy()
 
-        provider_data["provider_id"] = (
-            provider_data["provider_id"].map(self._normalize_id)
-        )
+        provider_data["provider_id"] = provider_data["provider_id"].map(self._normalize_id)
 
-        interaction_data["provider_id"] = (
-            interaction_data["provider_id"].map(self._normalize_id)
-        )
+        interaction_data["provider_id"] = interaction_data["provider_id"].map(self._normalize_id)
 
-        interaction_data["user_id"] = (
-            interaction_data["user_id"].map(self._normalize_id)
-        )
+        interaction_data["user_id"] = interaction_data["user_id"].map(self._normalize_id)
 
         interaction_data["interaction"] = (
-            interaction_data["interaction"]
-            .fillna("")
-            .astype(str)
-            .str.strip()
-            .str.casefold()
+            interaction_data["interaction"].fillna("").astype(str).str.strip().str.casefold()
         )
 
         if provider_data["provider_id"].duplicated().any():
@@ -100,29 +79,17 @@ class CollaborativeFilteringRecommender:
         known_provider_ids = set(provider_data["provider_id"])
         interaction_provider_ids = set(interaction_data["provider_id"])
 
-        unknown_provider_ids = (
-            interaction_provider_ids - known_provider_ids
-        )
+        unknown_provider_ids = interaction_provider_ids - known_provider_ids
 
         if unknown_provider_ids:
-            raise ValueError(
-                f"Interactions contain unknown provider IDs: "
-                f"{sorted(unknown_provider_ids)}"
-            )
+            raise ValueError(f"Interactions contain unknown provider IDs: {sorted(unknown_provider_ids)}")
 
         self.providers = provider_data.reset_index(drop=True)
 
-        self.provider_index = {
-            provider_id: index
-            for index, provider_id in enumerate(
-                self.providers["provider_id"]
-            )
-        }
+        self.provider_index = {provider_id: index for index, provider_id in enumerate(self.providers["provider_id"])}
 
         # Only saves count as positive preference signals.
-        saved_interactions = interaction_data[
-            interaction_data["interaction"] == "save"
-        ].copy()
+        saved_interactions = interaction_data[interaction_data["interaction"] == "save"].copy()
 
         # Build a binary user-provider matrix.
         # Duplicate saves are counted only once.
@@ -135,10 +102,14 @@ class CollaborativeFilteringRecommender:
                 columns=self.providers["provider_id"].tolist(),
             )
         else:
-            self.user_item_matrix = pd.crosstab(
-                saved_interactions["user_id"],
-                saved_interactions["provider_id"],
-            ).clip(upper=1).astype(float)
+            self.user_item_matrix = (
+                pd.crosstab(
+                    saved_interactions["user_id"],
+                    saved_interactions["provider_id"],
+                )
+                .clip(upper=1)
+                .astype(float)
+            )
 
             # Include providers with no saves.
             self.user_item_matrix = self.user_item_matrix.reindex(
@@ -171,9 +142,7 @@ class CollaborativeFilteringRecommender:
 
     def _check_fitted(self) -> None:
         if not self.is_fitted:
-            raise RuntimeError(
-                "Model is not fitted. Call fit() before recommendations."
-            )
+            raise RuntimeError("Model is not fitted. Call fit() before recommendations.")
 
     def _get_saved_provider_ids(self, user_id: str) -> list[str]:
         if user_id not in self.user_item_matrix.index:
@@ -215,46 +184,27 @@ class CollaborativeFilteringRecommender:
         recommendations = []
 
         for provider_id, score in scores.items():
-
             if score <= 0:
                 continue
 
-            provider_row = self.providers[
-                self.providers["provider_id"] == provider_id
-            ].iloc[0]
+            provider_row = self.providers[self.providers["provider_id"] == provider_id].iloc[0]
 
             # Identify the saved providers contributing most
             # to this candidate's recommendation score.
-            contributions = (
-                self.item_similarity.loc[
-                    provider_id, saved_provider_ids
-                ]
-                .sort_values(ascending=False)
-            )
+            contributions = self.item_similarity.loc[provider_id, saved_provider_ids].sort_values(ascending=False)
 
-            contributing_ids = contributions[
-                contributions > 0
-            ].head(3).index.tolist()
+            contributing_ids = contributions[contributions > 0].head(3).index.tolist()
 
             contributing_names = []
 
             for saved_id in contributing_ids:
-                saved_provider = self.providers[
-                    self.providers["provider_id"] == saved_id
-                ].iloc[0]
+                saved_provider = self.providers[self.providers["provider_id"] == saved_id].iloc[0]
 
                 contributing_names.append(saved_provider["name"])
 
-            matched_attributes = [
-                f"Similar users also saved this provider"
-            ]
+            matched_attributes = ["Similar users also saved this provider"]
 
-            matched_attributes.extend(
-                [
-                    f"Related to saved provider: {name}"
-                    for name in contributing_names
-                ]
-            )
+            matched_attributes.extend([f"Related to saved provider: {name}" for name in contributing_names])
 
             recommendations.append(
                 {
@@ -267,10 +217,7 @@ class CollaborativeFilteringRecommender:
                         "save patterns among users who saved providers "
                         "in your history."
                     ),
-                    "data_completeness": (
-                        "Based on synthetic save interactions; "
-                        "not a clinical quality signal."
-                    ),
+                    "data_completeness": ("Based on synthetic save interactions; not a clinical quality signal."),
                 }
             )
 
@@ -297,13 +244,9 @@ class CollaborativeFilteringRecommender:
         provider_id = self._normalize_id(provider_id)
 
         if provider_id not in self.provider_index:
-            raise ValueError(
-                f"Unknown provider ID: {provider_id}"
-            )
+            raise ValueError(f"Unknown provider ID: {provider_id}")
 
-        similarities = self.item_similarity[provider_id].drop(
-            labels=[provider_id]
-        )
+        similarities = self.item_similarity[provider_id].drop(labels=[provider_id])
 
         similarities = similarities[similarities > 0]
 
@@ -315,9 +258,7 @@ class CollaborativeFilteringRecommender:
         results = []
 
         for candidate_id, score in similarities.items():
-            provider_row = self.providers[
-                self.providers["provider_id"] == candidate_id
-            ].iloc[0]
+            provider_row = self.providers[self.providers["provider_id"] == candidate_id].iloc[0]
 
             results.append(
                 {

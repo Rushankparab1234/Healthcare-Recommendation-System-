@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -10,20 +9,19 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ai_engine.recommendation.content_based import (
-    ContentBasedRecommender,
+from ai_engine.evaluation.ranking_metrics import (
+    coverage_at_k,
+    map_at_k,
+    ndcg_at_k,
+    precision_at_k,
+    recall_at_k,
 )
 from ai_engine.recommendation.collaborative import (
     CollaborativeFilteringRecommender,
 )
-from ai_engine.evaluation.ranking_metrics import (
-    precision_at_k,
-    recall_at_k,
-    ndcg_at_k,
-    map_at_k,
-    coverage_at_k,
+from ai_engine.recommendation.content_based import (
+    ContentBasedRecommender,
 )
-
 
 DATA_DIR = ROOT / "data" / "synthetic"
 OUTPUT_DIR = ROOT / "outputs"
@@ -54,38 +52,20 @@ providers["provider_id"] = providers["provider_id"].astype(str)
 interactions["provider_id"] = interactions["provider_id"].astype(str)
 interactions["user_id"] = interactions["user_id"].astype(str)
 
-interactions["interaction"] = (
-    interactions["interaction"]
-    .astype(str)
-    .str.strip()
-    .str.casefold()
-)
+interactions["interaction"] = interactions["interaction"].astype(str).str.strip().str.casefold()
 
-saved = interactions[
-    interactions["interaction"] == "save"
-].copy()
+saved = interactions[interactions["interaction"] == "save"].copy()
 
 save_counts = saved["user_id"].value_counts()
 eligible_users = set(save_counts[save_counts >= 2].index)
 
-test_cases = saved[
-    saved["user_id"].isin(eligible_users)
-]
+test_cases = saved[saved["user_id"].isin(eligible_users)]
 
-metric_values = {
-    name: {metric: [] for metric in METRICS}
-    for name in MODEL_NAMES
-}
+metric_values = {name: {metric: [] for metric in METRICS} for name in MODEL_NAMES}
 
-all_rankings = {
-    name: []
-    for name in MODEL_NAMES
-}
+all_rankings = {name: [] for name in MODEL_NAMES}
 
-target_ranks = {
-    name: []
-    for name in MODEL_NAMES
-}
+target_ranks = {name: [] for name in MODEL_NAMES}
 
 
 def minmax_normalize(score_map):
@@ -98,15 +78,9 @@ def minmax_normalize(score_map):
     maximum = float(values.max())
 
     if maximum == minimum:
-        return {
-            provider_id: 1.0
-            for provider_id in score_map
-        }
+        return {provider_id: 1.0 for provider_id in score_map}
 
-    return {
-        provider_id: (score - minimum) / (maximum - minimum)
-        for provider_id, score in score_map.items()
-    }
+    return {provider_id: (score - minimum) / (maximum - minimum) for provider_id, score in score_map.items()}
 
 
 def rank_normalize(score_map):
@@ -121,10 +95,7 @@ def rank_normalize(score_map):
     if total == 0:
         return {}
 
-    return {
-        provider_id: (total - position) / total
-        for position, (provider_id, _) in enumerate(ordered)
-    }
+    return {provider_id: (total - position) / total for position, (provider_id, _) in enumerate(ordered)}
 
 
 def sort_scores(score_map):
@@ -149,21 +120,13 @@ def record_metrics(model_name, ranking, target_provider_id):
 
     target_ranks[model_name].append(rank)
 
-    metric_values[model_name]["Precision@5"].append(
-        precision_at_k(ranking, relevant, K)
-    )
+    metric_values[model_name]["Precision@5"].append(precision_at_k(ranking, relevant, K))
 
-    metric_values[model_name]["Recall@5"].append(
-        recall_at_k(ranking, relevant, K)
-    )
+    metric_values[model_name]["Recall@5"].append(recall_at_k(ranking, relevant, K))
 
-    metric_values[model_name]["NDCG@5"].append(
-        ndcg_at_k(ranking, relevant, K)
-    )
+    metric_values[model_name]["NDCG@5"].append(ndcg_at_k(ranking, relevant, K))
 
-    metric_values[model_name]["MAP@5"].append(
-        map_at_k(ranking, relevant, K)
-    )
+    metric_values[model_name]["MAP@5"].append(map_at_k(ranking, relevant, K))
 
 
 print("\nSCORE CALIBRATION EXPERIMENT")
@@ -176,13 +139,10 @@ print("Cutoff K:", K)
 evaluated_cases = 0
 
 for heldout_index, heldout in test_cases.iterrows():
-
     user_id = heldout["user_id"]
     target_provider_id = heldout["provider_id"]
 
-    target_rows = providers[
-        providers["provider_id"] == target_provider_id
-    ]
+    target_rows = providers[providers["provider_id"] == target_provider_id]
 
     if target_rows.empty:
         continue
@@ -190,9 +150,7 @@ for heldout_index, heldout in test_cases.iterrows():
     specialty = str(target_rows.iloc[0]["specialty"])
 
     # Remove the held-out positive interaction.
-    train_interactions = interactions.drop(
-        index=heldout_index
-    ).reset_index(drop=True)
+    train_interactions = interactions.drop(index=heldout_index).reset_index(drop=True)
 
     content_model = ContentBasedRecommender()
     content_model.fit(providers)
@@ -214,38 +172,25 @@ for heldout_index, heldout in test_cases.iterrows():
         exclude_saved=True,
     )
 
-    content_by_id = {
-        item["provider_id"]: item
-        for item in content_results
-    }
+    content_by_id = {item["provider_id"]: item for item in content_results}
 
-    collaborative_by_id = {
-        item["provider_id"]: item
-        for item in collaborative_results
-    }
+    collaborative_by_id = {item["provider_id"]: item for item in collaborative_results}
 
-    provider_by_id = {
-        str(row["provider_id"]): row.to_dict()
-        for _, row in providers.iterrows()
-    }
+    provider_by_id = {str(row["provider_id"]): row.to_dict() for _, row in providers.iterrows()}
 
     # Strict specialty eligibility.
     content_by_id = {
         provider_id: item
         for provider_id, item in content_by_id.items()
         if provider_id in provider_by_id
-        and str(
-            provider_by_id[provider_id]["specialty"]
-        ).casefold() == specialty.casefold()
+        and str(provider_by_id[provider_id]["specialty"]).casefold() == specialty.casefold()
     }
 
     collaborative_by_id = {
         provider_id: item
         for provider_id, item in collaborative_by_id.items()
         if provider_id in provider_by_id
-        and str(
-            provider_by_id[provider_id]["specialty"]
-        ).casefold() == specialty.casefold()
+        and str(provider_by_id[provider_id]["specialty"]).casefold() == specialty.casefold()
     }
 
     content_ids = set(content_by_id)
@@ -254,14 +199,10 @@ for heldout_index, heldout in test_cases.iterrows():
     union_ids = content_ids | collaborative_ids
 
     # Scores only exist for candidates actually returned by each model.
-    content_scores = {
-        provider_id: float(item["content_score"])
-        for provider_id, item in content_by_id.items()
-    }
+    content_scores = {provider_id: float(item["content_score"]) for provider_id, item in content_by_id.items()}
 
     collaborative_scores = {
-        provider_id: float(item["collaborative_score"])
-        for provider_id, item in collaborative_by_id.items()
+        provider_id: float(item["collaborative_score"]) for provider_id, item in collaborative_by_id.items()
     }
 
     # Standalone content baseline.
@@ -274,8 +215,7 @@ for heldout_index, heldout in test_cases.iterrows():
     raw_scores = {
         provider_id: (
             CONTENT_WEIGHT * content_scores.get(provider_id, 0.0)
-            + COLLABORATIVE_WEIGHT
-            * collaborative_scores.get(provider_id, 0.0)
+            + COLLABORATIVE_WEIGHT * collaborative_scores.get(provider_id, 0.0)
         )
         for provider_id in union_ids
     }
@@ -284,16 +224,12 @@ for heldout_index, heldout in test_cases.iterrows():
 
     # Min-max normalization.
     normalized_content = minmax_normalize(content_scores)
-    normalized_collaborative = minmax_normalize(
-        collaborative_scores
-    )
+    normalized_collaborative = minmax_normalize(collaborative_scores)
 
     minmax_scores = {
         provider_id: (
-            CONTENT_WEIGHT
-            * normalized_content.get(provider_id, 0.0)
-            + COLLABORATIVE_WEIGHT
-            * normalized_collaborative.get(provider_id, 0.0)
+            CONTENT_WEIGHT * normalized_content.get(provider_id, 0.0)
+            + COLLABORATIVE_WEIGHT * normalized_collaborative.get(provider_id, 0.0)
         )
         for provider_id in union_ids
     }
@@ -302,16 +238,12 @@ for heldout_index, heldout in test_cases.iterrows():
 
     # Rank-based fusion.
     content_rank_scores = rank_normalize(content_scores)
-    collaborative_rank_scores = rank_normalize(
-        collaborative_scores
-    )
+    collaborative_rank_scores = rank_normalize(collaborative_scores)
 
     rank_fusion_scores = {
         provider_id: (
-            CONTENT_WEIGHT
-            * content_rank_scores.get(provider_id, 0.0)
-            + COLLABORATIVE_WEIGHT
-            * collaborative_rank_scores.get(provider_id, 0.0)
+            CONTENT_WEIGHT * content_rank_scores.get(provider_id, 0.0)
+            + COLLABORATIVE_WEIGHT * collaborative_rank_scores.get(provider_id, 0.0)
         )
         for provider_id in union_ids
     }
@@ -342,13 +274,10 @@ if evaluated_cases == 0:
 summary_rows = []
 
 for model_name in MODEL_NAMES:
-
     row = {"Model": model_name}
 
     for metric in METRICS:
-        row[metric] = float(
-            np.mean(metric_values[model_name][metric])
-        )
+        row[metric] = float(np.mean(metric_values[model_name][metric]))
 
     row["Catalog Coverage@5"] = coverage_at_k(
         all_rankings[model_name],
@@ -356,17 +285,10 @@ for model_name in MODEL_NAMES:
         k=K,
     )
 
-    valid_ranks = [
-        rank
-        for rank in target_ranks[model_name]
-        if rank is not None
-    ]
+    valid_ranks = [rank for rank in target_ranks[model_name] if rank is not None]
 
     row["Target Found"] = len(valid_ranks)
-    row["Average Target Rank"] = (
-        float(np.mean(valid_ranks))
-        if valid_ranks else np.nan
-    )
+    row["Average Target Rank"] = float(np.mean(valid_ranks)) if valid_ranks else np.nan
 
     summary_rows.append(row)
 

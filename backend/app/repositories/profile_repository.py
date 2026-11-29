@@ -12,9 +12,7 @@ class ProfileRepository:
         self.db = db
 
     def get_patient_profile(self, user_id: str) -> PatientProfile | None:
-        return self.db.execute(
-            select(PatientProfile).where(PatientProfile.user_id == user_id)
-        ).scalar_one_or_none()
+        return self.db.execute(select(PatientProfile).where(PatientProfile.user_id == user_id)).scalar_one_or_none()
 
     def get_or_create_patient_profile(self, user_id: str) -> PatientProfile:
         profile = self.get_patient_profile(user_id)
@@ -24,9 +22,7 @@ class ProfileRepository:
         return profile
 
     def get_preferences(self, user_id: str) -> UserPreference | None:
-        return self.db.execute(
-            select(UserPreference).where(UserPreference.user_id == user_id)
-        ).scalar_one_or_none()
+        return self.db.execute(select(UserPreference).where(UserPreference.user_id == user_id)).scalar_one_or_none()
 
     def get_or_create_preferences(self, user_id: str) -> UserPreference:
         pref = self.get_preferences(user_id)

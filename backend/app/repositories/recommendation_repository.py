@@ -34,14 +34,10 @@ class RecommendationRepository:
         if specialty and specialty.strip():
             stmt = stmt.where(Recommendation.requested_specialty.ilike(f"%{specialty.strip()}%"))
 
-        total = int(
-            self.db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one()
-        )
+        total = int(self.db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one())
         offset = (page - 1) * page_size
         items = list(
-            self.db.execute(
-                stmt.order_by(Recommendation.created_at.desc()).offset(offset).limit(page_size)
-            ).scalars()
+            self.db.execute(stmt.order_by(Recommendation.created_at.desc()).offset(offset).limit(page_size)).scalars()
         )
         return items, total
 

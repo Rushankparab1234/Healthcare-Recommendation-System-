@@ -20,12 +20,11 @@ Run from the project root:
     python scripts/evaluate_collaborative_similarity_corrected.py
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT_PATH = ROOT / "outputs" / "collaborative_similarity_experiment_cases.csv"
@@ -49,10 +48,7 @@ def validate_columns(df: pd.DataFrame) -> None:
     }
     missing = required - set(df.columns)
     if missing:
-        raise ValueError(
-            f"Input is missing required columns: {sorted(missing)}\n"
-            f"Available columns: {list(df.columns)}"
-        )
+        raise ValueError(f"Input is missing required columns: {sorted(missing)}\nAvailable columns: {list(df.columns)}")
 
 
 def reciprocal_rank(rank: float) -> float:
@@ -85,9 +81,7 @@ def evaluate_group(group: pd.DataFrame) -> dict:
     map_all = all_case_ranks.map(reciprocal_rank).mean()
 
     if len(scoreable):
-        precision_scoreable = (
-            (scoreable_ranks <= TOP_K).sum() / (len(scoreable) * TOP_K)
-        )
+        precision_scoreable = (scoreable_ranks <= TOP_K).sum() / (len(scoreable) * TOP_K)
         recall_scoreable = (scoreable_ranks <= TOP_K).mean()
         ndcg_scoreable = scoreable_ranks.map(ndcg_at_k).mean()
         map_scoreable = scoreable_ranks.map(reciprocal_rank).mean()
@@ -109,21 +103,14 @@ def evaluate_group(group: pd.DataFrame) -> dict:
         "recall_at_5_all_cases": float(recall_all),
         "ndcg_at_5_all_cases": float(ndcg_all),
         "map_at_5_all_cases": float(map_all),
-        "precision_at_5_scoreable_cases": float(precision_scoreable)
-        if pd.notna(precision_scoreable) else np.nan,
-        "recall_at_5_scoreable_cases": float(recall_scoreable)
-        if pd.notna(recall_scoreable) else np.nan,
-        "ndcg_at_5_scoreable_cases": float(ndcg_scoreable)
-        if pd.notna(ndcg_scoreable) else np.nan,
-        "map_at_5_scoreable_cases": float(map_scoreable)
-        if pd.notna(map_scoreable) else np.nan,
-        "mean_target_rank_scoreable_cases": float(mean_rank_scoreable)
-        if pd.notna(mean_rank_scoreable) else np.nan,
+        "precision_at_5_scoreable_cases": float(precision_scoreable) if pd.notna(precision_scoreable) else np.nan,
+        "recall_at_5_scoreable_cases": float(recall_scoreable) if pd.notna(recall_scoreable) else np.nan,
+        "ndcg_at_5_scoreable_cases": float(ndcg_scoreable) if pd.notna(ndcg_scoreable) else np.nan,
+        "map_at_5_scoreable_cases": float(map_scoreable) if pd.notna(map_scoreable) else np.nan,
+        "mean_target_rank_scoreable_cases": float(mean_rank_scoreable) if pd.notna(mean_rank_scoreable) else np.nan,
         "mean_positive_candidates": float(positive_counts.mean()),
         "median_positive_candidates": float(positive_counts.median()),
-        "mean_returned_positive_candidates_at_5": float(
-            np.minimum(positive_counts, TOP_K).mean()
-        ),
+        "mean_returned_positive_candidates_at_5": float(np.minimum(positive_counts, TOP_K).mean()),
     }
 
 
@@ -132,7 +119,7 @@ def summarize(data: pd.DataFrame, group_columns: list[str]) -> pd.DataFrame:
     for keys, group in data.groupby(group_columns, dropna=False):
         if not isinstance(keys, tuple):
             keys = (keys,)
-        row = dict(zip(group_columns, keys))
+        row = dict(zip(group_columns, keys, strict=True))
         row.update(evaluate_group(group))
         rows.append(row)
     return pd.DataFrame(rows)
@@ -141,8 +128,7 @@ def summarize(data: pd.DataFrame, group_columns: list[str]) -> pd.DataFrame:
 def main() -> None:
     if not INPUT_PATH.exists():
         raise FileNotFoundError(
-            f"Could not find input file:\n{INPUT_PATH}\n\n"
-            "Run evaluate_collaborative_similarity_methods.py first."
+            f"Could not find input file:\n{INPUT_PATH}\n\nRun evaluate_collaborative_similarity_methods.py first."
         )
 
     raw = pd.read_csv(INPUT_PATH)
@@ -160,11 +146,18 @@ def main() -> None:
     ]:
         data[column] = pd.to_numeric(data[column], errors="coerce")
 
-    if data[[
-        "target_score",
-        "positive_score_candidate_count",
-        "eligible_same_specialty_count",
-    ]].isna().any().any():
+    if (
+        data[
+            [
+                "target_score",
+                "positive_score_candidate_count",
+                "eligible_same_specialty_count",
+            ]
+        ]
+        .isna()
+        .any()
+        .any()
+    ):
         raise ValueError("Score and candidate-count columns contain missing/non-numeric values.")
 
     duplicate = data.duplicated(["case_id", "strategy"], keep=False)
@@ -177,8 +170,7 @@ def main() -> None:
     cases_per_strategy = data.groupby("strategy")["case_id"].nunique()
     if cases_per_strategy.nunique() != 1:
         raise ValueError(
-            "Strategies do not have the same number of evaluation cases:\n"
-            + cases_per_strategy.to_string()
+            "Strategies do not have the same number of evaluation cases:\n" + cases_per_strategy.to_string()
         )
 
     # A target is scoreable only if the method gives it a genuinely positive score.
@@ -187,31 +179,29 @@ def main() -> None:
 
     # Preserve rank only for positive-score targets. A zero-score target is
     # treated as not recommended, regardless of its arbitrary tie-break rank.
-    data["positive_target_rank"] = data["target_rank_full"].where(
-        data["target_has_positive_score"], np.nan
-    )
+    data["positive_target_rank"] = data["target_rank_full"].where(data["target_has_positive_score"], np.nan)
 
     summary = summarize(data, ["strategy"])
     by_specialty = summarize(data, ["strategy", "target_specialty"])
 
     # Per-case diagnostics make the coverage/ranking distinction inspectable.
-    diagnostics = data[[
-        "case_id",
-        "user_id",
-        "target_provider_id",
-        "target_specialty",
-        "strategy",
-        "target_score",
-        "target_has_positive_score",
-        "target_rank_full",
-        "positive_target_rank",
-        "positive_score_candidate_count",
-        "eligible_same_specialty_count",
-    ]].copy()
+    diagnostics = data[
+        [
+            "case_id",
+            "user_id",
+            "target_provider_id",
+            "target_specialty",
+            "strategy",
+            "target_score",
+            "target_has_positive_score",
+            "target_rank_full",
+            "positive_target_rank",
+            "positive_score_candidate_count",
+            "eligible_same_specialty_count",
+        ]
+    ].copy()
     diagnostics["zero_score_target"] = ~diagnostics["target_has_positive_score"]
-    diagnostics["returned_positive_candidates_at_5"] = np.minimum(
-        diagnostics["positive_score_candidate_count"], TOP_K
-    )
+    diagnostics["returned_positive_candidates_at_5"] = np.minimum(diagnostics["positive_score_candidate_count"], TOP_K)
 
     coverage_by_strategy = data.groupby("strategy", as_index=False).agg(
         evaluation_cases=("case_id", "nunique"),
@@ -220,8 +210,7 @@ def main() -> None:
         mean_positive_candidates=("positive_score_candidate_count", "mean"),
     )
     coverage_by_strategy["positive_target_coverage"] = (
-        coverage_by_strategy["positive_target_cases"]
-        / coverage_by_strategy["evaluation_cases"]
+        coverage_by_strategy["positive_target_cases"] / coverage_by_strategy["evaluation_cases"]
     )
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -253,14 +242,10 @@ def main() -> None:
     print(f"Strategies: {data['strategy'].nunique()}")
     print(f"Top K: {TOP_K}")
     print("\nCorrected method comparison:")
-    print(summary[display_columns].to_string(
-        index=False, float_format=lambda value: f"{value:.4f}"
-    ))
+    print(summary[display_columns].to_string(index=False, float_format=lambda value: f"{value:.4f}"))
 
     print("\nCoverage interpretation:")
-    print(coverage_by_strategy.to_string(
-        index=False, float_format=lambda value: f"{value:.4f}"
-    ))
+    print(coverage_by_strategy.to_string(index=False, float_format=lambda value: f"{value:.4f}"))
 
     print("\nImportant:")
     print("- Zero-score targets are NOT counted as successful recommendations.")

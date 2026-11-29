@@ -13,11 +13,14 @@ client = TestClient(app)
 
 
 def _token() -> str:
-    response = client.post("/api/v1/auth/register", json={
-        "email": f"knowledge.{uuid.uuid4()}@example.com",
-        "full_name": "Knowledge Test",
-        "password": "A-long-secure-password-123",
-    })
+    response = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": f"knowledge.{uuid.uuid4()}@example.com",
+            "full_name": "Knowledge Test",
+            "password": "A-long-secure-password-123",
+        },
+    )
     return response.json()["access_token"]
 
 
@@ -60,14 +63,18 @@ def test_ingestion_extracts_html_and_chunks_documents():
         "<p>This second sentence makes this extracted source useful.</p></main>",
     )
     assert "Health information" in extracted["content"]
-    index = build_index([{
-        "id": "test",
-        "title": "Test",
-        "category": "Test",
-        "source_name": "Test source",
-        "source_url": "https://example.org",
-        "content": "one two three four",
-    }])
+    index = build_index(
+        [
+            {
+                "id": "test",
+                "title": "Test",
+                "category": "Test",
+                "source_name": "Test source",
+                "source_url": "https://example.org",
+                "content": "one two three four",
+            }
+        ]
+    )
     assert index["documents"][0]["chunks"] == ["one two three four"]
     assert retrieve("cough information")
 

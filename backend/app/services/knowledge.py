@@ -324,7 +324,14 @@ def answer_from_sources(
     context_intent = classify_query(context_question or "")
     refers_to_context = bool(re.search(r"\b(?:it|that|them|those|this)\b", question.casefold()))
     context_topics = {
-        "abdominal_pain", "cough", "headache", "chest_pain", "fever", "diabetes", "hypertension", "asthma"
+        "abdominal_pain",
+        "cough",
+        "headache",
+        "chest_pain",
+        "fever",
+        "diabetes",
+        "hypertension",
+        "asthma",
     }
     legacy_follow_up = bool(
         context_question
@@ -363,9 +370,7 @@ def answer_from_sources(
             live_search_status = outcome.status
             web_audit = list(outcome.relevance_audit)
             web_decisions = {
-                str(item.get("source_id")): item
-                for item in web_audit
-                if item.get("accepted") and item.get("source_id")
+                str(item.get("source_id")): item for item in web_audit if item.get("accepted") and item.get("source_id")
             }
             for document, score in outcome.documents:
                 if category and document_category_for_intent(intent).casefold() != category.casefold():
@@ -391,9 +396,7 @@ def answer_from_sources(
     # is absent or fails to cover a requested intent; do not reuse prior-turn
     # passages as a substitute for retrieval on this turn.
     if not source_id and _intent_coverage_is_incomplete(retrieval_question, web_chunks):
-        local_chunks = retrieve_chunks(
-            retrieval_question, category=category, source_id=source_id, audit=local_audit
-        )
+        local_chunks = retrieve_chunks(retrieval_question, category=category, source_id=source_id, audit=local_audit)
 
     web_urls = {chunk.source_url for chunk in web_chunks}
     local_fallback_chunks = [chunk for chunk in local_chunks if chunk.source_url not in web_urls]
@@ -444,34 +447,34 @@ def answer_from_sources(
         for passage_id in statement.source_passage_ids
     }
     for chunk in chunks:
-        passage_id = str(
-            chunk.metadata.get("passage_id")
-            or chunk.chunk_id
-        )
+        passage_id = str(chunk.metadata.get("passage_id") or chunk.chunk_id)
         if cited_passage_ids and passage_id not in cited_passage_ids:
             continue
-        citation = citations_by_id.setdefault(chunk.source_id, {
-            "id": chunk.source_id,
-            "title": chunk.title,
-            "source": chunk.source_name,
-            "publisher": chunk.publisher,
-            "url": chunk.source_url,
-            "category": chunk.category,
-            "publication_date": chunk.publication_date,
-            "updated_date": chunk.updated_date,
-            "retrieved_at": chunk.retrieved_at.isoformat(),
-            "relevance": chunk.score,
-            "version": chunk.document_version,
-            "description": chunk.metadata.get("snippet", ""),
-            "provider": chunk.metadata.get("web_provider", "local knowledge base"),
-            "from_cache": bool(chunk.metadata.get("from_cache", False)),
-            "attribution": chunk.metadata.get("attribution", ""),
-            "rights_basis": chunk.metadata.get("rights_basis", ""),
-            "extraction_method": chunk.metadata.get("extraction_method", ""),
-            "population_applicability": chunk.metadata.get("population_applicability", ""),
-            "passage_ids": [],
-            "passages": [],
-        })
+        citation = citations_by_id.setdefault(
+            chunk.source_id,
+            {
+                "id": chunk.source_id,
+                "title": chunk.title,
+                "source": chunk.source_name,
+                "publisher": chunk.publisher,
+                "url": chunk.source_url,
+                "category": chunk.category,
+                "publication_date": chunk.publication_date,
+                "updated_date": chunk.updated_date,
+                "retrieved_at": chunk.retrieved_at.isoformat(),
+                "relevance": chunk.score,
+                "version": chunk.document_version,
+                "description": chunk.metadata.get("snippet", ""),
+                "provider": chunk.metadata.get("web_provider", "local knowledge base"),
+                "from_cache": bool(chunk.metadata.get("from_cache", False)),
+                "attribution": chunk.metadata.get("attribution", ""),
+                "rights_basis": chunk.metadata.get("rights_basis", ""),
+                "extraction_method": chunk.metadata.get("extraction_method", ""),
+                "population_applicability": chunk.metadata.get("population_applicability", ""),
+                "passage_ids": [],
+                "passages": [],
+            },
+        )
         if passage_id not in citation["passage_ids"]:
             citation["passage_ids"].append(passage_id)
             citation["passages"].append({"id": passage_id, "excerpt": chunk.text[:700]})
@@ -595,15 +598,29 @@ def _web_document_chunk(
         self_care_match = any(
             cue in normalized_sentence
             for cue in (
-                "self-care", "self care", "at home", "rest", "avoid", "try to", "drink fluids",
-                "hydrated", "cold compress", "lifestyle changes", "ways to relax",
-                "learning ways to relax", "feel much better", "pain relievers",
+                "self-care",
+                "self care",
+                "at home",
+                "rest",
+                "avoid",
+                "try to",
+                "drink fluids",
+                "hydrated",
+                "cold compress",
+                "lifestyle changes",
+                "ways to relax",
+                "learning ways to relax",
+                "feel much better",
+                "pain relievers",
             )
         )
-        warning_match = any(
-            cue in normalized_sentence
-            for cue in ("urgent", "immediately", "seek medical", "get medical help", "warning sign")
-        ) or " ".join(normalized_sentence.split()) in warning_signs_item_set
+        warning_match = (
+            any(
+                cue in normalized_sentence
+                for cue in ("urgent", "immediately", "seek medical", "get medical help", "warning sign")
+            )
+            or " ".join(normalized_sentence.split()) in warning_signs_item_set
+        )
         intent_match = (
             ("self_care" in requested_intents and self_care_match)
             or (
@@ -622,10 +639,7 @@ def _web_document_chunk(
             )
             or (
                 "treatment_education" in requested_intents
-                and any(
-                    cue in normalized_sentence
-                    for cue in ("treatment", "treated", "therapy", "pain relievers")
-                )
+                and any(cue in normalized_sentence for cue in ("treatment", "treated", "therapy", "pain relievers"))
             )
             or ("warning_signs" in requested_intents and warning_match)
             or ("common_causes" in requested_intents and "cause" in normalized_sentence)

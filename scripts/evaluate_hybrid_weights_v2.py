@@ -8,15 +8,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ai_engine.recommendation.content_based import ContentBasedRecommender
-from ai_engine.recommendation.collaborative import CollaborativeFilteringRecommender
 from ai_engine.evaluation.ranking_metrics import (
+    coverage_at_k,
+    map_at_k,
+    ndcg_at_k,
     precision_at_k,
     recall_at_k,
-    ndcg_at_k,
-    map_at_k,
-    coverage_at_k,
 )
+from ai_engine.recommendation.collaborative import CollaborativeFilteringRecommender
+from ai_engine.recommendation.content_based import ContentBasedRecommender
 
 DATA_DIR = ROOT / "data" / "synthetic"
 OUTPUT_DIR = ROOT / "outputs"
@@ -42,8 +42,7 @@ required_interaction_columns = {"user_id", "provider_id", "interaction"}
 
 if not required_provider_columns.issubset(providers.columns):
     raise ValueError(
-        "Provider dataset is missing required columns: "
-        f"{sorted(required_provider_columns - set(providers.columns))}"
+        f"Provider dataset is missing required columns: {sorted(required_provider_columns - set(providers.columns))}"
     )
 
 if not required_interaction_columns.issubset(interactions.columns):
@@ -55,32 +54,23 @@ if not required_interaction_columns.issubset(interactions.columns):
 providers["provider_id"] = providers["provider_id"].astype(str)
 interactions["provider_id"] = interactions["provider_id"].astype(str)
 interactions["user_id"] = interactions["user_id"].astype(str)
-interactions["interaction"] = (
-    interactions["interaction"].astype(str).str.strip().str.casefold()
-)
+interactions["interaction"] = interactions["interaction"].astype(str).str.strip().str.casefold()
 
 if providers["provider_id"].duplicated().any():
     raise ValueError("Provider dataset contains duplicate provider IDs.")
 
-unknown_provider_ids = (
-    set(interactions["provider_id"]) - set(providers["provider_id"])
-)
+unknown_provider_ids = set(interactions["provider_id"]) - set(providers["provider_id"])
 if unknown_provider_ids:
     raise ValueError(
-        "Interactions contain provider IDs missing from the provider catalog: "
-        f"{sorted(unknown_provider_ids)}"
+        f"Interactions contain provider IDs missing from the provider catalog: {sorted(unknown_provider_ids)}"
     )
 
 provider_by_id = providers.set_index("provider_id").to_dict("index")
 
-saved_interactions = interactions[
-    interactions["interaction"] == "save"
-].copy()
+saved_interactions = interactions[interactions["interaction"] == "save"].copy()
 save_counts = saved_interactions["user_id"].value_counts()
 eligible_users = set(save_counts[save_counts >= 2].index)
-test_cases = saved_interactions[
-    saved_interactions["user_id"].isin(eligible_users)
-]
+test_cases = saved_interactions[saved_interactions["user_id"].isin(eligible_users)]
 
 metric_names = [
     f"Precision@{K}",
@@ -89,10 +79,7 @@ metric_names = [
     f"MAP@{K}",
 ]
 
-results = {
-    name: {metric: [] for metric in metric_names}
-    for name in CONFIGURATIONS
-}
+results = {name: {metric: [] for metric in metric_names} for name in CONFIGURATIONS}
 all_rankings = {name: [] for name in CONFIGURATIONS}
 target_ranks = {name: [] for name in CONFIGURATIONS}
 target_found_anywhere = {name: [] for name in CONFIGURATIONS}
@@ -122,9 +109,7 @@ for heldout_index, heldout in test_cases.iterrows():
     # Other provider attributes are not used as user preferences.
     selected_specialty = str(target_provider["specialty"])
 
-    train_interactions = interactions.drop(
-        index=heldout_index
-    ).reset_index(drop=True)
+    train_interactions = interactions.drop(index=heldout_index).reset_index(drop=True)
 
     content_model = ContentBasedRecommender()
     content_model.fit(providers)
@@ -145,35 +130,27 @@ for heldout_index, heldout in test_cases.iterrows():
         exclude_saved=True,
     )
 
-    content_by_id = {
-        item["provider_id"]: item for item in content_results
-    }
-    collaborative_by_id = {
-        item["provider_id"]: item for item in collaborative_results
-    }
+    content_by_id = {item["provider_id"]: item for item in content_results}
+    collaborative_by_id = {item["provider_id"]: item for item in collaborative_results}
 
     # Keep candidates that satisfy the same specialty eligibility rule.
     eligible_content_ids = {
         provider_id
         for provider_id in content_by_id
         if provider_id in provider_by_id
-        and str(provider_by_id[provider_id]["specialty"]).casefold()
-        == selected_specialty.casefold()
+        and str(provider_by_id[provider_id]["specialty"]).casefold() == selected_specialty.casefold()
     }
     eligible_collaborative_ids = {
         provider_id
         for provider_id in collaborative_by_id
         if provider_id in provider_by_id
-        and str(provider_by_id[provider_id]["specialty"]).casefold()
-        == selected_specialty.casefold()
+        and str(provider_by_id[provider_id]["specialty"]).casefold() == selected_specialty.casefold()
     }
 
     collaborative_available = bool(eligible_collaborative_ids)
     relevant = {target_provider_id}
 
-    for config_name, (content_weight, collaborative_weight) in (
-        CONFIGURATIONS.items()
-    ):
+    for config_name, (content_weight, collaborative_weight) in CONFIGURATIONS.items():
         # Standalone baselines use only their own model's candidates.
         # Hybrid configurations use the union of both candidate sets.
         if collaborative_weight == 0:
@@ -181,17 +158,11 @@ for heldout_index, heldout in test_cases.iterrows():
         elif content_weight == 0:
             candidate_ids = eligible_collaborative_ids
         else:
-            candidate_ids = (
-                eligible_content_ids | eligible_collaborative_ids
-            )
+            candidate_ids = eligible_content_ids | eligible_collaborative_ids
 
         # Fall back to content-only when no collaborative candidates
         # are available in the selected specialty.
-        if (
-            content_weight > 0
-            and collaborative_weight > 0
-            and not collaborative_available
-        ):
+        if content_weight > 0 and collaborative_weight > 0 and not collaborative_available:
             active_content_weight = 1.0
             active_collaborative_weight = 0.0
         else:
@@ -204,53 +175,28 @@ for heldout_index, heldout in test_cases.iterrows():
             content_item = content_by_id.get(provider_id)
             collaborative_item = collaborative_by_id.get(provider_id)
 
-            content_score = (
-                float(content_item["content_score"])
-                if content_item is not None
-                else 0.0
-            )
+            content_score = float(content_item["content_score"]) if content_item is not None else 0.0
             collaborative_score = (
-                float(collaborative_item["collaborative_score"])
-                if collaborative_item is not None
-                else 0.0
+                float(collaborative_item["collaborative_score"]) if collaborative_item is not None else 0.0
             )
 
-            combined_score = (
-                active_content_weight * content_score
-                + active_collaborative_weight * collaborative_score
-            )
+            combined_score = active_content_weight * content_score + active_collaborative_weight * collaborative_score
             ranked_candidates.append((provider_id, combined_score))
 
-        ranked_candidates.sort(
-            key=lambda item: (-item[1], item[0])
-        )
-        ranking = [
-            provider_id for provider_id, _ in ranked_candidates
-        ]
+        ranked_candidates.sort(key=lambda item: (-item[1], item[0]))
+        ranking = [provider_id for provider_id, _ in ranked_candidates]
 
         all_rankings[config_name].append(ranking)
 
         found = target_provider_id in ranking
         target_found_anywhere[config_name].append(int(found))
-        target_found_at_k[config_name].append(
-            int(target_provider_id in ranking[:K])
-        )
-        target_ranks[config_name].append(
-            ranking.index(target_provider_id) + 1 if found else np.nan
-        )
+        target_found_at_k[config_name].append(int(target_provider_id in ranking[:K]))
+        target_ranks[config_name].append(ranking.index(target_provider_id) + 1 if found else np.nan)
 
-        results[config_name][f"Precision@{K}"].append(
-            precision_at_k(ranking, relevant, K)
-        )
-        results[config_name][f"Recall@{K}"].append(
-            recall_at_k(ranking, relevant, K)
-        )
-        results[config_name][f"NDCG@{K}"].append(
-            ndcg_at_k(ranking, relevant, K)
-        )
-        results[config_name][f"MAP@{K}"].append(
-            map_at_k(ranking, relevant, K)
-        )
+        results[config_name][f"Precision@{K}"].append(precision_at_k(ranking, relevant, K))
+        results[config_name][f"Recall@{K}"].append(recall_at_k(ranking, relevant, K))
+        results[config_name][f"NDCG@{K}"].append(ndcg_at_k(ranking, relevant, K))
+        results[config_name][f"MAP@{K}"].append(map_at_k(ranking, relevant, K))
 
     evaluated_cases += 1
 
@@ -259,9 +205,7 @@ if evaluated_cases == 0:
 
 summary_rows = []
 
-for config_name, (content_weight, collaborative_weight) in (
-    CONFIGURATIONS.items()
-):
+for config_name, (content_weight, collaborative_weight) in CONFIGURATIONS.items():
     row = {
         "Configuration": config_name,
         "Content Weight": content_weight,
@@ -271,20 +215,11 @@ for config_name, (content_weight, collaborative_weight) in (
     for metric_name in metric_names:
         row[metric_name] = float(np.mean(results[config_name][metric_name]))
 
-    row["Target Found Rate"] = float(
-        np.mean(target_found_anywhere[config_name])
-    )
-    row[f"Hit Rate@{K}"] = float(
-        np.mean(target_found_at_k[config_name])
-    )
+    row["Target Found Rate"] = float(np.mean(target_found_anywhere[config_name]))
+    row[f"Hit Rate@{K}"] = float(np.mean(target_found_at_k[config_name]))
 
-    valid_ranks = [
-        rank for rank in target_ranks[config_name]
-        if not np.isnan(rank)
-    ]
-    row["Mean Target Rank (when found)"] = (
-        float(np.mean(valid_ranks)) if valid_ranks else np.nan
-    )
+    valid_ranks = [rank for rank in target_ranks[config_name] if not np.isnan(rank)]
+    row["Mean Target Rank (when found)"] = float(np.mean(valid_ranks)) if valid_ranks else np.nan
 
     row[f"Catalog Coverage@{K}"] = coverage_at_k(
         all_rankings[config_name],
@@ -297,10 +232,12 @@ summary = pd.DataFrame(summary_rows)
 
 print("\nV2 WEIGHT COMPARISON RESULTS")
 print("----------------------------")
-print(summary.to_string(
-    index=False,
-    float_format=lambda value: f"{value:.4f}",
-))
+print(
+    summary.to_string(
+        index=False,
+        float_format=lambda value: f"{value:.4f}",
+    )
+)
 
 print("\nTARGET RANK DIAGNOSTICS")
 print("----------------------")

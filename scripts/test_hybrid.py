@@ -1,4 +1,3 @@
-
 import sys
 from pathlib import Path
 
@@ -9,14 +8,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ai_engine.recommendation.content_based import (
-    ContentBasedRecommender,
-)
 from ai_engine.recommendation.collaborative import (
     CollaborativeFilteringRecommender,
 )
+from ai_engine.recommendation.content_based import (
+    ContentBasedRecommender,
+)
 from ai_engine.recommendation.hybrid_recommender import HybridRecommender
-
 
 DATA_DIR = ROOT / "data" / "synthetic"
 
@@ -68,9 +66,6 @@ for rank, item in enumerate(results, start=1):
     print("Explanation:", item["explanation"])
 
 # Verify the hard specialty constraint.
-assert all(
-    item["provider"]["specialty"].casefold() == specialty.casefold()
-    for item in results
-)
+assert all(item["provider"]["specialty"].casefold() == specialty.casefold() for item in results)
 
 print("\nSPECIALTY VALIDATION: PASSED")

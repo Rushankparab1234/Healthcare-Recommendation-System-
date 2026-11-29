@@ -1,4 +1,3 @@
-
 import pandas as pd
 import pytest
 
@@ -9,58 +8,62 @@ from ai_engine.recommendation.content_based import (
 
 @pytest.fixture
 def providers():
-    return pd.DataFrame([
-        {
-            "provider_id": "p1",
-            "name": "Provider One",
-            "specialty": "Cardiology",
-            "location": "Mumbai",
-            "consultation_type": "video",
-            "is_demo": True,
-        },
-        {
-            "provider_id": "p2",
-            "name": "Provider Two",
-            "specialty": "Cardiology",
-            "location": "Mumbai",
-            "consultation_type": "video",
-            "is_demo": True,
-        },
-        {
-            "provider_id": "p3",
-            "name": "Provider Three",
-            "specialty": "Cardiology",
-            "location": "Pune",
-            "consultation_type": "in-person",
-            "is_demo": True,
-        },
-        {
-            "provider_id": "p4",
-            "name": "Provider Four",
-            "specialty": "Dermatology",
-            "location": "Mumbai",
-            "consultation_type": "video",
-            "is_demo": True,
-        },
-    ])
+    return pd.DataFrame(
+        [
+            {
+                "provider_id": "p1",
+                "name": "Provider One",
+                "specialty": "Cardiology",
+                "location": "Mumbai",
+                "consultation_type": "video",
+                "is_demo": True,
+            },
+            {
+                "provider_id": "p2",
+                "name": "Provider Two",
+                "specialty": "Cardiology",
+                "location": "Mumbai",
+                "consultation_type": "video",
+                "is_demo": True,
+            },
+            {
+                "provider_id": "p3",
+                "name": "Provider Three",
+                "specialty": "Cardiology",
+                "location": "Pune",
+                "consultation_type": "in-person",
+                "is_demo": True,
+            },
+            {
+                "provider_id": "p4",
+                "name": "Provider Four",
+                "specialty": "Dermatology",
+                "location": "Mumbai",
+                "consultation_type": "video",
+                "is_demo": True,
+            },
+        ]
+    )
 
 
 @pytest.fixture
 def interactions():
-    return pd.DataFrame([
-        {
-            "user_id": "u1",
-            "provider_id": "p1",
-            "interaction": "save",
-            "label": 1,
-        },
-        {
-            "user_id": "u1",
-            "provider_id": "p2",
-            "interaction": "view",
-            "label": 0,
-        },
-    ])
+    return pd.DataFrame(
+        [
+            {
+                "user_id": "u1",
+                "provider_id": "p1",
+                "interaction": "save",
+                "label": 1,
+            },
+            {
+                "user_id": "u1",
+                "provider_id": "p2",
+                "interaction": "view",
+                "label": 0,
+            },
+        ]
+    )
 
 
 @pytest.fixture
@@ -91,10 +94,7 @@ def test_specialty_filter(model, interactions):
         top_k=5,
     )
 
-    assert all(
-        item["provider"]["specialty"] == "cardiology"
-        for item in results
-    )
+    assert all(item["provider"]["specialty"] == "cardiology" for item in results)
 
 
 def test_saved_providers_are_excluded(model, interactions):
@@ -130,10 +130,7 @@ def test_cold_start_user(model, interactions):
 
     assert len(results) > 0
 
-    assert all(
-        item["history_similarity"] == 0.0
-        for item in results
-    )
+    assert all(item["history_similarity"] == 0.0 for item in results)
 
 
 def test_unknown_provider_raises_error(model):
@@ -148,6 +145,7 @@ def test_invalid_top_k_raises_error(model, interactions):
             interactions=interactions,
             top_k=0,
         )
+
 
 def test_v2_provider_attributes_are_supported(providers):
     v2 = providers.copy()
@@ -193,10 +191,7 @@ def test_minimum_experience_filter(providers, interactions):
     )
 
     assert results
-    assert all(
-        item["provider"]["experience_years"] >= 8
-        for item in results
-    )
+    assert all(item["provider"]["experience_years"] >= 8 for item in results)
 
 
 def test_maximum_fee_filter(providers, interactions):
@@ -216,10 +211,7 @@ def test_maximum_fee_filter(providers, interactions):
     )
 
     assert results
-    assert all(
-        item["provider"]["consultation_fee_inr"] <= 650
-        for item in results
-    )
+    assert all(item["provider"]["consultation_fee_inr"] <= 650 for item in results)
 
 
 def test_combined_numeric_constraints(providers, interactions):
@@ -242,8 +234,7 @@ def test_combined_numeric_constraints(providers, interactions):
     assert results
 
     assert all(
-        item["provider"]["experience_years"] >= 7
-        and item["provider"]["consultation_fee_inr"] <= 650
+        item["provider"]["experience_years"] >= 7 and item["provider"]["consultation_fee_inr"] <= 650
         for item in results
     )
 
@@ -269,10 +260,7 @@ def test_language_preference_is_supported(providers, interactions):
     )
 
     assert results
-    assert all(
-        item["query_similarity"] >= 0
-        for item in results
-    )
+    assert all(item["query_similarity"] >= 0 for item in results)
 
 
 def test_location_remains_a_soft_preference(providers, interactions):
@@ -289,10 +277,7 @@ def test_location_remains_a_soft_preference(providers, interactions):
     )
 
     assert len(results) == 3
-    assert any(
-        item["provider"]["location"] != "mumbai"
-        for item in results
-    )
+    assert any(item["provider"]["location"] != "mumbai" for item in results)
 
 
 def test_negative_numeric_constraint_is_rejected(providers, interactions):

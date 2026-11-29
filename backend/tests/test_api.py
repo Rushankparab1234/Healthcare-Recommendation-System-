@@ -23,21 +23,27 @@ def test_health():
 def test_registration_login_profile_and_recommendation():
     email = f"portfolio.{uuid.uuid4()}@example.com"
     password = "A-long-secure-password-123"
-    register = client.post("/api/v1/auth/register", json={
-        "email": email,
-        "full_name": "Portfolio Test",
-        "password": password,
-    })
+    register = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": email,
+            "full_name": "Portfolio Test",
+            "password": password,
+        },
+    )
     assert register.status_code == 201
     registration_body = register.json()
     token = registration_body["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
 
-    duplicate = client.post("/api/v1/auth/register", json={
-        "email": email.upper(),
-        "full_name": "Portfolio Test",
-        "password": password,
-    })
+    duplicate = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": email.upper(),
+            "full_name": "Portfolio Test",
+            "password": password,
+        },
+    )
     assert duplicate.status_code == 409
     assert duplicate.json()["detail"] == "Email is already registered"
 
@@ -53,30 +59,42 @@ def test_registration_login_profile_and_recommendation():
         assert persisted_user.hashed_password != password
         assert verify_password(password, persisted_user.hashed_password)
 
-    profile = client.put("/api/v1/patients/me", headers=headers, json={
-        "age": 32,
-        "location": "Mumbai",
-        "preferences": "video consultation",
-    })
+    profile = client.put(
+        "/api/v1/patients/me",
+        headers=headers,
+        json={
+            "age": 32,
+            "location": "Mumbai",
+            "preferences": "video consultation",
+        },
+    )
     assert profile.status_code == 200
 
-    assessment = client.post("/api/v1/symptoms/assess", headers=headers, json={
-        "description": "I have had a persistent cough and wheezing for three days",
-        "duration": "three days",
-        "severity": "moderate",
-        "onset": "gradual",
-        "associated_symptoms": ["wheezing"],
-        "relevant_medical_history": "None reported",
-        "additional_context": "Symptoms began after a cold",
-    })
+    assessment = client.post(
+        "/api/v1/symptoms/assess",
+        headers=headers,
+        json={
+            "description": "I have had a persistent cough and wheezing for three days",
+            "duration": "three days",
+            "severity": "moderate",
+            "onset": "gradual",
+            "associated_symptoms": ["wheezing"],
+            "relevant_medical_history": "None reported",
+            "additional_context": "Symptoms began after a cold",
+        },
+    )
     assert assessment.status_code == 200
     assert assessment.json()["symptom_processing"]["explicit_specialties"] == []
 
-    recommendations = client.post("/api/v1/recommendations", headers=headers, json={
-        "assessment_id": assessment.json()["assessment_id"],
-        "requested_specialty": "Pulmonology",
-        "location": "Mumbai",
-    })
+    recommendations = client.post(
+        "/api/v1/recommendations",
+        headers=headers,
+        json={
+            "assessment_id": assessment.json()["assessment_id"],
+            "requested_specialty": "Pulmonology",
+            "location": "Mumbai",
+        },
+    )
     assert recommendations.status_code == 200
     body = recommendations.json()
     assert body["emergency_override"] is False
@@ -105,22 +123,27 @@ def test_registration_login_profile_and_recommendation():
 
 
 def test_dashboard_normalizes_legacy_recommendation_objects():
-    token = client.post("/api/v1/auth/register", json={
-        "email": f"legacy-dashboard.{uuid.uuid4()}@example.com",
-        "full_name": "Legacy Dashboard",
-        "password": "A-long-secure-password-123",
-    }).json()["access_token"]
+    token = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": f"legacy-dashboard.{uuid.uuid4()}@example.com",
+            "full_name": "Legacy Dashboard",
+            "password": "A-long-secure-password-123",
+        },
+    ).json()["access_token"]
     user_id = decode_access_token(token)["sub"]
     headers = {"Authorization": f"Bearer {token}"}
     legacy_result = {
         "specialties": [{"specialty": "Pulmonology", "match_strength": "indicative"}],
-        "items": [{
-            "rank": 1,
-            "provider_id": "demo-pulmo-1",
-            "provider_name": "LungCare Demo Practice",
-            "specialty": "Pulmonology",
-            "explanation": "Legacy ranked result.",
-        }],
+        "items": [
+            {
+                "rank": 1,
+                "provider_id": "demo-pulmo-1",
+                "provider_name": "LungCare Demo Practice",
+                "specialty": "Pulmonology",
+                "explanation": "Legacy ranked result.",
+            }
+        ],
     }
     with SessionLocal() as db:
         recommendation = Recommendation(
@@ -138,28 +161,36 @@ def test_dashboard_normalizes_legacy_recommendation_objects():
     assert result["recommendation_count"] == 1
     recommendation = result["recent_recommendations"][0]
     assert recommendation["id"] == recommendation_id
-    assert recommendation["items"] == [{
-        "provider_id": "demo-pulmo-1",
-        "provider_name": "LungCare Demo Practice",
-        "specialty": "Pulmonology",
-        "rank": 1,
-        "explanation": "Legacy ranked result.",
-    }]
+    assert recommendation["items"] == [
+        {
+            "provider_id": "demo-pulmo-1",
+            "provider_name": "LungCare Demo Practice",
+            "specialty": "Pulmonology",
+            "rank": 1,
+            "explanation": "Legacy ranked result.",
+        }
+    ]
 
 
 def test_saved_provider_persists_across_login_and_is_user_scoped():
     email = f"saved-owner.{uuid.uuid4()}@example.com"
     password = "A-long-secure-password-123"
-    owner_token = client.post("/api/v1/auth/register", json={
-        "email": email,
-        "full_name": "Saved Provider Owner",
-        "password": password,
-    }).json()["access_token"]
-    other_token = client.post("/api/v1/auth/register", json={
-        "email": f"saved-other.{uuid.uuid4()}@example.com",
-        "full_name": "Other Patient",
-        "password": password,
-    }).json()["access_token"]
+    owner_token = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": email,
+            "full_name": "Saved Provider Owner",
+            "password": password,
+        },
+    ).json()["access_token"]
+    other_token = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": f"saved-other.{uuid.uuid4()}@example.com",
+            "full_name": "Other Patient",
+            "password": password,
+        },
+    ).json()["access_token"]
     owner_headers = {"Authorization": f"Bearer {owner_token}"}
     other_headers = {"Authorization": f"Bearer {other_token}"}
     provider_id = "demo-pulmo-1"
@@ -189,11 +220,14 @@ def test_saved_provider_persists_across_login_and_is_user_scoped():
 
 
 def test_research_consent_defaults_off_is_timestamped_and_not_required():
-    token = client.post("/api/v1/auth/register", json={
-        "email": f"consent.{uuid.uuid4()}@example.com",
-        "full_name": "Consent Test",
-        "password": "A-long-secure-password-123",
-    }).json()["access_token"]
+    token = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": f"consent.{uuid.uuid4()}@example.com",
+            "full_name": "Consent Test",
+            "password": "A-long-secure-password-123",
+        },
+    ).json()["access_token"]
     headers = {"Authorization": f"Bearer {token}"}
 
     assert client.get("/api/v1/patients/me", headers=headers).json() is None
@@ -203,9 +237,13 @@ def test_research_consent_defaults_off_is_timestamped_and_not_required():
     assert stored["consent_research"] is False
     assert stored["consent_research_at"] is None
 
-    assessment = client.post("/api/v1/symptoms/assess", headers=headers, json={
-        "description": "A mild cough for several days",
-    })
+    assessment = client.post(
+        "/api/v1/symptoms/assess",
+        headers=headers,
+        json={
+            "description": "A mild cough for several days",
+        },
+    )
     assert assessment.status_code == 200
 
     opted_in = client.put("/api/v1/patients/me", headers=headers, json={"consent_research": True})
@@ -221,15 +259,21 @@ def test_research_consent_defaults_off_is_timestamped_and_not_required():
 
 
 def test_analytics_role_is_checked_against_database_user():
-    patient_token = client.post("/api/v1/auth/register", json={
-        "email": f"role-patient.{uuid.uuid4()}@example.com",
-        "full_name": "Patient Role",
-        "password": "A-long-secure-password-123",
-    }).json()["access_token"]
-    assert client.get(
-        "/api/v1/analytics",
-        headers={"Authorization": f"Bearer {patient_token}"},
-    ).status_code == 403
+    patient_token = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": f"role-patient.{uuid.uuid4()}@example.com",
+            "full_name": "Patient Role",
+            "password": "A-long-secure-password-123",
+        },
+    ).json()["access_token"]
+    assert (
+        client.get(
+            "/api/v1/analytics",
+            headers={"Authorization": f"Bearer {patient_token}"},
+        ).status_code
+        == 403
+    )
 
     with SessionLocal() as db:
         admin = User(
@@ -255,8 +299,7 @@ def test_sqlite_integrity_constraints_and_uuid_storage():
         for foreign_key in inspector.get_foreign_keys("recommendations")
     )
     assert any(
-        index["name"] == "ix_recommendations_assessment_id"
-        for index in inspector.get_indexes("recommendations")
+        index["name"] == "ix_recommendations_assessment_id" for index in inspector.get_indexes("recommendations")
     )
     assert inspector.get_unique_constraints("patient_profiles")
     assert isinstance(Recommendation.__table__.c.result_json.type, Text)
@@ -264,11 +307,14 @@ def test_sqlite_integrity_constraints_and_uuid_storage():
         assert connection.exec_driver_sql("PRAGMA foreign_keys").scalar_one() == 1
         assert connection.exec_driver_sql("PRAGMA foreign_key_check").all() == []
 
-    token = client.post("/api/v1/auth/register", json={
-        "email": f"uuid-check.{uuid.uuid4()}@example.com",
-        "full_name": "UUID Test",
-        "password": "A-long-secure-password-123",
-    }).json()["access_token"]
+    token = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": f"uuid-check.{uuid.uuid4()}@example.com",
+            "full_name": "UUID Test",
+            "password": "A-long-secure-password-123",
+        },
+    ).json()["access_token"]
     assert str(uuid.UUID(decode_access_token(token)["sub"]))
 
 
@@ -283,20 +329,31 @@ def test_model_schema_compiles_for_postgresql_without_claiming_connection_suppor
 
 
 def test_symptoms_do_not_infer_specialty_and_ambiguous_needs_follow_up():
-    registration = client.post("/api/v1/auth/register", json={
-        "email": f"navigation.{uuid.uuid4()}@example.com",
-        "full_name": "Navigation Test",
-        "password": "A-long-secure-password-123",
-    })
+    registration = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": f"navigation.{uuid.uuid4()}@example.com",
+            "full_name": "Navigation Test",
+            "password": "A-long-secure-password-123",
+        },
+    )
     headers = {"Authorization": f"Bearer {registration.json()['access_token']}"}
-    assessment = client.post("/api/v1/symptoms/assess", headers=headers, json={
-        "description": "cough",
-    })
+    assessment = client.post(
+        "/api/v1/symptoms/assess",
+        headers=headers,
+        json={
+            "description": "cough",
+        },
+    )
     assert assessment.status_code == 200
     assert assessment.json()["needs_more_information"] is True
-    result = client.post("/api/v1/recommendations", headers=headers, json={
-        "description": "I have a cough and wheezing for several days",
-    })
+    result = client.post(
+        "/api/v1/recommendations",
+        headers=headers,
+        json={
+            "description": "I have a cough and wheezing for several days",
+        },
+    )
     assert result.status_code == 200
     assert result.json()["items"] == []
     assert result.json()["needs_more_information"] is True
@@ -304,21 +361,31 @@ def test_symptoms_do_not_infer_specialty_and_ambiguous_needs_follow_up():
 
 
 def test_patient_dashboard_is_authenticated_and_scoped():
-    first = client.post("/api/v1/auth/register", json={
-        "email": f"dashboard1.{uuid.uuid4()}@example.com",
-        "full_name": "Dashboard One",
-        "password": "A-long-secure-password-123",
-    }).json()["access_token"]
-    second = client.post("/api/v1/auth/register", json={
-        "email": f"dashboard2.{uuid.uuid4()}@example.com",
-        "full_name": "Dashboard Two",
-        "password": "A-long-secure-password-123",
-    }).json()["access_token"]
+    first = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": f"dashboard1.{uuid.uuid4()}@example.com",
+            "full_name": "Dashboard One",
+            "password": "A-long-secure-password-123",
+        },
+    ).json()["access_token"]
+    second = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": f"dashboard2.{uuid.uuid4()}@example.com",
+            "full_name": "Dashboard Two",
+            "password": "A-long-secure-password-123",
+        },
+    ).json()["access_token"]
     first_headers = {"Authorization": f"Bearer {first}"}
     second_headers = {"Authorization": f"Bearer {second}"}
-    created = client.post("/api/v1/symptoms/assess", headers=first_headers, json={
-        "description": "A persistent cough for several days",
-    })
+    created = client.post(
+        "/api/v1/symptoms/assess",
+        headers=first_headers,
+        json={
+            "description": "A persistent cough for several days",
+        },
+    )
     assert created.status_code == 200
     assert client.get("/api/v1/patients/me/dashboard").status_code == 401
     first_dashboard = client.get("/api/v1/patients/me/dashboard", headers=first_headers).json()
@@ -335,13 +402,17 @@ def test_patient_dashboard_is_authenticated_and_scoped():
 
 def test_emergency_recommendation_has_no_normal_items():
     email = f"emergency.{uuid.uuid4()}@example.com"
-    register = client.post("/api/v1/auth/register", json={
-        "email": email,
-        "full_name": "Emergency Test",
-        "password": "A-long-secure-password-123",
-    })
+    register = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": email,
+            "full_name": "Emergency Test",
+            "password": "A-long-secure-password-123",
+        },
+    )
     token = register.json()["access_token"]
-    response = client.post("/api/v1/recommendations",
+    response = client.post(
+        "/api/v1/recommendations",
         headers={"Authorization": f"Bearer {token}"},
         json={"description": "sudden chest pain and cannot breathe", "severity": "severe"},
     )
@@ -364,12 +435,15 @@ def test_registration_cors_allows_127_host():
 
 
 def test_provider_search_detail_and_demo_verification_fields():
-    search = client.get("/api/v1/providers", params={
-        "search": "LungCare",
-        "specialty": "Pulmonology",
-        "location": "Mumbai",
-        "consultation_type": "in-person",
-    })
+    search = client.get(
+        "/api/v1/providers",
+        params={
+            "search": "LungCare",
+            "specialty": "Pulmonology",
+            "location": "Mumbai",
+            "consultation_type": "in-person",
+        },
+    )
     assert search.status_code == 200
     assert len(search.json()) == 1
     provider = search.json()[0]

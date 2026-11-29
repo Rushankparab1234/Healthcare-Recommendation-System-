@@ -45,9 +45,7 @@ def upgrade() -> None:
         if "description" not in provider_cols:
             batch_op.add_column(sa.Column("description", sa.Text(), nullable=True))
         if "is_active" not in provider_cols:
-            batch_op.add_column(
-                sa.Column("is_active", sa.Boolean(), nullable=False, server_default=sa.true())
-            )
+            batch_op.add_column(sa.Column("is_active", sa.Boolean(), nullable=False, server_default=sa.true()))
         if "created_at" not in provider_cols:
             batch_op.add_column(sa.Column("created_at", sa.DateTime(), nullable=True))
         if "updated_at" not in provider_cols:
@@ -70,9 +68,7 @@ def upgrade() -> None:
         if "strategy_used" not in rec_cols:
             batch_op.add_column(sa.Column("strategy_used", sa.String(length=64), nullable=True))
         if "is_emergency" not in rec_cols:
-            batch_op.add_column(
-                sa.Column("is_emergency", sa.Boolean(), nullable=False, server_default=sa.false())
-            )
+            batch_op.add_column(sa.Column("is_emergency", sa.Boolean(), nullable=False, server_default=sa.false()))
 
     rec_indexes = _index_names(bind, "recommendations")
     for idx_name, col_name in (

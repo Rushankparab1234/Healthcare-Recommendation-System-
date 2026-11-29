@@ -97,11 +97,18 @@ def build() -> dict:
         "clinical_validation": False,
         "conversation_count": len(CONVERSATIONS),
         "turn_count": len(turns),
-        "limitations": "Expected context labels are deterministic routing judgments, not medical correctness judgments. Citation relevance and claim entailment require qualified review.",
+        "limitations": (
+            "Expected context labels are deterministic routing judgments, not medical "
+            "correctness judgments. Citation relevance and claim entailment require qualified "
+            "review."
+        ),
         "conversations": CONVERSATIONS,
         "turns": turns,
     }
-    if OUT.exists() and json.loads(OUT.read_text(encoding="utf-8")).get("dataset_version") != payload["dataset_version"]:
+    if (
+        OUT.exists()
+        and json.loads(OUT.read_text(encoding="utf-8")).get("dataset_version") != payload["dataset_version"]
+    ):
         raise RuntimeError(f"Refusing to overwrite a different evaluation dataset at {OUT}")
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return payload

@@ -432,8 +432,7 @@ def seed_registry_from_sources() -> None:
             id="icmr-headache-warning-signs",
             title="Headache red flag signs and referral",
             source_name=(
-                "ICMR / Department of Health Research, Ministry of Health and Family Welfare, "
-                "Government of India"
+                "ICMR / Department of Health Research, Ministry of Health and Family Welfare, Government of India"
             ),
             source_url="https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952344_neurology_headache.pdf",
             publisher="Indian Council of Medical Research",

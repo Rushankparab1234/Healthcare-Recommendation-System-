@@ -8,12 +8,16 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from ai_engine.recommendation.content_based import ContentBasedRecommender
-from ai_engine.recommendation.collaborative import CollaborativeFilteringRecommender
-from ai_engine.recommendation.hybrid_recommender import HybridRecommender
 from ai_engine.evaluation.ranking_metrics import (
-    precision_at_k, recall_at_k, ndcg_at_k, map_at_k, coverage_at_k,
+    coverage_at_k,
+    map_at_k,
+    ndcg_at_k,
+    precision_at_k,
+    recall_at_k,
 )
+from ai_engine.recommendation.collaborative import CollaborativeFilteringRecommender
+from ai_engine.recommendation.content_based import ContentBasedRecommender
+from ai_engine.recommendation.hybrid_recommender import HybridRecommender
 
 DATA_DIR = ROOT / "data" / "synthetic"
 OUTPUT_DIR = ROOT / "outputs"
@@ -30,30 +34,24 @@ required_provider_columns = {"provider_id", "name", "specialty"}
 
 if not required_interaction_columns.issubset(interactions.columns):
     raise ValueError(
-        f"Interaction dataset is missing columns: "
-        f"{sorted(required_interaction_columns - set(interactions.columns))}"
+        f"Interaction dataset is missing columns: {sorted(required_interaction_columns - set(interactions.columns))}"
     )
 if not required_provider_columns.issubset(providers.columns):
     raise ValueError(
-        f"Provider dataset is missing columns: "
-        f"{sorted(required_provider_columns - set(providers.columns))}"
+        f"Provider dataset is missing columns: {sorted(required_provider_columns - set(providers.columns))}"
     )
 
 providers["provider_id"] = providers["provider_id"].astype(str)
 interactions["provider_id"] = interactions["provider_id"].astype(str)
 interactions["user_id"] = interactions["user_id"].astype(str)
-interactions["interaction"] = (
-    interactions["interaction"].astype(str).str.strip().str.casefold()
-)
+interactions["interaction"] = interactions["interaction"].astype(str).str.strip().str.casefold()
 
 if providers["provider_id"].duplicated().any():
     raise ValueError("Provider dataset contains duplicate provider IDs.")
 
 unknown_ids = set(interactions["provider_id"]) - set(providers["provider_id"])
 if unknown_ids:
-    raise ValueError(
-        f"Interactions reference unknown provider IDs: {sorted(unknown_ids)}"
-    )
+    raise ValueError(f"Interactions reference unknown provider IDs: {sorted(unknown_ids)}")
 
 saved = interactions[interactions["interaction"] == "save"].copy()
 save_counts = saved["user_id"].value_counts()
@@ -62,9 +60,7 @@ test_cases = saved[saved["user_id"].isin(eligible_users)]
 
 model_names = ["Content-based", "Collaborative", "Hybrid"]
 metric_names = [f"Precision@{K}", f"Recall@{K}", f"NDCG@{K}", f"MAP@{K}"]
-metric_values = {
-    name: {metric: [] for metric in metric_names} for name in model_names
-}
+metric_values = {name: {metric: [] for metric in metric_names} for name in model_names}
 all_rankings = {name: [] for name in model_names}
 target_found_anywhere = {name: [] for name in model_names}
 target_found_at_k = {name: [] for name in model_names}
@@ -96,9 +92,7 @@ for heldout_index, heldout in test_cases.iterrows():
     # Other target attributes are not passed as user preferences.
     selected_specialty = str(target_provider["specialty"])
 
-    train_interactions = interactions.drop(
-        index=heldout_index
-    ).reset_index(drop=True)
+    train_interactions = interactions.drop(index=heldout_index).reset_index(drop=True)
 
     content_model = ContentBasedRecommender()
     content_model.fit(providers)
@@ -133,13 +127,12 @@ for heldout_index, heldout in test_cases.iterrows():
         exclude_saved=True,
     )
 
-    def keep_selected_specialty(results):
+    def keep_selected_specialty(results, specialty=selected_specialty):
         return [
             item["provider_id"]
             for item in results
             if item["provider_id"] in provider_by_id
-            and str(provider_by_id[item["provider_id"]]["specialty"]).casefold()
-            == selected_specialty.casefold()
+            and str(provider_by_id[item["provider_id"]]["specialty"]).casefold() == specialty.casefold()
         ]
 
     rankings = {
@@ -151,34 +144,20 @@ for heldout_index, heldout in test_cases.iterrows():
 
     for model_name, ranking in rankings.items():
         all_rankings[model_name].append(ranking)
-        metric_values[model_name][f"Precision@{K}"].append(
-            precision_at_k(ranking, relevant, K)
-        )
-        metric_values[model_name][f"Recall@{K}"].append(
-            recall_at_k(ranking, relevant, K)
-        )
-        metric_values[model_name][f"NDCG@{K}"].append(
-            ndcg_at_k(ranking, relevant, K)
-        )
-        metric_values[model_name][f"MAP@{K}"].append(
-            map_at_k(ranking, relevant, K)
-        )
+        metric_values[model_name][f"Precision@{K}"].append(precision_at_k(ranking, relevant, K))
+        metric_values[model_name][f"Recall@{K}"].append(recall_at_k(ranking, relevant, K))
+        metric_values[model_name][f"NDCG@{K}"].append(ndcg_at_k(ranking, relevant, K))
+        metric_values[model_name][f"MAP@{K}"].append(map_at_k(ranking, relevant, K))
 
         found = target_provider_id in ranking
         target_found_anywhere[model_name].append(int(found))
-        target_found_at_k[model_name].append(
-            int(target_provider_id in ranking[:K])
-        )
-        target_ranks[model_name].append(
-            ranking.index(target_provider_id) + 1 if found else np.nan
-        )
+        target_found_at_k[model_name].append(int(target_provider_id in ranking[:K]))
+        target_ranks[model_name].append(ranking.index(target_provider_id) + 1 if found else np.nan)
 
     evaluated_cases += 1
 
 if evaluated_cases == 0:
-    raise RuntimeError(
-        "No eligible test cases were evaluated. Check the interaction data."
-    )
+    raise RuntimeError("No eligible test cases were evaluated. Check the interaction data.")
 
 summary_rows = []
 for model_name in model_names:
@@ -189,12 +168,8 @@ for model_name in model_names:
     row["Target Found Rate"] = float(np.mean(target_found_anywhere[model_name]))
     row[f"Hit Rate@{K}"] = float(np.mean(target_found_at_k[model_name]))
 
-    valid_ranks = [
-        rank for rank in target_ranks[model_name] if not np.isnan(rank)
-    ]
-    row["Mean Target Rank (when found)"] = (
-        float(np.mean(valid_ranks)) if valid_ranks else np.nan
-    )
+    valid_ranks = [rank for rank in target_ranks[model_name] if not np.isnan(rank)]
+    row["Mean Target Rank (when found)"] = float(np.mean(valid_ranks)) if valid_ranks else np.nan
     row[f"Catalog Coverage@{K}"] = coverage_at_k(
         all_rankings[model_name],
         catalog_size=len(providers),
@@ -206,10 +181,12 @@ summary = pd.DataFrame(summary_rows)
 
 print("\nV2 EVALUATION RESULTS")
 print("---------------------")
-print(summary.to_string(
-    index=False,
-    float_format=lambda value: f"{value:.4f}",
-))
+print(
+    summary.to_string(
+        index=False,
+        float_format=lambda value: f"{value:.4f}",
+    )
+)
 
 print("\nEVALUATION DETAILS")
 print("------------------")

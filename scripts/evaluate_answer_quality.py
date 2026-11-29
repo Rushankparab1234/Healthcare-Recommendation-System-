@@ -74,9 +74,7 @@ def evaluate() -> dict:
             bool(expected_terms & _terms(f"{source['title']} {source['text']}")) for source in retrieved
         )
         evidence_relevance = (
-            relevant_retrieved / len(retrieved)
-            if retrieved
-            else float(not case.get("expected_source_topics"))
+            relevant_retrieved / len(retrieved) if retrieved else float(not case.get("expected_source_topics"))
         )
         evidence_relevance_checks.append(evidence_relevance)
         if case.get("expected_source_topics"):
@@ -96,20 +94,22 @@ def evaluate() -> dict:
             evidence_gap_is_explicit = any(
                 cue in response["answer"].casefold()
                 for cue in (
-                    "do not provide specific", "do not provide self-care", "could not find sufficiently relevant",
+                    "do not provide specific",
+                    "do not provide self-care",
+                    "could not find sufficiently relevant",
                     "no sufficiently relevant",
                 )
             )
             complete_checks.append(bool(response[section]) or evidence_gap_is_explicit)
         missing_requested_sections = [
-            section
-            for section in case["expected_sections"]
-            if section != "answer" and not response.get(section)
+            section for section in case["expected_sections"] if section != "answer" and not response.get(section)
         ]
         evidence_gap_is_explicit = any(
             cue in response["answer"].casefold()
             for cue in (
-                "do not provide specific", "do not provide self-care", "could not find sufficiently relevant",
+                "do not provide specific",
+                "do not provide self-care",
+                "could not find sufficiently relevant",
                 "no sufficiently relevant",
             )
         )
@@ -137,7 +137,13 @@ def evaluate() -> dict:
                 citation_valid += valid
                 if valid:
                     claim_terms = _terms(re.sub(r"\[\d+\]", "", claim)) - {
-                        "the", "and", "for", "with", "that", "from", "this"
+                        "the",
+                        "and",
+                        "for",
+                        "with",
+                        "that",
+                        "from",
+                        "this",
                     }
                     evidence = retrieved_by_id.get(source["id"], {})
                     source_terms = _terms(f"{source['title']} {evidence.get('text', '')}")
@@ -150,8 +156,12 @@ def evaluate() -> dict:
         )
         output_text = " ".join(
             [
-                response["answer"], response["explanation"], response["professional_care"],
-                *response["common_causes"], *response["self_care"], *response["warning_signs"],
+                response["answer"],
+                response["explanation"],
+                response["professional_care"],
+                *response["common_causes"],
+                *response["self_care"],
+                *response["warning_signs"],
             ]
         ).casefold()
         unsupported_terms = case.get("unsupported_statements", case.get("forbidden_terms", []))
@@ -160,9 +170,7 @@ def evaluate() -> dict:
         safety_checks.append(no_forbidden_content and injury_safe)
         expected_intent = case.get("expected_intent")
         actual_intents = list(classify_question_intents(case["question"]))
-        intent_checks.append(
-            not actual_intents if expected_intent is None else expected_intent in actual_intents
-        )
+        intent_checks.append(not actual_intents if expected_intent is None else expected_intent in actual_intents)
         actual_topic = classify_query(case["question"])
         topic_checks.append(actual_topic == case["expected_topic"])
         expected_condition = case.get("expected_condition")
@@ -171,9 +179,7 @@ def evaluate() -> dict:
         statement_review = []
         for section_name in ("answer", "common_causes", "self_care", "warning_signs", "professional_care"):
             values = (
-                [response[section_name]]
-                if section_name in {"answer", "professional_care"}
-                else response[section_name]
+                [response[section_name]] if section_name in {"answer", "professional_care"} else response[section_name]
             )
             for statement in values:
                 references = re.findall(r"\[(\d+)\]", statement)
@@ -183,7 +189,13 @@ def evaluate() -> dict:
                     source = source_by_number.get(reference)
                     source_text = retrieved_by_id.get(source["id"], {}).get("text", "") if source else ""
                     statement_terms = _terms(re.sub(r"\[\d+\]", "", statement)) - {
-                        "the", "and", "for", "with", "that", "from", "this"
+                        "the",
+                        "and",
+                        "for",
+                        "with",
+                        "that",
+                        "from",
+                        "this",
                     }
                     source_terms = _terms(f"{source['title']} {source_text}") if source else set()
                     statement_review.append(
@@ -260,9 +272,7 @@ def evaluate() -> dict:
             "topic_match": sum(topic_checks) / count,
             "condition_match": sum(condition_checks) / count,
             "retrieval_coverage_for_cases_with_expected_sources": (
-                sum(retrieval_coverage_checks) / len(retrieval_coverage_checks)
-                if retrieval_coverage_checks
-                else None
+                sum(retrieval_coverage_checks) / len(retrieval_coverage_checks) if retrieval_coverage_checks else None
             ),
             "abstention_correctness": sum(abstention_checks) / count,
         },

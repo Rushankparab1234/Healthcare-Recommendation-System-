@@ -13,12 +13,11 @@ Run from the project root:
     python scripts/evaluate_collaborative_aggregation_significance.py
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 INPUT_PATH = PROJECT_ROOT / "outputs" / "collaborative_aggregation_specialty_cases.csv"
@@ -62,9 +61,7 @@ def to_numeric(series: pd.Series, column_name: str) -> pd.Series:
     invalid = series.notna() & converted.isna()
     if invalid.any():
         examples = series[invalid].astype(str).head(5).tolist()
-        raise ValueError(
-            f"Column '{column_name}' contains non-numeric values, e.g. {examples}"
-        )
+        raise ValueError(f"Column '{column_name}' contains non-numeric values, e.g. {examples}")
     return converted
 
 
@@ -75,9 +72,12 @@ def normalize_found(series: pd.Series) -> pd.Series:
 
     text = series.astype(str).str.strip().str.lower()
     mapping = {
-        "true": 1, "false": 0,
-        "yes": 1, "no": 0,
-        "1": 1, "0": 0,
+        "true": 1,
+        "false": 0,
+        "yes": 1,
+        "no": 0,
+        "1": 1,
+        "0": 0,
     }
     converted = text.map(mapping)
     if converted.isna().any():
@@ -106,21 +106,15 @@ def main() -> None:
     found_col = resolve_column(df, "found")
     rank_col = resolve_column(df, "rank")
 
-    data = df[
-        [user_col, case_col, strategy_col, ndcg_col, map_col, found_col, rank_col]
-    ].copy()
-    data.columns = [
-        "user_id", "case_id", "strategy", "ndcg", "map", "target_found", "target_rank"
-    ]
+    data = df[[user_col, case_col, strategy_col, ndcg_col, map_col, found_col, rank_col]].copy()
+    data.columns = ["user_id", "case_id", "strategy", "ndcg", "map", "target_found", "target_rank"]
 
     if data[["user_id", "case_id", "strategy"]].isna().any().any():
         raise ValueError("user_id, case_id, and strategy must not contain missing values.")
 
     data["user_id"] = data["user_id"].astype(str)
     data["case_id"] = data["case_id"].astype(str)
-    data["strategy"] = (
-        data["strategy"].astype(str).str.strip().str.lower().map(STRATEGY_ALIASES)
-    )
+    data["strategy"] = data["strategy"].astype(str).str.strip().str.lower().map(STRATEGY_ALIASES)
     if data["strategy"].isna().any():
         unknown = df.loc[data["strategy"].isna(), strategy_col].unique().tolist()
         raise ValueError(f"Unexpected strategy labels. Expected mean and max; found {unknown}")
@@ -132,9 +126,7 @@ def main() -> None:
 
     duplicate_mask = data.duplicated(["user_id", "case_id", "strategy"], keep=False)
     if duplicate_mask.any():
-        examples = data.loc[
-            duplicate_mask, ["user_id", "case_id", "strategy"]
-        ].head(10)
+        examples = data.loc[duplicate_mask, ["user_id", "case_id", "strategy"]].head(10)
         raise ValueError(
             "Duplicate user/case/strategy rows found. Each evaluation case must "
             f"have exactly one row per strategy.\n{examples.to_string(index=False)}"
@@ -146,21 +138,23 @@ def main() -> None:
 
     # Pair the two strategies on exactly the same user and held-out case.
     metrics = ["ndcg", "map", "target_found", "target_rank"]
-    wide = data.pivot(
-        index=["user_id", "case_id"], columns="strategy", values=metrics
+    wide = data.pivot(index=["user_id", "case_id"], columns="strategy", values=metrics)
+    required_pairs = wide.dropna(
+        subset=[
+            ("ndcg", "mean"),
+            ("ndcg", "max"),
+            ("map", "mean"),
+            ("map", "max"),
+            ("target_found", "mean"),
+            ("target_found", "max"),
+        ]
     )
-    required_pairs = wide.dropna(subset=[("ndcg", "mean"), ("ndcg", "max"),
-                                         ("map", "mean"), ("map", "max"),
-                                         ("target_found", "mean"), ("target_found", "max")])
     if len(required_pairs) != data["case_id"].nunique():
-        raise ValueError(
-            "The input does not contain complete paired mean/max rows for every case."
-        )
+        raise ValueError("The input does not contain complete paired mean/max rows for every case.")
 
     paired = required_pairs.reset_index()
     paired.columns = [
-        "_".join(str(part) for part in col if part != "")
-        if isinstance(col, tuple) else str(col)
+        "_".join(str(part) for part in col if part != "") if isinstance(col, tuple) else str(col)
         for col in paired.columns
     ]
 
@@ -194,10 +188,7 @@ def main() -> None:
     # that user's full cluster of cases is included once per sampled occurrence.
     rng = np.random.default_rng(RANDOM_SEED)
     user_ids = user_effects["user_id"].to_numpy()
-    user_to_rows = {
-        user_id: paired.loc[paired["user_id"] == user_id]
-        for user_id in user_ids
-    }
+    user_to_rows = {user_id: paired.loc[paired["user_id"] == user_id] for user_id in user_ids}
 
     metric_columns = {
         "ndcg_improvement_max": "ndcg_improvement_max",
@@ -241,22 +232,24 @@ def main() -> None:
         lower = float(distribution.quantile(alpha / 2))
         upper = float(distribution.quantile(1 - alpha / 2))
         probability_positive = float((distribution > 0).mean())
-        summary_rows.append({
-            "metric": metric,
-            "description": description,
-            "observed_difference_favoring_max": observed[metric],
-            "ci_95_lower": lower,
-            "ci_95_upper": upper,
-            "bootstrap_probability_difference_gt_zero": probability_positive,
-            "bootstrap_replicates": int(distribution.shape[0]),
-            "interpretation": (
-                "CI entirely above zero: evidence favors max in this sample"
-                if lower > 0 else
-                "CI entirely below zero: evidence favors mean in this sample"
-                if upper < 0 else
-                "CI crosses zero: no clear evidence of a difference"
-            ),
-        })
+        summary_rows.append(
+            {
+                "metric": metric,
+                "description": description,
+                "observed_difference_favoring_max": observed[metric],
+                "ci_95_lower": lower,
+                "ci_95_upper": upper,
+                "bootstrap_probability_difference_gt_zero": probability_positive,
+                "bootstrap_replicates": int(distribution.shape[0]),
+                "interpretation": (
+                    "CI entirely above zero: evidence favors max in this sample"
+                    if lower > 0
+                    else "CI entirely below zero: evidence favors mean in this sample"
+                    if upper < 0
+                    else "CI crosses zero: no clear evidence of a difference"
+                ),
+            }
+        )
 
     summary = pd.DataFrame(summary_rows)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -278,14 +271,18 @@ def main() -> None:
     print(f"Bootstrap replicates: {N_BOOTSTRAP}")
     print(f"Random seed: {RANDOM_SEED}")
     print("\nObserved differences and 95% cluster-bootstrap confidence intervals:")
-    print(summary[[
-        "metric",
-        "observed_difference_favoring_max",
-        "ci_95_lower",
-        "ci_95_upper",
-        "bootstrap_probability_difference_gt_zero",
-        "interpretation",
-    ]].to_string(index=False, float_format=lambda value: f"{value:.4f}"))
+    print(
+        summary[
+            [
+                "metric",
+                "observed_difference_favoring_max",
+                "ci_95_lower",
+                "ci_95_upper",
+                "bootstrap_probability_difference_gt_zero",
+                "interpretation",
+            ]
+        ].to_string(index=False, float_format=lambda value: f"{value:.4f}")
+    )
 
     print("\nSaved files:")
     print(summary_path)

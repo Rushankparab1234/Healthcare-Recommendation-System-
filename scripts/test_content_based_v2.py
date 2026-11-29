@@ -1,6 +1,5 @@
-
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -117,16 +116,10 @@ def main():
             )
 
             if "min_experience_years" in case["preferences"]:
-                assert (
-                    provider["experience_years"]
-                    >= case["preferences"]["min_experience_years"]
-                )
+                assert provider["experience_years"] >= case["preferences"]["min_experience_years"]
 
             if "max_consultation_fee_inr" in case["preferences"]:
-                assert (
-                    provider["consultation_fee_inr"]
-                    <= case["preferences"]["max_consultation_fee_inr"]
-                )
+                assert provider["consultation_fee_inr"] <= case["preferences"]["max_consultation_fee_inr"]
 
     print("\nSMOKE TEST COMPLETED")
 

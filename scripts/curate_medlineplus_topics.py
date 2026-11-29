@@ -327,8 +327,7 @@ def population_scope(text: str) -> str:
 def _read_topics_xml(archive: Path) -> tuple[ET.Element, bytes, str]:
     with zipfile.ZipFile(archive) as source:
         candidates = [
-            name for name in source.namelist()
-            if re.fullmatch(r"mplus_topics_\d{4}-\d{2}-\d{2}\.xml", Path(name).name)
+            name for name in source.namelist() if re.fullmatch(r"mplus_topics_\d{4}-\d{2}-\d{2}\.xml", Path(name).name)
         ]
         if len(candidates) != 1:
             raise ValueError(f"Expected one official health topic XML file in archive; found {candidates}")
@@ -354,51 +353,58 @@ def _records(root: ET.Element, overrides: dict[str, dict[str, Any]] | None = Non
         summary, passages = extract_summary(summaries[0]) if summaries else ("", [])
         if not summary:
             continue
-        output.append({
-            "topic_id": identifier,
-            "title": title,
-            "url": url,
-            "language": language or None,
-            "date_created": element.attrib.get("date-created"),
-            "updated_date": element.attrib.get("date-updated") or element.attrib.get("updated-date"),
-            "meta_description": element.attrib.get("meta-desc"),
-            "also_called": [_text_content(child) for child in element if _tag(child) == "also-called"],
-            "see_references": [_text_content(child) for child in element if _tag(child) == "see-reference"],
-            "groups": [
-                {"title": _text_content(child), "id": child.attrib.get("id"), "url": child.attrib.get("url")}
-                for child in element if _tag(child) == "group"
-            ],
-            "related_topics": [
-                {"title": _text_content(child), "id": child.attrib.get("id"), "url": child.attrib.get("url")}
-                for child in element if _tag(child) == "related-topic"
-            ],
-            "primary_institutes": [
-                {"name": _text_content(child), "url": child.attrib.get("url")}
-                for child in element if _tag(child) == "primary-institute"
-            ],
-            "summary_text": summary,
-            "passages": [
-                {
-                    "id": stable_passage_id(identifier, passage),
-                    "text": passage,
-                    **_apply_passage_override(
-                        stable_passage_id(identifier, passage),
-                        passage_metadata(passage, title),
-                        overrides,
-                    ),
-                }
-                for passage in passages
-                if normalize_label(passage) not in {
-                    "centers for disease control and prevention",
-                    "national institutes of health",
-                    "national institutes of health national institute",
-                } and not re.match(
-                    r"^(?:nih|cdc|u\.s\. department of health|medlineplus|national institute of)\s*:",
-                    passage.strip(),
-                    re.IGNORECASE,
-                )
-            ],
-        })
+        output.append(
+            {
+                "topic_id": identifier,
+                "title": title,
+                "url": url,
+                "language": language or None,
+                "date_created": element.attrib.get("date-created"),
+                "updated_date": element.attrib.get("date-updated") or element.attrib.get("updated-date"),
+                "meta_description": element.attrib.get("meta-desc"),
+                "also_called": [_text_content(child) for child in element if _tag(child) == "also-called"],
+                "see_references": [_text_content(child) for child in element if _tag(child) == "see-reference"],
+                "groups": [
+                    {"title": _text_content(child), "id": child.attrib.get("id"), "url": child.attrib.get("url")}
+                    for child in element
+                    if _tag(child) == "group"
+                ],
+                "related_topics": [
+                    {"title": _text_content(child), "id": child.attrib.get("id"), "url": child.attrib.get("url")}
+                    for child in element
+                    if _tag(child) == "related-topic"
+                ],
+                "primary_institutes": [
+                    {"name": _text_content(child), "url": child.attrib.get("url")}
+                    for child in element
+                    if _tag(child) == "primary-institute"
+                ],
+                "summary_text": summary,
+                "passages": [
+                    {
+                        "id": stable_passage_id(identifier, passage),
+                        "text": passage,
+                        **_apply_passage_override(
+                            stable_passage_id(identifier, passage),
+                            passage_metadata(passage, title),
+                            overrides,
+                        ),
+                    }
+                    for passage in passages
+                    if normalize_label(passage)
+                    not in {
+                        "centers for disease control and prevention",
+                        "national institutes of health",
+                        "national institutes of health national institute",
+                    }
+                    and not re.match(
+                        r"^(?:nih|cdc|u\.s\. department of health|medlineplus|national institute of)\s*:",
+                        passage.strip(),
+                        re.IGNORECASE,
+                    )
+                ],
+            }
+        )
     return output
 
 
@@ -439,10 +445,7 @@ def match_topics(records: list[dict[str, Any]], requested: list[str]) -> tuple[l
 
     for record_key, record in matched.items():
         record["audit_topics"] = [topic for topic, match in mapping.items() if match["topic_id"] == record_key]
-        record["topic_match_methods"] = {
-            topic: mapping[topic]["match_method"]
-            for topic in record["audit_topics"]
-        }
+        record["topic_match_methods"] = {topic: mapping[topic]["match_method"] for topic in record["audit_topics"]}
     return list(matched.values()), unmatched
 
 
@@ -483,15 +486,31 @@ def _apply_passage_override(
             "applies_to": ["unknown"],
             "population_scope_confidence": "low",
             "population_review_status": "needs_human_review",
-            "population_classification_reason": "A pending override exists; it is not applied until a human reviewer approves and records it.",
+            "population_classification_reason": (
+                "A pending override exists; it is not applied until a human reviewer approves and records it."
+            ),
         }
-    controlled = {"general", "infants", "young_children", "children_adolescents", "adults", "older_adults", "pregnancy_postpartum", "sex_specific", "unknown"}
+    controlled = {
+        "general",
+        "infants",
+        "young_children",
+        "children_adolescents",
+        "adults",
+        "older_adults",
+        "pregnancy_postpartum",
+        "sex_specific",
+        "unknown",
+    }
     replacement = override.get("population", {})
     applies_to = replacement.get("applies_to", [])
     mentions = replacement.get("population_mentions", [])
     caveats = replacement.get("caveats_for", [])
     if any(value not in controlled for value in (*applies_to, *mentions, *caveats)):
-        return {**metadata, "population_review_status": "needs_human_review", "population_classification_reason": "Approved override contains an unknown controlled population value."}
+        return {
+            **metadata,
+            "population_review_status": "needs_human_review",
+            "population_classification_reason": "Approved override contains an unknown controlled population value.",
+        }
     return {
         **metadata,
         **replacement,
@@ -510,7 +529,9 @@ def curate(archive: Path, *, apply: bool = False) -> dict[str, Any]:
     root, xml_bytes, xml_name = _read_topics_xml(archive)
     manifest_path = archive.parent / f"manifest_{archive.stem.rsplit('_', 1)[-1]}.json"
     if not manifest_path.exists():
-        raise FileNotFoundError(f"Archive manifest not found: {manifest_path}; download through the official downloader")
+        raise FileNotFoundError(
+            f"Archive manifest not found: {manifest_path}; download through the official downloader"
+        )
     download_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     retrieval_time = download_manifest["retrieved_at"]
     overrides = _overrides()
@@ -541,14 +562,19 @@ def curate(archive: Path, *, apply: bool = False) -> dict[str, Any]:
         "population_overrides": {
             "manifest": str(OVERRIDES_PATH.relative_to(ROOT)),
             "approved_override_ids_applied": sorted(
-                passage["id"] for record in matched for passage in record["passages"]
+                passage["id"]
+                for record in matched
+                for passage in record["passages"]
                 if passage.get("population_override")
             ),
-            "approved_override_ids_unmatched": sorted({key for key, value in overrides.items() if value.get("review_status") == "human_approved"} - {
-                passage["id"] for record in matched for passage in record["passages"]
-            }),
+            "approved_override_ids_unmatched": sorted(
+                {key for key, value in overrides.items() if value.get("review_status") == "human_approved"}
+                - {passage["id"] for record in matched for passage in record["passages"]}
+            ),
             "automatic_review_queue_ids": sorted(
-                passage["id"] for record in matched for passage in record["passages"]
+                passage["id"]
+                for record in matched
+                for passage in record["passages"]
                 if passage.get("population_review_status") == "needs_human_review"
             ),
         },
@@ -556,7 +582,10 @@ def curate(archive: Path, *, apply: bool = False) -> dict[str, Any]:
         "source_name": SOURCE_NAME,
         "attribution": ATTRIBUTION,
         "permission_basis": PERMISSION_BASIS,
-        "reuse_scope": "Full-summary text only. Linked site records are retained as source metadata where present but are not fetched or ingested.",
+        "reuse_scope": (
+            "Full-summary text only. Linked site records are retained as source metadata where "
+            "present but are not fetched or ingested."
+        ),
         "records": matched,
     }
     processed_name = f"medlineplus_topics_curated_{archive.stem.rsplit('_', 1)[-1]}_v{CURATOR_VERSION}.json"
@@ -568,7 +597,8 @@ def curate(archive: Path, *, apply: bool = False) -> dict[str, Any]:
             raise FileExistsError(f"Refusing to overwrite processed dataset: {processed_path}")
         if existing.get("records") != processed.get("records"):
             raise FileExistsError(
-                f"Processed records differ for the same source archive. Bump the processed dataset version: {processed_path}"
+                f"Processed records differ for the same source archive. "
+                f"Bump the processed dataset version: {processed_path}"
             )
     else:
         processed_path.write_text(json.dumps(processed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -623,9 +653,9 @@ def apply_dataset(
             "permissions_verified": True,
             "permission_basis": PERMISSION_BASIS,
             "allowed_url_prefixes": [record["url"]],
-            "supported_intents": sorted({
-                intent for passage in record["passages"] for intent in passage["supported_intents"]
-            }),
+            "supported_intents": sorted(
+                {intent for passage in record["passages"] for intent in passage["supported_intents"]}
+            ),
             "population_applicability": "Passage-level structured metadata is authoritative.",
             "population_metadata_schema": "passage_population_v1",
             "extraction_method": "official_medlineplus_xml_full_summary",
@@ -643,7 +673,8 @@ def apply_dataset(
         content_hash = _sha256(record["summary_text"].encode("utf-8"))
         same_version_index = next(
             (
-                index for index, doc in enumerate(next_docs)
+                index
+                for index, doc in enumerate(next_docs)
                 if doc.get("id") == source_id and doc.get("content_hash") == content_hash
             ),
             None,
@@ -654,8 +685,7 @@ def apply_dataset(
             continue
 
         current_versions = [
-            int(doc.get("version", doc.get("content_version", 1)))
-            for doc in next_docs if doc.get("id") == source_id
+            int(doc.get("version", doc.get("content_version", 1))) for doc in next_docs if doc.get("id") == source_id
         ]
         version = (
             int(same_version.get("version", same_version.get("content_version", 1)))
@@ -667,22 +697,28 @@ def apply_dataset(
             text = passage["text"].strip()
             if not text:
                 continue
-            passages.append({
-                "id": passage["id"],
-                "text": text,
-                "supported_intents": passage["supported_intents"],
-                "intent_evidence": passage["intent_evidence"],
-                "classification_status": passage["classification_status"],
-                "classification_note": passage["classification_note"],
-                "applies_to": passage["applies_to"],
-                "population_mentions": passage["population_mentions"],
-                "caveats_for": passage["caveats_for"],
-                "population_scope_confidence": passage["population_scope_confidence"],
-                "population_review_status": passage["population_review_status"],
-                "population_classification_reason": passage["population_classification_reason"],
-                **({"population_override": passage["population_override"]} if passage.get("population_override") else {}),
-                "passage_hash": _sha256(text.encode("utf-8")),
-            })
+            passages.append(
+                {
+                    "id": passage["id"],
+                    "text": text,
+                    "supported_intents": passage["supported_intents"],
+                    "intent_evidence": passage["intent_evidence"],
+                    "classification_status": passage["classification_status"],
+                    "classification_note": passage["classification_note"],
+                    "applies_to": passage["applies_to"],
+                    "population_mentions": passage["population_mentions"],
+                    "caveats_for": passage["caveats_for"],
+                    "population_scope_confidence": passage["population_scope_confidence"],
+                    "population_review_status": passage["population_review_status"],
+                    "population_classification_reason": passage["population_classification_reason"],
+                    **(
+                        {"population_override": passage["population_override"]}
+                        if passage.get("population_override")
+                        else {}
+                    ),
+                    "passage_hash": _sha256(text.encode("utf-8")),
+                }
+            )
         document = {
             "id": source_id,
             "title": record["title"],
@@ -749,7 +785,9 @@ def apply_dataset(
         for source in (DOCUMENTS_PATH, REGISTRY_PATH, INDEX_PATH):
             shutil.copy2(source, backup_dir / source.name)
         _atomic_json(DOCUMENTS_PATH, next_docs)
-        _atomic_json(REGISTRY_PATH, {"version": int(registry_payload.get("version", 1)), "sources": next_registry_items})
+        _atomic_json(
+            REGISTRY_PATH, {"version": int(registry_payload.get("version", 1)), "sources": next_registry_items}
+        )
         _atomic_json(INDEX_PATH, index_payload)
         backup_location = str(backup_dir)
     else:
@@ -776,7 +814,9 @@ def _atomic_json(path: Path, value: Any) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, help="Official MedlinePlus compressed XML ZIP archive")
-    parser.add_argument("--apply", action="store_true", help="Back up and merge into source documents, registry, and index")
+    parser.add_argument(
+        "--apply", action="store_true", help="Back up and merge into source documents, registry, and index"
+    )
     args = parser.parse_args()
     archives = sorted(RAW_DIR.glob("mplus_topics_compressed_*.zip"))
     archive = args.archive or (archives[-1] if archives else None)

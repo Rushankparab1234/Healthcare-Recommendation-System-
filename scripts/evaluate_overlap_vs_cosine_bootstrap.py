@@ -15,12 +15,11 @@ Run from project root:
     python scripts/evaluate_overlap_vs_cosine_bootstrap.py
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
-
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT_PATH = ROOT / "outputs" / "collaborative_similarity_corrected_cases.csv"
@@ -36,14 +35,17 @@ CANDIDATE = "item_overlap_mean"
 def main() -> None:
     if not INPUT_PATH.exists():
         raise FileNotFoundError(
-            f"Missing input file:\n{INPUT_PATH}\n"
-            "Run evaluate_collaborative_similarity_corrected.py first."
+            f"Missing input file:\n{INPUT_PATH}\nRun evaluate_collaborative_similarity_corrected.py first."
         )
 
     df = pd.read_csv(INPUT_PATH)
     required = {
-        "case_id", "user_id", "strategy", "target_score",
-        "positive_target_rank", "target_has_positive_score",
+        "case_id",
+        "user_id",
+        "strategy",
+        "target_score",
+        "positive_target_rank",
+        "target_has_positive_score",
     }
     missing = required - set(df.columns)
     if missing:
@@ -61,25 +63,25 @@ def main() -> None:
         raise ValueError("Duplicate case_id/strategy rows found.")
 
     selected["target_score"] = pd.to_numeric(selected["target_score"], errors="coerce")
-    selected["positive_target_rank"] = pd.to_numeric(
-        selected["positive_target_rank"], errors="coerce"
+    selected["positive_target_rank"] = pd.to_numeric(selected["positive_target_rank"], errors="coerce")
+    selected["target_has_positive_score"] = (
+        selected["target_has_positive_score"]
+        .astype(str)
+        .str.strip()
+        .str.lower()
+        .map({"true": True, "false": False, "1": True, "0": False})
     )
-    selected["target_has_positive_score"] = selected[
-        "target_has_positive_score"
-    ].astype(str).str.strip().str.lower().map({
-        "true": True, "false": False, "1": True, "0": False
-    })
     if selected["target_has_positive_score"].isna().any():
         raise ValueError("Could not parse target_has_positive_score values.")
 
-    metric_columns = ["target_score", "positive_target_rank",
-                      "target_has_positive_score"]
-    wide = selected.pivot(index=["user_id", "case_id"],
-                          columns="strategy", values=metric_columns)
+    metric_columns = ["target_score", "positive_target_rank", "target_has_positive_score"]
+    wide = selected.pivot(index=["user_id", "case_id"], columns="strategy", values=metric_columns)
 
     required_pairs = [
-        ("target_score", BASELINE), ("target_score", CANDIDATE),
-        ("positive_target_rank", BASELINE), ("positive_target_rank", CANDIDATE),
+        ("target_score", BASELINE),
+        ("target_score", CANDIDATE),
+        ("positive_target_rank", BASELINE),
+        ("positive_target_rank", CANDIDATE),
         ("target_has_positive_score", BASELINE),
         ("target_has_positive_score", CANDIDATE),
     ]
@@ -88,20 +90,21 @@ def main() -> None:
 
     paired = wide.reset_index()
     paired.columns = [
-        "_".join(str(part) for part in col if part != "")
-        if isinstance(col, tuple) else str(col)
+        "_".join(str(part) for part in col if part != "") if isinstance(col, tuple) else str(col)
         for col in paired.columns
     ]
 
     # Re-name fields into concise columns.
-    paired = paired.rename(columns={
-        f"target_score_{BASELINE}": "cosine_score",
-        f"target_score_{CANDIDATE}": "overlap_score",
-        f"positive_target_rank_{BASELINE}": "cosine_rank",
-        f"positive_target_rank_{CANDIDATE}": "overlap_rank",
-        f"target_has_positive_score_{BASELINE}": "cosine_positive",
-        f"target_has_positive_score_{CANDIDATE}": "overlap_positive",
-    })
+    paired = paired.rename(
+        columns={
+            f"target_score_{BASELINE}": "cosine_score",
+            f"target_score_{CANDIDATE}": "overlap_score",
+            f"positive_target_rank_{BASELINE}": "cosine_rank",
+            f"positive_target_rank_{CANDIDATE}": "overlap_rank",
+            f"target_has_positive_score_{BASELINE}": "cosine_positive",
+            f"target_has_positive_score_{CANDIDATE}": "overlap_positive",
+        }
+    )
 
     if not (paired["cosine_positive"] == paired["overlap_positive"]).all():
         raise ValueError(
@@ -115,19 +118,12 @@ def main() -> None:
     paired["overlap_ndcg"] = paired["overlap_rank"].map(
         lambda rank: 1 / np.log2(rank + 1) if pd.notna(rank) and rank <= 5 else 0.0
     )
-    paired["cosine_map"] = paired["cosine_rank"].map(
-        lambda rank: 1 / rank if pd.notna(rank) and rank <= 5 else 0.0
-    )
-    paired["overlap_map"] = paired["overlap_rank"].map(
-        lambda rank: 1 / rank if pd.notna(rank) and rank <= 5 else 0.0
-    )
+    paired["cosine_map"] = paired["cosine_rank"].map(lambda rank: 1 / rank if pd.notna(rank) and rank <= 5 else 0.0)
+    paired["overlap_map"] = paired["overlap_rank"].map(lambda rank: 1 / rank if pd.notna(rank) and rank <= 5 else 0.0)
 
     paired["ndcg_delta"] = paired["overlap_ndcg"] - paired["cosine_ndcg"]
     paired["map_delta"] = paired["overlap_map"] - paired["cosine_map"]
-    paired["coverage_delta"] = (
-        paired["overlap_positive"].astype(int)
-        - paired["cosine_positive"].astype(int)
-    )
+    paired["coverage_delta"] = paired["overlap_positive"].astype(int) - paired["cosine_positive"].astype(int)
 
     common_positive = paired["cosine_positive"] & paired["overlap_positive"]
     paired["rank_improvement"] = np.where(
@@ -146,10 +142,7 @@ def main() -> None:
     )
 
     user_ids = user_effects["user_id"].to_numpy()
-    user_cases = {
-        user_id: paired.loc[paired["user_id"] == user_id]
-        for user_id in user_ids
-    }
+    user_cases = {user_id: paired.loc[paired["user_id"] == user_id] for user_id in user_ids}
     rng = np.random.default_rng(RANDOM_SEED)
 
     metrics = {
@@ -180,24 +173,24 @@ def main() -> None:
         observed = float(paired[metric].mean())
         lower = float(distribution.quantile(ALPHA / 2))
         upper = float(distribution.quantile(1 - ALPHA / 2))
-        summary_rows.append({
-            "metric": metric,
-            "description": description,
-            "observed_difference_favoring_overlap": observed,
-            "ci_95_lower": lower,
-            "ci_95_upper": upper,
-            "bootstrap_probability_difference_gt_zero": float(
-                (distribution > 0).mean()
-            ),
-            "bootstrap_replicates": len(distribution),
-            "interpretation": (
-                "CI entirely above zero: evidence favors overlap in this sample"
-                if lower > 0 else
-                "CI entirely below zero: evidence favors cosine in this sample"
-                if upper < 0 else
-                "CI crosses zero: no clear evidence of a difference"
-            ),
-        })
+        summary_rows.append(
+            {
+                "metric": metric,
+                "description": description,
+                "observed_difference_favoring_overlap": observed,
+                "ci_95_lower": lower,
+                "ci_95_upper": upper,
+                "bootstrap_probability_difference_gt_zero": float((distribution > 0).mean()),
+                "bootstrap_replicates": len(distribution),
+                "interpretation": (
+                    "CI entirely above zero: evidence favors overlap in this sample"
+                    if lower > 0
+                    else "CI entirely below zero: evidence favors cosine in this sample"
+                    if upper < 0
+                    else "CI crosses zero: no clear evidence of a difference"
+                ),
+            }
+        )
 
     summary = pd.DataFrame(summary_rows)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -219,14 +212,18 @@ def main() -> None:
     print(f"Bootstrap resamples: {N_BOOTSTRAP}")
     print(f"Random seed: {RANDOM_SEED}")
     print("\nObserved differences and 95% cluster-bootstrap intervals:")
-    print(summary[[
-        "metric",
-        "observed_difference_favoring_overlap",
-        "ci_95_lower",
-        "ci_95_upper",
-        "bootstrap_probability_difference_gt_zero",
-        "interpretation",
-    ]].to_string(index=False, float_format=lambda value: f"{value:.4f}"))
+    print(
+        summary[
+            [
+                "metric",
+                "observed_difference_favoring_overlap",
+                "ci_95_lower",
+                "ci_95_upper",
+                "bootstrap_probability_difference_gt_zero",
+                "interpretation",
+            ]
+        ].to_string(index=False, float_format=lambda value: f"{value:.4f}")
+    )
 
     print("\nUser-level direction counts:")
     print(f"Overlap improves NDCG for {(user_effects['ndcg_delta'] > 0).sum()} users")

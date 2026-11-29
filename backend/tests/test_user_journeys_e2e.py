@@ -102,8 +102,13 @@ def test_assistant_supported_follow_up_restore_feedback_and_safety_journey():
     second = follow_up.json()
     assert second["conversation_id"] == first["conversation_id"]
     assert second["follow_up_resolved"] is True
-    assert any("self-care" in query.casefold() or "management" in query.casefold()
-               for query in second.get("query_plan", {}).get("queries", [])) or second["sources"]
+    assert (
+        any(
+            "self-care" in query.casefold() or "management" in query.casefold()
+            for query in second.get("query_plan", {}).get("queries", [])
+        )
+        or second["sources"]
+    )
 
     history = client.get("/api/v1/assistant/history?page_size=30", headers=headers)
     assert history.status_code == 200

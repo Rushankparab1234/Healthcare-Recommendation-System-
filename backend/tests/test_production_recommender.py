@@ -99,11 +99,13 @@ def test_limited_history_prioritizes_content_and_introduces_cf_safely():
         p_cf = _create_provider(db, f"lim-cf-{tag}", location="Mumbai", consultation_type="video")
         p_other = _create_provider(db, f"lim-other-{tag}", location="Pune", consultation_type="in-person")
 
-        db.add_all([
-            SavedProvider(user_id=target_user.id, provider_id=p_saved.id),
-            SavedProvider(user_id=peer_user.id, provider_id=p_saved.id),
-            SavedProvider(user_id=peer_user.id, provider_id=p_cf.id),
-        ])
+        db.add_all(
+            [
+                SavedProvider(user_id=target_user.id, provider_id=p_saved.id),
+                SavedProvider(user_id=peer_user.id, provider_id=p_saved.id),
+                SavedProvider(user_id=peer_user.id, provider_id=p_cf.id),
+            ]
+        )
         db.commit()
 
         settings = Settings(app_env="test", database_url="sqlite://", rec_min_saves_for_full_hybrid=3)
@@ -136,25 +138,45 @@ def test_established_user_new_provider_and_missing_cf_not_penalized():
 
         # Two Cardiology providers with CF co-saves (weak content match: Pune / in-person / Tamil)
         cf_p1 = _create_provider(
-            db, f"est-cf1-{tag}", specialty="Cardiology", location="Pune",
-            consultation_type="in-person", languages="Tamil", availability_score=0.5,
+            db,
+            f"est-cf1-{tag}",
+            specialty="Cardiology",
+            location="Pune",
+            consultation_type="in-person",
+            languages="Tamil",
+            availability_score=0.5,
         )
         cf_p2 = _create_provider(
-            db, f"est-cf2-{tag}", specialty="Cardiology", location="Nagpur",
-            consultation_type="in-person", languages="Tamil", availability_score=0.5,
+            db,
+            f"est-cf2-{tag}",
+            specialty="Cardiology",
+            location="Nagpur",
+            consultation_type="in-person",
+            languages="Tamil",
+            availability_score=0.5,
         )
 
         # Brand new Cardiology provider with ZERO interaction history, exact content match
         new_prov = _create_provider(
-            db, f"est-new-{tag}", specialty="Cardiology", location="Mumbai",
-            consultation_type="video", languages="English, Marathi", availability_score=0.95,
+            db,
+            f"est-new-{tag}",
+            specialty="Cardiology",
+            location="Mumbai",
+            consultation_type="video",
+            languages="English, Marathi",
+            availability_score=0.95,
         )
 
         # Established Cardiology provider with saves from an unrelated user (missing CF score for target user)
         unrelated_user = _create_user(db, "unrel")
         missing_cf_prov = _create_provider(
-            db, f"est-nocf-{tag}", specialty="Cardiology", location="Mumbai",
-            consultation_type="video", languages="English", availability_score=0.80,
+            db,
+            f"est-nocf-{tag}",
+            specialty="Cardiology",
+            location="Mumbai",
+            consultation_type="video",
+            languages="English",
+            availability_score=0.80,
         )
 
         for u in (established, peer1, peer2):

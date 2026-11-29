@@ -18,13 +18,12 @@ Run:
     python scripts/evaluate_collaborative_similarity_methods.py
 """
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.metrics.pairwise import cosine_similarity
-
 
 ROOT = Path(__file__).resolve().parents[1]
 PROVIDERS_PATH = ROOT / "data" / "synthetic" / "providers_v2.csv"
@@ -82,21 +81,24 @@ def item_similarity_matrices(matrix: np.ndarray) -> dict[str, np.ndarray]:
 
     union = counts[:, None] + counts[None, :] - intersection
     jaccard = np.divide(
-        intersection, union,
+        intersection,
+        union,
         out=np.zeros_like(intersection),
         where=union > 0,
     )
 
     dice_denominator = counts[:, None] + counts[None, :]
     dice = np.divide(
-        2.0 * intersection, dice_denominator,
+        2.0 * intersection,
+        dice_denominator,
         out=np.zeros_like(intersection),
         where=dice_denominator > 0,
     )
 
     minimum = np.minimum(counts[:, None], counts[None, :])
     overlap = np.divide(
-        intersection, minimum,
+        intersection,
+        minimum,
         out=np.zeros_like(intersection),
         where=minimum > 0,
     )
@@ -163,8 +165,7 @@ def order_candidates(
     provider_index: dict[str, int],
     top_k: int,
 ) -> tuple[list[str], int]:
-    values = [(provider_id, float(scores[provider_index[provider_id]]))
-              for provider_id in candidate_ids]
+    values = [(provider_id, float(scores[provider_index[provider_id]])) for provider_id in candidate_ids]
     positive_count = sum(score > EPSILON for _, score in values)
     # Keep zero-score candidates as a deterministic fallback so every method
     # can produce a full candidate ranking; target_found remains meaningful.
@@ -191,8 +192,7 @@ def main() -> None:
     interactions["provider_id"] = interactions["provider_id"].astype(str)
     interactions["interaction"] = interactions["interaction"].astype(str).str.lower()
 
-    saves = interactions.loc[interactions["interaction"] == "save",
-                             ["user_id", "provider_id"]].drop_duplicates()
+    saves = interactions.loc[interactions["interaction"] == "save", ["user_id", "provider_id"]].drop_duplicates()
     if saves.empty:
         raise ValueError("No positive 'save' interactions found.")
 
@@ -213,28 +213,22 @@ def main() -> None:
 
         for target_id in user_saves:
             case_number += 1
-            train_saves = saves.loc[
-                ~((saves["user_id"] == user_id) & (saves["provider_id"] == target_id))
-            ].copy()
+            train_saves = saves.loc[~((saves["user_id"] == user_id) & (saves["provider_id"] == target_id))].copy()
 
             matrix = binary_train_matrix(users, provider_ids, train_saves)
             user_row = users.index(user_id)
-            saved_ids = train_saves.loc[
-                train_saves["user_id"] == user_id, "provider_id"
-            ].tolist()
+            saved_ids = train_saves.loc[train_saves["user_id"] == user_id, "provider_id"].tolist()
 
             target_specialty = specialty_by_id[target_id]
             already_saved = set(saved_ids)
             candidates = [
-                provider_id for provider_id in provider_ids
-                if specialty_by_id[provider_id] == target_specialty
-                and provider_id not in already_saved
+                provider_id
+                for provider_id in provider_ids
+                if specialty_by_id[provider_id] == target_specialty and provider_id not in already_saved
             ]
 
             if target_id not in candidates:
-                raise RuntimeError(
-                    f"Held-out target {target_id} is not in the candidate set for {user_id}."
-                )
+                raise RuntimeError(f"Held-out target {target_id} is not in the candidate set for {user_id}.")
 
             matrices = item_similarity_matrices(matrix)
             for method_name, similarity in matrices.items():
@@ -243,65 +237,63 @@ def main() -> None:
                     saved_indices = [provider_index[value] for value in saved_ids]
                     scores = similarity[saved_indices].mean(axis=0)
 
-                ranked, positive_count = order_candidates(
-                    candidates, scores, provider_index, TOP_K
-                )
+                ranked, positive_count = order_candidates(candidates, scores, provider_index, TOP_K)
                 metrics = ranking_metrics(ranked, target_id, candidates)
                 metrics["positive_score_candidate_count"] = positive_count
 
-                case_rows.append({
+                case_rows.append(
+                    {
+                        "case_id": f"case_{case_number:03d}",
+                        "user_id": user_id,
+                        "target_provider_id": target_id,
+                        "target_specialty": target_specialty,
+                        "strategy": method_name,
+                        "saved_provider_count": len(saved_ids),
+                        "eligible_same_specialty_count": len(candidates),
+                        "target_score": float(scores[provider_index[target_id]]),
+                        **metrics,
+                    }
+                )
+
+            # User-user CF is a fallback with a different source of signal.
+            uu_scores = user_user_scores(matrix, user_row)
+            uu_ranked, uu_positive_count = order_candidates(candidates, uu_scores, provider_index, TOP_K)
+            uu_metrics = ranking_metrics(uu_ranked, target_id, candidates)
+            uu_metrics["positive_score_candidate_count"] = uu_positive_count
+            case_rows.append(
+                {
                     "case_id": f"case_{case_number:03d}",
                     "user_id": user_id,
                     "target_provider_id": target_id,
                     "target_specialty": target_specialty,
-                    "strategy": method_name,
+                    "strategy": "user_user_cosine_weighted",
                     "saved_provider_count": len(saved_ids),
                     "eligible_same_specialty_count": len(candidates),
-                    "target_score": float(scores[provider_index[target_id]]),
-                    **metrics,
-                })
-
-            # User-user CF is a fallback with a different source of signal.
-            uu_scores = user_user_scores(matrix, user_row)
-            uu_ranked, uu_positive_count = order_candidates(
-                candidates, uu_scores, provider_index, TOP_K
+                    "target_score": float(uu_scores[provider_index[target_id]]),
+                    **uu_metrics,
+                }
             )
-            uu_metrics = ranking_metrics(uu_ranked, target_id, candidates)
-            uu_metrics["positive_score_candidate_count"] = uu_positive_count
-            case_rows.append({
-                "case_id": f"case_{case_number:03d}",
-                "user_id": user_id,
-                "target_provider_id": target_id,
-                "target_specialty": target_specialty,
-                "strategy": "user_user_cosine_weighted",
-                "saved_provider_count": len(saved_ids),
-                "eligible_same_specialty_count": len(candidates),
-                "target_score": float(uu_scores[provider_index[target_id]]),
-                **uu_metrics,
-            })
 
             # Explain whether the held-out item has any item-item connection
             # to this user's remaining saved providers under the baseline.
             cosine = matrices["item_cosine_mean"]
             target_index = provider_index[target_id]
-            target_similarities = [
-                float(cosine[target_index, provider_index[saved_id]])
-                for saved_id in saved_ids
-            ]
-            zero_rows.append({
-                "case_id": f"case_{case_number:03d}",
-                "user_id": user_id,
-                "target_provider_id": target_id,
-                "target_specialty": target_specialty,
-                "saved_provider_count": len(saved_ids),
-                "max_cosine_to_saved": max(target_similarities, default=0.0),
-                "mean_cosine_to_saved": float(np.mean(target_similarities))
-                if target_similarities else 0.0,
-                "positive_cosine_links": int(sum(value > EPSILON for value in target_similarities)),
-                "zero_cosine_links": int(sum(value <= EPSILON for value in target_similarities)),
-                "user_user_target_score": float(uu_scores[target_index]),
-                "user_user_target_found": int(target_id in uu_ranked),
-            })
+            target_similarities = [float(cosine[target_index, provider_index[saved_id]]) for saved_id in saved_ids]
+            zero_rows.append(
+                {
+                    "case_id": f"case_{case_number:03d}",
+                    "user_id": user_id,
+                    "target_provider_id": target_id,
+                    "target_specialty": target_specialty,
+                    "saved_provider_count": len(saved_ids),
+                    "max_cosine_to_saved": max(target_similarities, default=0.0),
+                    "mean_cosine_to_saved": float(np.mean(target_similarities)) if target_similarities else 0.0,
+                    "positive_cosine_links": int(sum(value > EPSILON for value in target_similarities)),
+                    "zero_cosine_links": int(sum(value <= EPSILON for value in target_similarities)),
+                    "user_user_target_score": float(uu_scores[target_index]),
+                    "user_user_target_found": int(target_id in uu_ranked),
+                }
+            )
 
     cases = pd.DataFrame(case_rows)
     zero_diagnostics = pd.DataFrame(zero_rows)
@@ -342,21 +334,27 @@ def main() -> None:
     print(f"Users with at least two saves: {len(eligible_users)}")
     print(f"Positive save interactions: {len(saves)}")
     print(f"Leave-one-save-out cases: {zero_diagnostics['case_id'].nunique()}")
-    print(f"Candidate pool: same specialty, excluding user's saved providers")
+    print("Candidate pool: same specialty, excluding user's saved providers")
     print(f"Top K: {TOP_K}")
     print("\nMethod comparison:")
     print(summary.to_string(index=False, float_format=lambda value: f"{value:.4f}"))
 
     zero_target = zero_diagnostics["max_cosine_to_saved"] <= EPSILON
     print("\nWhy item-item cosine returns zero:")
-    print(f"Cases with no positive cosine link to any remaining saved provider: "
-          f"{int(zero_target.sum())}/{len(zero_diagnostics)}")
-    print(f"Cases where user-user CF gives target a positive score: "
-          f"{int((zero_diagnostics['user_user_target_score'] > EPSILON).sum())}/"
-          f"{len(zero_diagnostics)}")
-    print(f"Cases where user-user CF finds target in top {TOP_K}: "
-          f"{int(zero_diagnostics['user_user_target_found'].sum())}/"
-          f"{len(zero_diagnostics)}")
+    print(
+        f"Cases with no positive cosine link to any remaining saved provider: "
+        f"{int(zero_target.sum())}/{len(zero_diagnostics)}"
+    )
+    print(
+        f"Cases where user-user CF gives target a positive score: "
+        f"{int((zero_diagnostics['user_user_target_score'] > EPSILON).sum())}/"
+        f"{len(zero_diagnostics)}"
+    )
+    print(
+        f"Cases where user-user CF finds target in top {TOP_K}: "
+        f"{int(zero_diagnostics['user_user_target_found'].sum())}/"
+        f"{len(zero_diagnostics)}"
+    )
 
     print("\nSaved outputs:")
     for filename in outputs:

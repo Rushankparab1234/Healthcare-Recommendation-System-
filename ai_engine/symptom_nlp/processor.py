@@ -38,7 +38,7 @@ NEGATION_WORDS = {"no", "not", "never", "without", "denies", "denied"}
 
 
 def _is_negated(text: str, start: int) -> bool:
-    preceding_text = text[max(0, start - 60):start]
+    preceding_text = text[max(0, start - 60) : start]
     preceding_text = re.split(r"[,;.!?]|\b(?:but|however|although|and)\b", preceding_text)[-1]
     preceding = re.findall(r"[a-z']+", preceding_text)
     window = preceding[-3:]

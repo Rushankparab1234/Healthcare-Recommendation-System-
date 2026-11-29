@@ -116,11 +116,7 @@ def resolve_follow_up(
         retrieval_question = question
     elif prior_topic and (follow_up or additional) and not CORRECTION_CUES.search(question):
         classification = (
-            "additional_symptom"
-            if additional
-            else "rephrased_question"
-            if repeats_prior_intent
-            else "continuation"
+            "additional_symptom" if additional else "rephrased_question" if repeats_prior_intent else "continuation"
         )
         resolved = True
         topic = str(prior_topic)

@@ -805,10 +805,7 @@ class LocalAnswerProvider:
             key, title = config
             section = sections_by_key.setdefault(key, AnswerSection(key=key, title=title))
             citation_id = sources[source_index].source_id
-            passage_id = str(
-                sources[source_index].metadata.get("passage_id")
-                or sources[source_index].chunk_id
-            )
+            passage_id = str(sources[source_index].metadata.get("passage_id") or sources[source_index].chunk_id)
             statement_id = f"{passage_id}:{len(section.statements) + 1}"
             statement_text = _make_warning_conditional(text) if intent_name == "emergency_warning_signs" else text
             cited_text = f"{statement_text} [{compact_numbers[source_index]}]"
@@ -851,10 +848,14 @@ class LocalAnswerProvider:
                 if intent_name in requested and intent_name not in supported:
                     validation_decisions.append(
                         {
-                            "statement_id": f"{sources[source_index].metadata.get('passage_id') or sources[source_index].chunk_id}:rejected",
+                            "statement_id": (
+                                f"{sources[source_index].metadata.get('passage_id') or sources[source_index].chunk_id}"
+                                ":rejected"
+                            ),
                             "decision": "rejected_intent_support_not_confirmed",
                             "source_id": sources[source_index].source_id,
-                            "source_passage_id": sources[source_index].metadata.get("passage_id") or sources[source_index].chunk_id,
+                            "source_passage_id": sources[source_index].metadata.get("passage_id")
+                            or sources[source_index].chunk_id,
                             "intent_match": intent_name,
                             "semantic_entailment": "not_evaluated",
                         }

@@ -1,4 +1,3 @@
-
 from itertools import combinations
 
 import numpy as np
@@ -9,11 +8,7 @@ def catalog_coverage(rankings, catalog_size):
     if catalog_size <= 0:
         raise ValueError("catalog_size must be greater than zero.")
 
-    recommended = {
-        provider_id
-        for ranking in rankings
-        for provider_id in ranking
-    }
+    recommended = {provider_id for ranking in rankings for provider_id in ranking}
 
     return len(recommended) / catalog_size
 
@@ -43,9 +38,7 @@ def intra_list_diversity(ranking, provider_by_id, feature_columns):
             first_value = str(first.get(column, "")).strip().casefold()
             second_value = str(second.get(column, "")).strip().casefold()
 
-            comparisons.append(
-                float(first_value != second_value)
-            )
+            comparisons.append(float(first_value != second_value))
 
         if comparisons:
             distances.append(float(np.mean(comparisons)))
@@ -84,10 +77,7 @@ def exposure_gini(counts):
 
     index = np.arange(1, n + 1)
 
-    return float(
-        (2 * np.sum(index * values) / (n * total))
-        - ((n + 1) / n)
-    )
+    return float((2 * np.sum(index * values) / (n * total)) - ((n + 1) / n))
 
 
 def exposure_hhi(counts):
@@ -99,7 +89,7 @@ def exposure_hhi(counts):
         return 0.0
 
     shares = values / total
-    return float(np.sum(shares ** 2))
+    return float(np.sum(shares**2))
 
 
 def top_provider_exposure_share(counts, top_n=5):
@@ -121,10 +111,7 @@ def user_level_distinctiveness(user_recommendations):
     Mean pairwise Jaccard distance between users' aggregate
     recommendation sets.
     """
-    user_sets = [
-        set(provider_ids)
-        for provider_ids in user_recommendations.values()
-    ]
+    user_sets = [set(provider_ids) for provider_ids in user_recommendations.values()]
 
     if len(user_sets) < 2:
         return np.nan
@@ -139,8 +126,6 @@ def user_level_distinctiveness(user_recommendations):
             continue
 
         intersection = first_set & second_set
-        distances.append(
-            1.0 - (len(intersection) / len(union))
-        )
+        distances.append(1.0 - (len(intersection) / len(union)))
 
     return float(np.mean(distances)) if distances else np.nan

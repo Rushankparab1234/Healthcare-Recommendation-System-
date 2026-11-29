@@ -36,12 +36,27 @@ def test_summary_passages_are_deduplicated():
 
 def test_topic_matching_uses_only_exact_title_or_source_synonym():
     records = [
-        {"topic_id": "1", "title": "Rashes", "url": "https://medlineplus.gov/rashes.html",
-         "language": "English", "also_called": ["Skin rash"]},
-        {"topic_id": "2", "title": "Nausea and Vomiting", "url": "https://medlineplus.gov/nauseaandvomiting.html",
-         "language": "English", "also_called": []},
-        {"topic_id": "3", "title": "Allergy", "url": "https://medlineplus.gov/allergy.html",
-         "language": "English", "also_called": ["Hypersensitivity"]},
+        {
+            "topic_id": "1",
+            "title": "Rashes",
+            "url": "https://medlineplus.gov/rashes.html",
+            "language": "English",
+            "also_called": ["Skin rash"],
+        },
+        {
+            "topic_id": "2",
+            "title": "Nausea and Vomiting",
+            "url": "https://medlineplus.gov/nauseaandvomiting.html",
+            "language": "English",
+            "also_called": [],
+        },
+        {
+            "topic_id": "3",
+            "title": "Allergy",
+            "url": "https://medlineplus.gov/allergy.html",
+            "language": "English",
+            "also_called": ["Hypersensitivity"],
+        },
     ]
 
     matched, unmatched = match_topics(records, ["Skin rash", "Nausea", "Vomiting", "Allergies"])
@@ -54,10 +69,10 @@ def test_topic_matching_uses_only_exact_title_or_source_synonym():
 def test_intent_labels_require_passage_evidence_and_topic_relevance():
     assert classify_passage_intents("Infections cause most fevers.", "Fever") == ["causes"]
     assert classify_passage_intents("Drink enough liquids to prevent dehydration.", "Fever") == ["self_care_education"]
-    assert classify_passage_intents("Common causes of abdominal pain include infection and inflammation.", "Abdominal Pain") == ["causes"]
-    assert "self_care_education" not in classify_passage_intents(
-        "Some medicines may help symptoms.", "Headache"
-    )
+    assert classify_passage_intents(
+        "Common causes of abdominal pain include infection and inflammation.", "Abdominal Pain"
+    ) == ["causes"]
+    assert "self_care_education" not in classify_passage_intents("Some medicines may help symptoms.", "Headache")
     assert classify_passage_intents("A rash may develop right away.", "Rashes") == []
     assert "symptoms" in classify_passage_intents(
         "Constipation means having fewer than three bowel movements a week. The stool can be hard and dry.",
@@ -103,9 +118,7 @@ def test_cause_mentions_do_not_create_self_care_labels_and_medication_is_separat
     fatigue_causes = classify_passage_evidence(
         "Fatigue can have many causes, including disease and medicines that may cause tiredness.", "Fatigue"
     )
-    medication_only = classify_passage_evidence(
-        "Some medicines may help symptoms.", "Headache"
-    )
+    medication_only = classify_passage_evidence("Some medicines may help symptoms.", "Headache")
 
     assert "causes" in fatigue_causes["supported_intents"]
     assert "self_care_education" not in fatigue_causes["supported_intents"]
@@ -115,7 +128,10 @@ def test_cause_mentions_do_not_create_self_care_labels_and_medication_is_separat
 
 def test_risk_groups_are_not_misclassified_as_self_care_or_applicability_restrictions():
     metadata = classify_passage_evidence(
-        "Who is more likely to develop dehydration? Older adults may not feel thirsty. Children can become ill quickly.",
+        (
+            "Who is more likely to develop dehydration? Older adults may not feel thirsty. "
+            "Children can become ill quickly."
+        ),
         "Dehydration",
     )
     population = classify_population_metadata(
@@ -131,12 +147,19 @@ def test_risk_groups_are_not_misclassified_as_self_care_or_applicability_restric
 def test_pending_override_is_not_applied_without_human_approval():
     original = {"applies_to": ["general"], "population_review_status": "auto_classified"}
     pending = {"demo:passage:1": {"review_status": "pending_human_review", "population": {"applies_to": ["adults"]}}}
-    approved = {"demo:passage:1": {
-        "review_status": "human_approved", "reviewer": "maintainer", "reviewed_at": "2026-11-29",
-        "rationale": "The source explicitly states this section is for adults.", "population": {"applies_to": ["adults"]},
-    }}
+    approved = {
+        "demo:passage:1": {
+            "review_status": "human_approved",
+            "reviewer": "maintainer",
+            "reviewed_at": "2026-11-29",
+            "rationale": "The source explicitly states this section is for adults.",
+            "population": {"applies_to": ["adults"]},
+        }
+    }
 
-    assert _apply_passage_override("demo:passage:1", original, pending)["population_review_status"] == "needs_human_review"
+    assert (
+        _apply_passage_override("demo:passage:1", original, pending)["population_review_status"] == "needs_human_review"
+    )
     assert _apply_passage_override("demo:passage:1", original, approved)["applies_to"] == ["adults"]
 
 
@@ -151,7 +174,9 @@ def test_persisted_xml_passages_support_relevant_intents_and_abstain_on_gaps():
     cold_child_care = retrieve_chunks("What self-care can help a child with the common cold?", top_k=8)
     cold_prevention = retrieve_chunks("Can the common cold be prevented?", top_k=8)
     infant_dehydration = retrieve_chunks("What are symptoms of dehydration in an infant?", top_k=8)
-    pregnancy_migraine = retrieve_chunks("What pregnancy-specific information does the source give about migraine?", top_k=8)
+    pregnancy_migraine = retrieve_chunks(
+        "What pregnancy-specific information does the source give about migraine?", top_k=8
+    )
 
     assert any("Tension headaches are due" in item.text for item in causes)
     assert any("lifestyle changes" in item.text and item.title == "Headache" for item in care)
