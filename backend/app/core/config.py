@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_access_token_minutes: int = Field(default=60, ge=1, le=10080)
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    db_pool_size: int = Field(default=5, ge=1, le=50)
+    db_max_overflow: int = Field(default=5, ge=0, le=100)
+    db_pool_timeout_seconds: int = Field(default=30, ge=1, le=300)
 
     # Rate limiting configuration
     rate_limit_enabled: bool | None = None
