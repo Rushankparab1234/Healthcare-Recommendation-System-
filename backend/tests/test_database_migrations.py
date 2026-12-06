@@ -3,6 +3,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from alembic.config import Config
+from alembic.script import ScriptDirectory
 from app.database.session import Base
 from app.models import ProviderInteraction, RevokedToken, User, UserPreference
 from sqlalchemy import create_engine, inspect, text
@@ -11,6 +13,16 @@ from sqlalchemy.orm import Session
 from sqlalchemy.schema import CreateTable
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_alembic_migrations_have_one_linear_head():
+    config = Config(str(REPOSITORY_ROOT / "alembic.ini"))
+    scripts = ScriptDirectory.from_config(config)
+    revisions = list(scripts.walk_revisions())
+
+    assert len(scripts.get_heads()) == 1
+    assert sum(revision.down_revision is None for revision in revisions) == 1
+    assert all(revision.down_revision is None or isinstance(revision.down_revision, str) for revision in revisions)
 
 
 def test_alembic_upgrade_head_on_fresh_sqlite_database(tmp_path):
@@ -196,3 +208,12 @@ def test_new_tables_compile_for_postgresql_dialect():
     assert "preferred_specialties_json" in ddl["user_preferences"]
     assert "interaction_type" in ddl["provider_interactions"]
     assert "jti" in ddl["revoked_tokens"]
+
+
+def test_psycopg2_postgresql_url_can_initialize_engine():
+    legacy_engine = create_engine("postgresql+psycopg2://healthwise:test-only@localhost/healthwise")
+    try:
+        assert legacy_engine.dialect.name == "postgresql"
+        assert legacy_engine.dialect.driver == "psycopg2"
+    finally:
+        legacy_engine.dispose()
