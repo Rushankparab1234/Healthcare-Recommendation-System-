@@ -210,10 +210,12 @@ def test_new_tables_compile_for_postgresql_dialect():
     assert "jti" in ddl["revoked_tokens"]
 
 
-def test_psycopg2_postgresql_url_can_initialize_engine():
-    legacy_engine = create_engine("postgresql+psycopg2://healthwise:test-only@localhost/healthwise")
+def test_psycopg3_postgresql_url_can_initialize_engine():
+    legacy_engine = create_engine(
+        "postgresql+psycopg://user:password@localhost/healthwise"
+    )
     try:
         assert legacy_engine.dialect.name == "postgresql"
-        assert legacy_engine.dialect.driver == "psycopg2"
+        assert legacy_engine.dialect.driver == "psycopg"
     finally:
         legacy_engine.dispose()
