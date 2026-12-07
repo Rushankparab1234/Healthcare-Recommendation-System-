@@ -68,8 +68,8 @@ class Settings(BaseSettings):
         production = env_normalized in {"prod", "production"}
         secret = self.jwt_secret_key.get_secret_value() if self.jwt_secret_key else ""
         if production:
-            if len(secret.strip()) < 32:
-                raise ValueError("Production requires JWT_SECRET_KEY with at least 32 characters")
+            if len(secret.strip()) < 32 or len(set(secret)) < 12:
+                raise ValueError("Production requires a high-entropy JWT_SECRET_KEY of at least 32 characters")
             origins = self.allowed_cors_origins
             parsed_origins = [urlparse(origin) for origin in origins]
             if not origins or any(
